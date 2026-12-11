@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.2 (2026-12-11) -->
+<!-- VELOCITY LINE prototype v0.3 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -563,7 +563,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <div class="small">操作： ◀ ▶ でハンドル、ACCEL／BRAKE／BOOST ボタン。キーボードは ←→↑↓ と Shift（ブースト）でも操作できます。</div>
   </div>
   <div id="gateHint"></div>
-  <div class="small">prototype v0.2</div>
+  <div class="small">prototype v0.3</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -979,7 +979,7 @@ const dots = RACERS.map(r => {
 
 /* ================= メインループ ================= */
 const clock = new THREE.Clock();
-let camPos = new THREE.Vector3(0, 25, 113), fovT = 62;
+let camPos = new THREE.Vector3(0, 2.9, 86), fovT = 62;
 let camSide = 0; // 0=縦向き後方視点 / 1=横向き側方追跡 (Speed Demons 2 参照) のブレンド係数
 function placeRacer(r, time){
   const { p, t, side } = frameAt(Math.max(0, r.s));
@@ -1060,19 +1060,22 @@ function animate(){
     v.sp.userData.shadow.scale.setScalar(v.sp.userData.worldH * 0.9);
   }
   for (const r of RACERS) placeRacer(r, time);
-  // カメラ: 縦向き区間は後方視点 (北固定・主人公が画面中央)、横向き区間はコースの南側・
+  // カメラ: 縦向き区間は低い後方視点 (ライダーのすぐ後ろ・主人公が画面下部中央に大きく、
+  // 先の道路が見えるバイクレース式チェイスカメラ)、横向き区間はコースの南側・
   // やや上から道路が左右に流れる横スクロール追跡 (Speed Demons 2 参照)。
   // 区間の境目は係数ブレンドによるカメラの回り込みでつなぎ、画面切り替えはしない
   const { p, t: ptan, side: pside } = frameAt(Math.max(0, player.s));
   const sideGoal = THREE.MathUtils.smoothstep(Math.abs(ptan.x), 0.45, 0.78);
   camSide += (sideGoal - camSide) * Math.min(1, dt * 2.4);
   const px = p.x + pside.x * player.lat, pz = p.z + pside.z * player.lat;
-  const chasePos = new THREE.Vector3(p.x, 25, p.z + 34);
+  // チェイス側はカメラ追従の遅れを速度の先読みで相殺し、ライダーとの距離を一定に保つ
+  const { p: cp } = frameAt(Math.max(0, player.s + player.speed * 0.14));
+  const chasePos = new THREE.Vector3(cp.x, 2.9, cp.z + 6.2);
   const sidePos = new THREE.Vector3(px - ptan.x * 3, 17.5, pz + 31);
   const target = chasePos.lerp(sidePos, camSide);
   camPos.lerp(target, 1 - Math.pow(0.0015, dt));
   camera.position.copy(camPos);
-  const chaseLook = new THREE.Vector3(p.x + player.lat * 0.4, 1.2, p.z - 6);
+  const chaseLook = new THREE.Vector3(cp.x + player.lat * 0.4, 1.4, cp.z - 8);
   const sideLook = new THREE.Vector3(px + ptan.x * 5, 1.6, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
   const fovGoal = (boosting ? 71 : 62) + camSide * 3;
