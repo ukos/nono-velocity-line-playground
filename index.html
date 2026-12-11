@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.3 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.5 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -508,6 +508,9 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
 .ctl { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--mako-border-mid); background: rgb(10 2 24 / 0.62); color: var(--mako-ink); font-size: 24px; display: flex; align-items: center; justify-content: center; }
 .ctl.on { background: rgb(124 58 237 / 0.55); }
 .ctl.boost { border-color: var(--mako-ink-yellow); color: var(--mako-ink-yellow); font-size: 15px; font-weight: 700; }
+#stickBase { position: relative; width: 124px; height: 124px; border-radius: 50%; border: 2px solid var(--mako-border-mid); background: rgb(10 2 24 / 0.45); pointer-events: auto; touch-action: none; }
+#stickKnob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--mako-border-hi); background: rgb(124 58 237 / 0.5); transform: translate(-50%, -50%); pointer-events: none; }
+#stickBase .stickLabel { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 10px; letter-spacing: 0.14em; color: var(--mako-ink-muted); pointer-events: none; }
 #count { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 92px; font-weight: 700; color: var(--mako-ink-yellow); text-shadow: 4px 4px 0 #000; z-index: 7; pointer-events: none; }
 #resultScreen { background: rgb(1 4 21 / 0.72); }
 .result-win { width: min(90vw, 440px); display: flex; flex-direction: column; gap: 8px; }
@@ -542,13 +545,10 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
 
 <div id="controls" class="hidden">
   <div class="ctlGroup">
-    <div class="ctl" id="btnL">◀</div>
-    <div class="ctl" id="btnR">▶</div>
+    <div id="stickBase"><div id="stickKnob"></div><div class="stickLabel">STICK</div></div>
   </div>
-  <div class="ctlGroup">
-    <div class="ctl" id="btnBrake" style="font-size:14px;font-weight:700">BRAKE</div>
+  <div class="ctlGroup" style="align-items:flex-end">
     <div class="ctl boost" id="btnBoost">BOOST</div>
-    <div class="ctl" id="btnAccel" style="font-size:14px;font-weight:700">ACCEL</div>
   </div>
 </div>
 
@@ -560,10 +560,10 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
   <div class="mako-window menu-win">
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
-    <div class="small">操作： ◀ ▶ でハンドル、ACCEL／BRAKE／BOOST ボタン。キーボードは ←→↑↓ と Shift（ブースト）でも操作できます。</div>
+    <div class="small">操作： スティックを倒してハンドル、上に倒してアクセル、下に倒してブレーキ。ボタンは BOOST のみ。キーボードは ←→↑↓ と Shift（ブースト）でも操作できます。</div>
   </div>
   <div id="gateHint"></div>
-  <div class="small">prototype v0.3</div>
+  <div class="small">prototype v0.5</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -722,15 +722,48 @@ for (const k in SPRITES) TEX[k] = SPRITES[k].map(f => ({ tex: loadTex(f.b64), w:
 
 /* ================= 3D シーン ================= */
 const renderer = new THREE.WebGLRenderer({ antialias: true });
+if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 document.getElementById('gl').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0a1030);
-scene.fog = new THREE.Fog(0x0a1030, 90, 340);
+scene.fog = new THREE.Fog(0x0d1433, 80, 430);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 900);
-scene.add(new THREE.AmbientLight(0x8899ff, 0.85));
-const sun = new THREE.DirectionalLight(0xfff2d8, 1.6); sun.position.set(40, 80, 20); scene.add(sun);
+scene.add(new THREE.AmbientLight(0x8899ff, 0.8));
+const sun = new THREE.DirectionalLight(0xb9c8ff, 1.15); sun.position.set(40, 80, 20); scene.add(sun);
+
+/* 空: グラデーションのドーム + 星 + 月 (v0.4 光・奥行き) */
+{
+  const skyGeo = new THREE.SphereGeometry(860, 24, 16);
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color(0x04060f) }, mid: { value: new THREE.Color(0x0d1433) }, hor: { value: new THREE.Color(0x27355f) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 vP; uniform vec3 top; uniform vec3 mid; uniform vec3 hor; void main(){ float h = normalize(vP).y; vec3 c = h > 0.22 ? mix(mid, top, smoothstep(0.22, 0.75, h)) : mix(hor, mid, smoothstep(-0.04, 0.22, h)); gl_FragColor = vec4(c, 1.0); }'
+  });
+  const sky = new THREE.Mesh(skyGeo, skyMat);
+  sky.position.set(220, 0, -180); scene.add(sky);
+  const starPos = new Float32Array(700 * 3);
+  for (let i = 0; i < 700; i++){
+    const a = Math.random() * Math.PI * 2, e = 0.12 + Math.random() * 1.35, r = 830;
+    starPos[i * 3] = 220 + Math.cos(a) * Math.cos(e) * r;
+    starPos[i * 3 + 1] = Math.sin(e) * r * 0.6;
+    starPos[i * 3 + 2] = -180 + Math.sin(a) * Math.cos(e) * r;
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xcdd8ff, size: 1.7, sizeAttenuation: false, transparent: true, opacity: 0.85, fog: false })));
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(24, 32), new THREE.MeshBasicMaterial({ color: 0xe8eeff, fog: false }));
+  moon.position.set(560, 235, -700); moon.lookAt(220, 0, -180); scene.add(moon);
+  const mg = document.createElement('canvas'); mg.width = mg.height = 128;
+  const mx = mg.getContext('2d');
+  const grd = mx.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(200,214,255,0.55)'); grd.addColorStop(1, 'rgba(200,214,255,0)');
+  mx.fillStyle = grd; mx.fillRect(0, 0, 128, 128);
+  const mGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(mg), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  mGlow.scale.set(150, 150, 1); mGlow.position.copy(moon.position); scene.add(mGlow);
+}
 
 const CP = [
  [0,80],[0,0],[0,-140],[0,-280],[30,-360],[110,-395],[200,-400],[330,-400],[430,-400],
@@ -785,30 +818,174 @@ function frameAt(s){
   dash.count = di;
   dash.geometry.rotateX(-Math.PI / 2);
   scene.add(dash);
+  // 路面の艶: 夜の明かりを映す薄いシーン (v0.4)
+  {
+    const sc = document.createElement('canvas'); sc.width = 64; sc.height = 64;
+    const sx = sc.getContext('2d');
+    const sg = sx.createLinearGradient(0, 0, 64, 0);
+    sg.addColorStop(0, 'rgba(70,90,150,0)');
+    sg.addColorStop(0.5, 'rgba(120,145,205,0.55)');
+    sg.addColorStop(1, 'rgba(70,90,150,0)');
+    sx.fillStyle = sg; sx.fillRect(0, 0, 64, 64);
+    const stex = new THREE.CanvasTexture(sc);
+    stex.wrapS = stex.wrapT = THREE.RepeatWrapping;
+    const sg2 = new THREE.BufferGeometry();
+    sg2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    sg2.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    sg2.setIndex(idx);
+    const sheen = new THREE.Mesh(sg2, new THREE.MeshBasicMaterial({ map: stex, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sheen.position.y = 0.02;
+    scene.add(sheen);
+  }
+  // 車線の破線 (中央ダッシュの両側) と横断歩道 (v0.4 密度)
+  {
+    const laneGeo = new THREE.PlaneGeometry(0.18, 2.4); laneGeo.rotateX(-Math.PI / 2);
+    const lane = new THREE.InstancedMesh(laneGeo, new THREE.MeshBasicMaterial({ color: 0xaebadd }), Math.floor(L / 7) * 2 + 4);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
+    let li = 0;
+    for (let s = 6; s < L - 4; s += 7){
+      const { p, t, side } = frameAt(s);
+      q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
+      for (const lo of [-3.25, 3.25]){
+        m4.compose(new THREE.Vector3(p.x + side.x * lo, 0.045, p.z + side.z * lo), q, one);
+        lane.setMatrixAt(li++, m4);
+      }
+    }
+    lane.count = li; scene.add(lane);
+    const cwGeo = new THREE.PlaneGeometry(1.05, 0.55); cwGeo.rotateX(-Math.PI / 2);
+    const cw = new THREE.InstancedMesh(cwGeo, new THREE.MeshBasicMaterial({ color: 0xc7d2ee }), 21);
+    let ci = 0;
+    for (const cs of [300, 900, 1500]){
+      const { p, t, side } = frameAt(cs);
+      q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
+      for (let k = -3; k <= 3; k++){
+        m4.compose(new THREE.Vector3(p.x + side.x * k * 1.7, 0.045, p.z + side.z * k * 1.7), q, one);
+        cw.setMatrixAt(ci++, m4);
+      }
+    }
+    cw.count = ci; scene.add(cw);
+  }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(1800, 1800), new THREE.MeshLambertMaterial({ color: 0x111a2e }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(220, -0.08, -180); scene.add(ground);
 }
-/* 建物 */
+/* ガードレールと街灯 (v0.4 密度・光) */
+const STREETLIGHTS = [];
 {
-  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128;
-  const cx = cv.getContext('2d');
-  cx.fillStyle = '#232a3d'; cx.fillRect(0, 0, 64, 128);
-  for (let y = 6; y < 122; y += 12) for (let x = 5; x < 58; x += 11){
-    cx.fillStyle = Math.random() < 0.55 ? '#ffd98a' : '#3d4a6b'; cx.fillRect(x, y, 7, 8);
+  const railGeo = new THREE.BoxGeometry(0.18, 0.5, 5.0);
+  const rail = new THREE.InstancedMesh(railGeo, new THREE.MeshLambertMaterial({ color: 0x8b95ad }), Math.floor(L / 5.1) * 2 + 4);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
+  let ri = 0;
+  for (let s = 2; s < L - 2; s += 5.1){
+    const { p, t, side } = frameAt(s);
+    q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
+    for (const sgn of [-1, 1]){
+      m4.compose(new THREE.Vector3(p.x + side.x * 7.6 * sgn, 0.55, p.z + side.z * 7.6 * sgn), q, one);
+      rail.setMatrixAt(ri++, m4);
+    }
   }
-  const tex = new THREE.CanvasTexture(cv);
-  const mat = new THREE.MeshLambertMaterial({ map: tex });
+  rail.count = ri; scene.add(rail);
+  const refGeo = new THREE.PlaneGeometry(0.34, 0.16);
+  const refs = new THREE.InstancedMesh(refGeo, new THREE.MeshBasicMaterial({ color: 0xff5a3c }), Math.floor(L / 13.6) * 2 + 4);
+  let fi = 0;
+  for (let s = 8; s < L - 2; s += 13.6){
+    const { p, t, side } = frameAt(s);
+    q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
+    for (const sgn of [-1, 1]){
+      m4.compose(new THREE.Vector3(p.x + side.x * 7.48 * sgn, 0.62, p.z + side.z * 7.48 * sgn), q, one);
+      refs.setMatrixAt(fi++, m4);
+    }
+  }
+  refs.count = fi; scene.add(refs);
+  const poleGeo = new THREE.CylinderGeometry(0.09, 0.13, 5.6, 6);
+  const poles = new THREE.InstancedMesh(poleGeo, new THREE.MeshLambertMaterial({ color: 0x3a4152 }), 170);
+  const headGeo = new THREE.SphereGeometry(0.3, 10, 8);
+  const heads = new THREE.InstancedMesh(headGeo, new THREE.MeshBasicMaterial({ color: 0xffd9a0 }), 170);
+  const coneGeo = new THREE.ConeGeometry(3.4, 5.6, 20, 1, true);
+  const cones = new THREE.InstancedMesh(coneGeo, new THREE.MeshBasicMaterial({ color: 0xffc37a, transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 170);
+  const poolGeo = new THREE.CircleGeometry(3.1, 20); poolGeo.rotateX(-Math.PI / 2);
+  const pools = new THREE.InstancedMesh(poolGeo, new THREE.MeshBasicMaterial({ color: 0xffc37a, transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false }), 170);
+  let pi = 0;
+  for (let s = 12; s < L - 10; s += 26){
+    const { p, side } = frameAt(s);
+    const sgn = (Math.floor(s / 26) % 2 === 0) ? 1 : -1;
+    const bx = p.x + side.x * 8.6 * sgn, bz = p.z + side.z * 8.6 * sgn;
+    const hx = p.x + side.x * 7.7 * sgn, hz = p.z + side.z * 7.7 * sgn;
+    m4.compose(new THREE.Vector3(bx, 2.8, bz), new THREE.Quaternion(), one); poles.setMatrixAt(pi, m4);
+    m4.compose(new THREE.Vector3(hx, 5.55, hz), new THREE.Quaternion(), one); heads.setMatrixAt(pi, m4);
+    m4.compose(new THREE.Vector3(hx, 2.75, hz), new THREE.Quaternion(), one); cones.setMatrixAt(pi, m4);
+    m4.compose(new THREE.Vector3(hx, 0.06, hz), new THREE.Quaternion(), one); pools.setMatrixAt(pi, m4);
+    STREETLIGHTS.push({ s, x: hx, z: hz });
+    pi++;
+  }
+  poles.count = heads.count = cones.count = pools.count = pi;
+  scene.add(poles); scene.add(heads); scene.add(cones); scene.add(pools);
+}
+/* 建物 (v0.4: 窓明かりを発光させ、2列配置で密度アップ) */
+const ROOF_LIGHTS = [];
+{
+  function buildingTex(warm){
+    // 窓明かりはテクスチャに焼き込み、Basic マテリアルで描く (夜景の見た目を保ちつつ軽量化)
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128;
+    const cx = cv.getContext('2d');
+    cx.fillStyle = '#171d2c'; cx.fillRect(0, 0, 64, 128);
+    for (let y = 6; y < 122; y += 12) for (let x = 5; x < 58; x += 11){
+      const lit = Math.random() < 0.55;
+      const col = warm ? '#ffd98a' : '#a9c6ff';
+      cx.fillStyle = lit ? col : '#2c3752'; cx.fillRect(x, y, 7, 8);
+    }
+    const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshBasicMaterial({ map });
+  }
+  const mats = [buildingTex(true), buildingTex(false), buildingTex(true)];
   const geo = new THREE.BoxGeometry(1, 1, 1);
-  for (let i = 0; i < 90; i++){
+  for (let i = 0; i < 150; i++){
     const s = Math.random() * L;
     const { p, side } = frameAt(s);
-    const off = (17 + Math.random() * 42) * (Math.random() < 0.5 ? -1 : 1);
-    const h = 9 + Math.random() * 34;
-    const b = new THREE.Mesh(geo, mat);
+    const far = i >= 100;
+    const off = (far ? 34 + Math.random() * 36 : 16 + Math.random() * 15) * (Math.random() < 0.5 ? -1 : 1);
+    const h = far ? 16 + Math.random() * 38 : 9 + Math.random() * 30;
+    const b = new THREE.Mesh(geo, mats[i % 3]);
     b.scale.set(10 + Math.random() * 12, h, 10 + Math.random() * 12);
     b.position.set(p.x + side.x * off, h / 2, p.z + side.z * off);
     b.rotation.y = Math.random() * 0.6;
     scene.add(b);
+    if (h > 30) ROOF_LIGHTS.push([b.position.x, h + 0.7, b.position.z]);
+  }
+  const rlGeo = new THREE.SphereGeometry(0.32, 8, 6);
+  const rl = new THREE.InstancedMesh(rlGeo, new THREE.MeshBasicMaterial({ color: 0xff3b30 }), Math.max(1, ROOF_LIGHTS.length));
+  const m4 = new THREE.Matrix4();
+  ROOF_LIGHTS.forEach((pt, i) => { m4.makeTranslation(pt[0], pt[1], pt[2]); rl.setMatrixAt(i, m4); });
+  rl.count = ROOF_LIGHTS.length; scene.add(rl);
+}
+/* ネオン看板 (文字なし・幾何学模様のみ) (v0.4) */
+{
+  function signTex(c1, c2, style){
+    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 64;
+    const cx = cv.getContext('2d');
+    cx.fillStyle = '#0b0e1c'; cx.fillRect(0, 0, 128, 64);
+    cx.strokeStyle = c1; cx.lineWidth = 4; cx.strokeRect(4, 4, 120, 56);
+    cx.fillStyle = c1;
+    if (style === 0){ cx.beginPath(); cx.arc(38, 32, 15, 0, Math.PI * 2); cx.fill(); cx.fillStyle = c2; cx.fillRect(66, 20, 44, 8); cx.fillRect(66, 36, 30, 8); }
+    else if (style === 1){ for (let k = 0; k < 4; k++){ cx.fillStyle = k % 2 ? c2 : c1; cx.fillRect(14 + k * 27, 16, 16, 32); } }
+    else { cx.beginPath(); cx.moveTo(24, 48); cx.lineTo(56, 14); cx.lineTo(78, 38); cx.lineTo(96, 20); cx.lineTo(110, 44); cx.lineWidth = 6; cx.strokeStyle = c2; cx.stroke(); cx.fillStyle = c1; cx.beginPath(); cx.arc(104, 18, 6, 0, Math.PI * 2); cx.fill(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  const designs = [
+    new THREE.MeshBasicMaterial({ map: signTex('#ff4fd8', '#37e0ff', 0) }),
+    new THREE.MeshBasicMaterial({ map: signTex('#f2c14e', '#7c3aed', 1) }),
+    new THREE.MeshBasicMaterial({ map: signTex('#37e0ff', '#ff7847', 2) }),
+    new THREE.MeshBasicMaterial({ map: signTex('#7c3aed', '#f2c14e', 0) }),
+  ];
+  const sGeo = new THREE.BoxGeometry(6.4, 3.1, 0.35);
+  for (let i = 0; i < 10; i++){
+    const s = 140 + i * 195 + Math.random() * 60;
+    const { p, side, t } = frameAt(Math.min(s, L - 30));
+    const sgn = i % 2 === 0 ? 1 : -1;
+    const sign = new THREE.Mesh(sGeo, designs[i % 4]);
+    sign.position.set(p.x + side.x * 11.5 * sgn, 4.6 + (i % 3), p.z + side.z * 11.5 * sgn);
+    sign.rotation.y = Math.atan2(t.x, t.z) + (sgn > 0 ? Math.PI : 0);
+    scene.add(sign);
   }
 }
 /* ゴールゲート */
@@ -838,25 +1015,48 @@ const RACERS = [
   { name: '大学生', key: 'r4', cpu: true, color: 0x2ec4b6, pace: 0.945 },
   { name: 'サラリーマン', key: 'r5', cpu: true, color: 0x3f7d5a, pace: 0.975 },
 ];
-function makeSprite(set, worldH){
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: set[0].tex, transparent: true }));
-  sp.userData = { set, worldH };
+const SHADOW_TEX = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const cx = cv.getContext('2d');
+  const g = cx.createRadialGradient(32, 32, 4, 32, 32, 31);
+  g.addColorStop(0, 'rgba(0,0,0,0.85)'); g.addColorStop(0.65, 'rgba(0,0,0,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(cv);
+})();
+function makeSprite(set, worldH, tint){
+  // fog:false = キャラクターに霞をかけない (ユーザー指示)。馴染ませは影と色味のみ
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: set[0].tex, transparent: true, fog: false, color: tint || 0xffffff }));
+  sp.userData = { set, worldH, refW: set.reduce((a, f) => a + f.w, 0) / set.length };
   setFrame(sp, 0);
   scene.add(sp);
-  const sh = new THREE.Mesh(new THREE.CircleGeometry(1.1, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 }));
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: SHADOW_TEX, transparent: true, opacity: 0.55, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.y = 0.04; scene.add(sh);
   sp.userData.shadow = sh;
   return sp;
+}
+const GLOW_TEX = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const cx = cv.getContext('2d');
+  const g = cx.createRadialGradient(32, 32, 2, 32, 32, 31);
+  g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.4, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(cv);
+})();
+function makeGlow(color, scale, opacity){
+  const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  g.scale.set(scale, scale, 1); scene.add(g);
+  return g;
 }
 function setFrame(sp, i){
   const set = sp.userData.set, f = set[i % set.length];
   sp.material.map = f.tex;
   const h = sp.userData.worldH;
-  sp.scale.set(h * f.w / f.h, h, 1);
+  // 幅はセット共通の基準値で固定する: コマごとの幅変化による横方向の脈動 (グラグラ) を防ぐ
+  sp.scale.set(h * sp.userData.refW / f.h, h, 1);
 }
 for (const r of RACERS){
-  r.spE = makeSprite(TEX[r.key + '_e'], 2.05);
-  r.spN = makeSprite(TEX[r.key + '_n'], 2.05);
+  r.spE = makeSprite(TEX[r.key + '_e'], 2.05, 0xaebadd);
+  r.spN = makeSprite(TEX[r.key + '_n'], 2.05, 0xaebadd);
   r.s = 0; r.lat = 0; r.speed = 0; r.fin = 0;
 }
 const VEH_TYPES = {
@@ -870,8 +1070,10 @@ function addVehicle(type, s, lat, speed){
   let key = type + (eastish ? '_e' : '_n');
   if (type === 'taxi' && !eastish && lat > 0) key = 'taxi_s'; // 対向タクシーは正面
   const set = TEX[key] || TEX[type + '_e'];
-  const sp = makeSprite(set, VEH_TYPES[type].h);
-  VEHICLES.push({ sp, s, lat, speed, type, set });
+  const sp = makeSprite(set, VEH_TYPES[type].h, 0xb6c2de);
+  const front = (type === 'taxi' && key === 'taxi_s');
+  const glow = makeGlow(front ? 0xfff3c4 : 0xff2a20, front ? 2.4 : 1.7, front ? 0.5 : 0.55);
+  VEHICLES.push({ sp, s, lat, speed, type, set, glow, front });
   return sp;
 }
 addVehicle('sedan', 120, -2.6, 9); addVehicle('compact', 210, 2.8, 10);
@@ -881,14 +1083,49 @@ addVehicle('trailer', 760, 3.4, 0); addVehicle('compact', 850, -2.7, 9);
 addVehicle('taxi', 960, -3.0, 0); addVehicle('van', 1060, 2.8, 8);
 addVehicle('truck', 1180, 2.9, 7); addVehicle('sedan', 1300, -2.6, 10);
 addVehicle('trailer', 1420, -3.4, 0); addVehicle('taxi', 1520, 2.7, 9);
+addVehicle('sedan', 300, 3.1, 11); addVehicle('compact', 470, -3.2, 9);
+addVehicle('taxi', 700, -2.7, 10); addVehicle('van', 920, 3.0, 8);
+addVehicle('sedan', 1120, -3.1, 11); addVehicle('compact', 1260, 2.7, 9);
+addVehicle('truck', 1360, -2.9, 7); addVehicle('taxi', 1620, -2.8, 0);
+addVehicle('van', 1740, 2.9, 8); addVehicle('sedan', 1860, -2.6, 10);
+addVehicle('compact', 1960, 3.0, 9);
 
 /* 風切りライン */
-const WIND_N = 42, windPos = new Float32Array(WIND_N * 6), windDat = [];
+const WIND_N = 64, windPos = new Float32Array(WIND_N * 6), windDat = [];
 const windGeo = new THREE.BufferGeometry();
 windGeo.setAttribute('position', new THREE.BufferAttribute(windPos, 3));
 const wind = new THREE.LineSegments(windGeo, new THREE.LineBasicMaterial({ color: 0xe6dcff, transparent: true, opacity: 0 }));
 scene.add(wind);
 for (let i = 0; i < WIND_N; i++) windDat.push({ a: Math.random() * Math.PI * 2, r: 1.6 + Math.random() * 2.6, z: Math.random() * 26, len: 2 + Math.random() * 3 });
+
+/* ============ v0.4: 動的な光とブーストの軌跡 ============ */
+const dynLights = [];
+for (let i = 0; i < 3; i++){ const pl = new THREE.PointLight(0xffc37a, 0, 55, 1.6); scene.add(pl); dynLights.push(pl); }
+const headSpot = new THREE.SpotLight(0xfff3c4, 0, 46, 0.52, 0.55, 1.2);
+scene.add(headSpot); scene.add(headSpot.target);
+const headPoolGeo = new THREE.CircleGeometry(3.4, 22); headPoolGeo.rotateX(-Math.PI / 2);
+const headPool = new THREE.Mesh(headPoolGeo, new THREE.MeshBasicMaterial({ map: GLOW_TEX, color: 0xffedb8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+headPool.scale.set(0.75, 1, 1.9); scene.add(headPool);
+const tailGlow = makeGlow(0xff2a20, 1.5, 0.0);
+const boostGlow = makeGlow(0x9a6bff, 3.4, 0.0);
+const TRAIL_N = 26;
+const trailPos = new Float32Array(TRAIL_N * 2 * 2 * 3);
+const trailCol = new Float32Array(TRAIL_N * 2 * 2 * 3);
+const trailIdx = [];
+for (let i = 0; i < TRAIL_N - 1; i++) for (let r = 0; r < 2; r++){
+  const a = (i * 2 + r) * 2;
+  trailIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+}
+const trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+trailGeo.setAttribute('color', new THREE.BufferAttribute(trailCol, 3));
+trailGeo.setIndex(trailIdx);
+const trailMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+const trail = new THREE.Mesh(trailGeo, trailMat);
+trail.frustumCulled = false; scene.add(trail);
+const trailHist = [];
+let trailFade = 0;
+const TRAIL_C = new THREE.Color(0x8a5cff);
 
 /* ================= レース進行 ================= */
 const $ = id => document.getElementById(id);
@@ -905,6 +1142,7 @@ function resetRace(){
     r.speed = 0; r.fin = 0;
   });
   boostGauge = 60; raceTime = 0; boosting = false;
+  camLookS = 0; stick.x = 0; stick.y = 0;
 }
 function startCountdown(){
   resetRace();
@@ -964,7 +1202,28 @@ function bindBtn(id, key){
   el.addEventListener('pointerdown', on);
   el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
 }
-bindBtn('btnL', 'l'); bindBtn('btnR', 'r'); bindBtn('btnAccel', 'acc'); bindBtn('btnBrake', 'brk'); bindBtn('btnBoost', 'bst');
+bindBtn('btnBoost', 'bst');
+/* 仮想スティック: 左右=ハンドル / 上=アクセル / 下=ブレーキ (v0.5) */
+const stick = { x: 0, y: 0 };
+{
+  const base = $('stickBase'), knob = $('stickKnob');
+  let stickId = null;
+  const setKnob = () => { knob.style.transform = `translate(calc(-50% + ${stick.x * 34}px), calc(-50% + ${stick.y * 34}px))`; };
+  const fromEvent = e => {
+    const r = base.getBoundingClientRect();
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const m = Math.hypot(dx, dy);
+    if (m > 1){ dx /= m; dy /= m; }
+    if (Math.hypot(dx, dy) < 0.14){ dx = 0; dy = 0; }
+    stick.x = dx; stick.y = dy; setKnob();
+  };
+  const reset = () => { stick.x = 0; stick.y = 0; stickId = null; setKnob(); };
+  base.addEventListener('pointerdown', e => { stickId = e.pointerId; base.setPointerCapture(e.pointerId); fromEvent(e); e.preventDefault(); });
+  base.addEventListener('pointermove', e => { if (e.pointerId === stickId) fromEvent(e); });
+  base.addEventListener('pointerup', reset);
+  base.addEventListener('pointercancel', reset);
+}
 const KEYMAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'acc', KeyW: 'acc', ArrowDown: 'brk', KeyS: 'brk', ShiftLeft: 'bst', ShiftRight: 'bst', Space: 'bst' };
 addEventListener('keydown', e => { const k = KEYMAP[e.code]; if (k){ input[k] = true; e.preventDefault(); } });
 addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k){ input[k] = false; e.preventDefault(); } });
@@ -980,21 +1239,23 @@ const dots = RACERS.map(r => {
 /* ================= メインループ ================= */
 const clock = new THREE.Clock();
 let camPos = new THREE.Vector3(0, 2.9, 86), fovT = 62;
+let camLookS = 0; // カメラ先読み位置の平滑化 (レイのグラグラ対策)
 let camSide = 0; // 0=縦向き後方視点 / 1=横向き側方追跡 (Speed Demons 2 参照) のブレンド係数
 function placeRacer(r, time){
   const { p, t, side } = frameAt(Math.max(0, r.s));
   const x = p.x + side.x * r.lat, z = p.z + side.z * r.lat;
-  const bob = r.speed > 1 ? Math.sin(time * 18 + r.s) * 0.05 : 0;
+  const bob = r.speed > 1 ? Math.sin(time * 9 + r.s * 0.5) * 0.018 : 0;
   const eastish = Math.abs(t.x) >= Math.abs(t.z);
   const sp = eastish ? r.spE : r.spN;
   const other = eastish ? r.spN : r.spE;
   other.visible = false; other.userData.shadow.visible = false;
   sp.visible = true; sp.userData.shadow.visible = true;
-  const fr = Math.floor(time * (3 + r.speed * 0.45)) % sp.userData.set.length;
+  const fr = Math.floor(time * (2.5 + r.speed * 0.25)) % sp.userData.set.length;
   setFrame(sp, fr);
   if (eastish && t.x < 0) sp.scale.x *= -1; // 西向きは東向き素材の左右反転
   sp.position.set(x, sp.userData.worldH / 2 + 0.12 + bob, z);
   sp.userData.shadow.position.set(x, 0.05, z);
+  sp.userData.shadow.scale.set(Math.abs(sp.scale.x) * 0.52, sp.userData.worldH * 0.5, 1);
 }
 function animate(){
   requestAnimationFrame(animate);
@@ -1010,15 +1271,17 @@ function animate(){
     raceTime += dt;
     // プレイヤー
     const maxSpd = boosting ? 55 : 38;
-    if (input.acc) player.speed += 15 * dt;
-    if (input.brk) player.speed -= 30 * dt;
+    const accAmt = Math.min(1, (input.acc ? 1 : 0) + Math.max(0, -stick.y));
+    const brkAmt = Math.min(1, (input.brk ? 1 : 0) + Math.max(0, stick.y));
+    if (accAmt > 0) player.speed += 15 * accAmt * dt;
+    if (brkAmt > 0) player.speed -= 30 * brkAmt * dt;
     player.speed -= player.speed * 0.35 * dt + 1.2 * dt;
     boosting = input.bst && boostGauge > 0 && player.speed > 4;
     if (boosting){ player.speed += 22 * dt; boostGauge = Math.max(0, boostGauge - 30 * dt); }
     else boostGauge = Math.min(100, boostGauge + 4.5 * dt);
     player.speed = Math.max(0, Math.min(maxSpd + 6, player.speed));
-    if (input.l) player.lat -= 7.5 * dt;
-    if (input.r) player.lat += 7.5 * dt;
+    const steer = Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
+    player.lat += steer * 7.5 * dt;
     const offRoad = Math.abs(player.lat) > 6.2;
     if (offRoad) player.speed = Math.max(0, player.speed - 14 * dt);
     player.lat = Math.max(-8.4, Math.min(8.4, player.lat));
@@ -1057,7 +1320,12 @@ function animate(){
     const { p, side } = frameAt(Math.max(0, v.s));
     v.sp.position.set(p.x + side.x * v.lat, v.sp.userData.worldH / 2 + 0.1, p.z + side.z * v.lat);
     v.sp.userData.shadow.position.set(v.sp.position.x, 0.05, v.sp.position.z);
-    v.sp.userData.shadow.scale.setScalar(v.sp.userData.worldH * 0.9);
+    v.sp.userData.shadow.scale.set(v.sp.userData.worldH * 0.95, v.sp.userData.worldH * 0.55, 1);
+    if (v.glow){
+      const gt = frameAt(Math.max(0, v.s)).t;
+      const behind = v.front ? 1 : -1;
+      v.glow.position.set(v.sp.position.x + gt.x * behind * v.sp.userData.worldH * 0.42, 0.85, v.sp.position.z + gt.z * behind * v.sp.userData.worldH * 0.42);
+    }
   }
   for (const r of RACERS) placeRacer(r, time);
   // カメラ: 縦向き区間は低い後方視点 (ライダーのすぐ後ろ・主人公が画面下部中央に大きく、
@@ -1069,7 +1337,8 @@ function animate(){
   camSide += (sideGoal - camSide) * Math.min(1, dt * 2.4);
   const px = p.x + pside.x * player.lat, pz = p.z + pside.z * player.lat;
   // チェイス側はカメラ追従の遅れを速度の先読みで相殺し、ライダーとの距離を一定に保つ
-  const { p: cp } = frameAt(Math.max(0, player.s + player.speed * 0.14));
+  camLookS += (player.s + player.speed * 0.14 - camLookS) * Math.min(1, dt * 6);
+  const { p: cp } = frameAt(Math.max(0, camLookS));
   const chasePos = new THREE.Vector3(cp.x, 2.9, cp.z + 6.2);
   const sidePos = new THREE.Vector3(px - ptan.x * 3, 17.5, pz + 31);
   const target = chasePos.lerp(sidePos, camSide);
@@ -1078,9 +1347,65 @@ function animate(){
   const chaseLook = new THREE.Vector3(cp.x + player.lat * 0.4, 1.4, cp.z - 8);
   const sideLook = new THREE.Vector3(px + ptan.x * 5, 1.6, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
-  const fovGoal = (boosting ? 71 : 62) + camSide * 3;
+  const spdF = THREE.MathUtils.clamp(player.speed / 55, 0, 1);
+  const fovGoal = (boosting ? 71 : 62) + camSide * 3 + spdF * 3;
   camera.fov += (fovGoal - camera.fov) * Math.min(1, dt * 5);
   camera.updateProjectionMatrix();
+  // 街灯の実光源をプレイヤー近傍へ付け替え (v0.4 光)
+  {
+    let li = 0;
+    for (const sl of STREETLIGHTS){
+      if (li >= dynLights.length) break;
+      const d = sl.s - player.s;
+      if (d > -6 && d < 60){
+        dynLights[li].position.set(sl.x, 5.3, sl.z);
+        dynLights[li].intensity = 55;
+        li++;
+      }
+    }
+    for (; li < dynLights.length; li++) dynLights[li].intensity = 0;
+  }
+  // プレイヤーのヘッドライトとテール (v0.4 光・馴染ませ)
+  {
+    const pp = player.spN.visible ? player.spN : player.spE;
+    const vis = state === 'race' || state === 'count';
+    const inten = vis ? 160 : 0;
+    headSpot.intensity += (inten - headSpot.intensity) * Math.min(1, dt * 8);
+    if (headSpot.intensity > 1){
+      headSpot.position.set(pp.position.x, 1.35, pp.position.z);
+      headSpot.target.position.set(pp.position.x + ptan.x * 14, 0.2, pp.position.z + ptan.z * 14);
+      headPool.position.set(pp.position.x + ptan.x * 5.2, 0.07, pp.position.z + ptan.z * 5.2);
+      headPool.material.opacity = 0.30 * (headSpot.intensity / 160);
+      tailGlow.position.set(pp.position.x - ptan.x * 0.9, 0.95, pp.position.z - ptan.z * 0.9);
+      tailGlow.material.opacity = 0.55;
+    } else { headPool.material.opacity = 0; tailGlow.material.opacity = 0; }
+  }
+  // ブーストの軌跡 (v0.4 速度感)
+  {
+    trailFade += ((boosting && state === 'race' ? 1 : 0) - trailFade) * Math.min(1, dt * 7);
+    if (state === 'race' && player.speed > 3){
+      trailHist.unshift({ x: px, z: pz, sx: pside.x, sz: pside.z });
+      if (trailHist.length > TRAIL_N) trailHist.pop();
+    }
+    const n = trailHist.length;
+    for (let i = 0; i < TRAIL_N; i++){
+      const h = trailHist[Math.min(i, Math.max(0, n - 1))] || { x: px, z: pz, sx: pside.x, sz: pside.z };
+      const fade = (1 - i / TRAIL_N) * trailFade;
+      for (let r = 0; r < 2; r++){
+        const lo = r === 0 ? -0.38 : 0.38, vi = (i * 2 + r) * 2;
+        trailPos[vi * 3] = h.x + h.sx * (lo - 0.14); trailPos[vi * 3 + 1] = 0.32; trailPos[vi * 3 + 2] = h.z + h.sz * (lo - 0.14);
+        trailPos[vi * 3 + 3] = h.x + h.sx * (lo + 0.14); trailPos[vi * 3 + 4] = 0.32; trailPos[vi * 3 + 5] = h.z + h.sz * (lo + 0.14);
+        trailCol[vi * 3] = TRAIL_C.r * fade; trailCol[vi * 3 + 1] = TRAIL_C.g * fade; trailCol[vi * 3 + 2] = TRAIL_C.b * fade;
+        trailCol[vi * 3 + 3] = TRAIL_C.r * fade; trailCol[vi * 3 + 4] = TRAIL_C.g * fade; trailCol[vi * 3 + 5] = TRAIL_C.b * fade;
+      }
+    }
+    trailGeo.attributes.position.needsUpdate = true;
+    trailGeo.attributes.color.needsUpdate = true;
+    trail.visible = trailFade > 0.02 && n > 2;
+    boostGlow.position.set(px - ptan.x * 1.1, 1.0, pz - ptan.z * 1.1);
+    boostGlow.material.opacity = trailFade * 0.5;
+    boostGlow.scale.setScalar(3.2 + Math.sin(time * 22) * 0.35 * trailFade);
+  }
   // 風切り
   const wOp = state === 'race' ? Math.max(0, (player.speed - 16) / 40) * (boosting ? 1 : 0.55) : 0;
   wind.material.opacity += (wOp - wind.material.opacity) * Math.min(1, dt * 6);
@@ -1099,7 +1424,7 @@ function animate(){
   }
   renderer.render(scene, camera);
 }
-window.VL_DEBUG = { RACERS, VEHICLES, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; } };
+window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; } };
 resetRace();
 animate();
 addEventListener('resize', () => {
