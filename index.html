@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.9 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.10 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.9</div>
+  <div class="small">prototype v0.10</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1072,11 +1072,13 @@ for (const r of RACERS){
   r.spN = makeSprite(TEX[r.key + '_n'], 2.05, 0xaebadd, r.key === 'rei' ? [0, 1] : null);
   if (r.key === 'rei'){
     // v0.9 ユーザー指示: 傾きの絵はハンドルを切っている間だけ使う。真っ直ぐの時は使わない
-    // 北向き: 直立=[0,1] / 傾き=2コマ目 (右傾きのみの絵。左へ切る時は左右反転して使う)
-    r.spN.userData.straight = [0, 1];
+    // v0.10 ユーザー承認: 直進表示は1枚固定。N0⇔N1 / E0⇔E2 の2枚切替は、2枚の頭部位置が
+    // 左右に大きくずれるため、切替のたびに振動して見えた (実測: 北で体高の約7.8%)
+    // 北向き: 直進=0コマ目のみ / 傾き=2コマ目 (右傾きのみの絵。左へ切る時は左右反転して使う)
+    r.spN.userData.straight = [0];
     r.spN.userData.lean = { frame: 2, mirrorable: true };
-    // 横向き: 直立=[0,2] / 傾き=1コマ目 (前傾の絵)
-    r.spE.userData.straight = [0, 2];
+    // 横向き: 直進=0コマ目のみ / 傾き=1コマ目 (前傾の絵)
+    r.spE.userData.straight = [0];
     r.spE.userData.lean = { frame: 1, mirrorable: false };
   }
   r.s = 0; r.lat = 0; r.speed = 0; r.fin = 0;
@@ -1265,7 +1267,8 @@ let camSide = 0; // 0=縦向き後方視点 / 1=横向き側方追跡 (Speed Dem
 function placeRacer(r, time){
   const { p, t, side } = frameAt(Math.max(0, r.s));
   const x = p.x + side.x * r.lat, z = p.z + side.z * r.lat;
-  const bob = r.speed > 1 ? Math.sin(time * 9 + r.s * 0.5) * 0.018 : 0;
+  // v0.10 ユーザー承認: プレイヤー (レイ) の上下ボブは外す (グラグラの副因だったため)。CPU は従来どおり
+  const bob = r.cpu && r.speed > 1 ? Math.sin(time * 9 + r.s * 0.5) * 0.018 : 0;
   const eastish = Math.abs(t.x) >= Math.abs(t.z);
   const sp = eastish ? r.spE : r.spN;
   const other = eastish ? r.spN : r.spE;
@@ -1274,8 +1277,9 @@ function placeRacer(r, time){
   const fi = Math.floor(time * (2.5 + r.speed * 0.25));
   let flipX = eastish && t.x < 0; // 西向きは東向き素材の左右反転
   if (!r.cpu && sp.userData.lean){
-    // レイ専用 (v0.9 ユーザー指示): 直進中は直立コマだけを回し、傾きの絵は
-    // ハンドルを切っている間だけ出す。入力はスティック横と左右キーの合算で見る
+    // レイ専用 (v0.9 ユーザー指示 / v0.10 ユーザー承認): 直進中は直立の1枚 (0コマ目) に
+    // 固定して切り替えず、傾きの絵はハンドルを切っている間だけ出す。
+    // 入力はスティック横と左右キーの合算で見る
     const steerNow = Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
     const lean = sp.userData.lean, st = sp.userData.straight;
     if (Math.abs(steerNow) > 0.25){
