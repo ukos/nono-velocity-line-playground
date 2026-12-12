@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.23 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.24 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -568,7 +568,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.23</div>
+  <div class="small">prototype v0.24</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1136,6 +1136,10 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const tt = tans[bi], q = pts[bi];
       const lat = (bx - q.x) * (-tt.z) + (bz - q.z) * tt.x;
       b.userData.camLat = lat * (tt.x >= 0 ? 1 : -1);
+      // v0.24: カメラは常にコースの南側にあるため、南への絶対オフセットも保持する。
+      // camLat は最も近いコース点の接線で符号を決めるため、コーナー付近では
+      // 隣のレグの接線を拾って符号が実像と食い違うことがある (手前判定の取りこぼし)
+      b.userData.southOff = bz - q.z;
       // v0.19: カーブの曲がりかけの透過判定用に、最も近いコース点の進行距離と接線も保持する
       b.userData.sNear = bi / SAMPLES * L;
       b.userData.tanX = tt.x;
@@ -1312,6 +1316,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     scene.add(sign);
     sign.userData.fadeR = 3.4;
     sign.userData.camLat = 11.5 * sgn * (t.x >= 0 ? 1 : -1); // v0.18: 建物と同じカメラ側の横位置 (看板も一律透過の対象)
+    sign.userData.southOff = sign.position.z - p.z; // v0.24: 建物と同じ南オフセット
     sign.userData.sNear = Math.min(s, L - 30); sign.userData.tanX = t.x; // v0.19: カーブの曲がりかけの透過判定用
     sign.userData.fadeTop = sign.position.y + 1.6; sign.userData.fadeBot = sign.position.y - 1.6; sign.userData.fadeO = 1;
     FADE_OBJECTS.push(sign);
@@ -1814,7 +1819,7 @@ function placeRacer(r, time){
   const fi = Math.floor(time * (2.5 + r.speed * 0.25));
   // 操舵量: プレイヤーは入力、CPU は横位置の変化速度から推定する
   let steerNow;
-  if (!r.cpu) steerNow = Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
+  if (!r.cpu) steerNow = r.steerVis !== undefined ? r.steerVis : Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
   else steerNow = Math.max(-1, Math.min(1, (r.lat - r.prevLat) * 2.4));
   r.prevLat = r.lat;
   if (sp.userData.straight){
@@ -1875,8 +1880,19 @@ function animate(){
     raceTime += dt;
     // プレイヤー
     const maxSpd = boosting ? 55 : 38;
-    const accAmt = Math.min(1, (input.acc ? 1 : 0) + Math.max(0, -stick.y));
-    const brkAmt = Math.min(1, (input.brk ? 1 : 0) + Math.max(0, stick.y));
+    // v0.24 ユーザー指示: 真横視点の間はスティックを画面の向きに合わせる。
+    // 進行方向へ倒す=アクセル、逆方向=ブレーキ、上下=車線変更 (上が奥の車線、
+    // 下が手前の車線)。キーボードも同じ読み替え (左右=加減速、上下=車線変更)。
+    // チェイス視点との間は camSide でブレンドし、切替わりで操作が跳ねないようにする
+    const tanNow = racerFrame(player).t;
+    const sgnT = tanNow.x >= 0 ? 1 : -1;
+    const sideKeys = camSide > 0.5;
+    const keyAcc = sideKeys ? (sgnT > 0 ? input.r : input.l) : input.acc;
+    const keyBrk = sideKeys ? (sgnT > 0 ? input.l : input.r) : input.brk;
+    const keySteer = sideKeys ? ((input.brk ? 1 : 0) - (input.acc ? 1 : 0)) * sgnT
+                               : (input.l ? -1 : 0) + (input.r ? 1 : 0);
+    const accAmt = Math.min(1, (keyAcc ? 1 : 0) + (1 - camSide) * Math.max(0, -stick.y) + camSide * Math.max(0, stick.x * sgnT));
+    const brkAmt = Math.min(1, (keyBrk ? 1 : 0) + (1 - camSide) * Math.max(0, stick.y) + camSide * Math.max(0, -stick.x * sgnT));
     if (accAmt > 0) player.speed += 15 * accAmt * dt;
     if (brkAmt > 0) player.speed -= 30 * brkAmt * dt;
     player.speed -= player.speed * 0.35 * dt + 1.2 * dt;
@@ -1889,7 +1905,8 @@ function animate(){
     if (boosting){ player.speed += 22 * dt; boostGauge = Math.max(0, boostGauge - 30 * dt); if (boostGauge <= 0) boostCutoff = true; }
     else boostGauge = Math.min(100, boostGauge + 4.5 * dt);
     player.speed = Math.max(0, Math.min(maxSpd + 6, player.speed));
-    const steer = Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
+    const steer = Math.max(-1, Math.min(1, keySteer + (1 - camSide) * stick.x + camSide * stick.y * sgnT));
+    player.steerVis = steer; // v0.24: 傾きの絵の選択にも同じ実効操舵を使う
     player.lat += steer * 7.5 * dt;
     if (player.route === 'up'){
       // 上段: ガードレールがあるので横は ±5.6 まで。端に寄ると減速 (レール擦り)
@@ -1975,15 +1992,19 @@ function animate(){
   // 途中 (まだ西や斜めを向いている間) は狙いが北へ先行し、レイが画面外へ出た。
   // 錨は camLookS 地点の接線基準にする (北向き直線では従来と同一の位置になる)
   const chasePos = new THREE.Vector3(cp.x - ct.x * 8.6, 4.6 + pgy, cp.z - ct.z * 8.6);
-  const sidePos = new THREE.Vector3(px - ptan.x * 3, 17.5 + pgy * 0.6, pz + 31);
+  // v0.24 ユーザー指示 (横向きのレースを真横にして): 従来は南側・高さ17.5・距離31の
+  // 斜め上からだったため、道路が斜めに流れ「真横」になっていなかった。カメラを
+  // コースの真南・低い位置 (高さ4.0・距離24) に置き、視線をほぼ水平にして、
+  // 道路が画面を横に流れ、バイクが真横の姿で写る構図にする
+  const sidePos = new THREE.Vector3(px - ptan.x * 2, 4.0 + pgy, pz + 24);
   const target = chasePos.lerp(sidePos, camSide);
   camPos.lerp(target, 1 - Math.pow(0.0015, dt));
   camera.position.copy(camPos);
   const chaseLook = new THREE.Vector3(cp.x + ct.x * 9 + cs.x * player.lat * 0.4, 1.1 + pgy, cp.z + ct.z * 9 + cs.z * player.lat * 0.4);
-  const sideLook = new THREE.Vector3(px + ptan.x * 5, 1.6 + pgy, pz);
+  const sideLook = new THREE.Vector3(px + ptan.x * 4, 1.5 + pgy, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
   const spdF = THREE.MathUtils.clamp(player.speed / 55, 0, 1);
-  const fovGoal = (boosting ? 71 : 62) + camSide * 3 + spdF * 3;
+  const fovGoal = (boosting ? 71 : 62) + camSide * 6 + spdF * 3;
   camera.fov += (fovGoal - camera.fov) * Math.min(1, dt * 5);
   camera.updateProjectionMatrix();
   // 手前オブジェクトの透過 (v0.9 ユーザー指示): カメラとプレイヤーの間に割り込んで
@@ -2022,25 +2043,35 @@ function animate(){
       // 外し、カメラ側 (camLat>0.5) の建物・看板は距離を問わず一律に透かす。
       // 効き始めも camSide 0.25 に早める
       if (camSide > 0.25 && m.userData.camLat !== undefined && m.userData.camLat > 0.5) occl = true;
+      // v0.24 ユーザー報告 (実機で手前の建物がまだ透過されない): camLat はコーナー
+      // 付近で隣レグの接線を拾い符号が食い違うことがある。真横視点ではカメラは
+      // 常に真南にあるため、コース中心より南にあるオブジェクトは、プレイヤーの
+      // 前後 (sNear が -60..+85) にある限り一律に手前として透かす (接線不使用)
+      if (!occl && camSide > 0.5 && m.userData.southOff !== undefined && m.userData.southOff > 2 && m.userData.sNear !== undefined && (m.userData.sNear - player.s) > -60 && (m.userData.sNear - player.s) < 85) occl = true;
       // v0.19 ユーザー指示: カーブの曲がりかけでも手前を透過させる。横向き区間の
       // 近くにいる間は、カメラ側のオブジェクトを camSide の立ち上がりを待たずに
       // 透かす (曲がりかけではカメラがまだ回りきっておらず、先の区間の手前側の
       // 建物が画面を覆うため)。範囲はコーナー全長をカバーするため前方に広く取る
       // (実測: 最初のコーナーは接線の横成分 0.35 を超えてから約160先まで続く)
       if (!occl && m.userData.camLat !== undefined && m.userData.camLat > 0.5 && m.userData.sNear !== undefined && Math.abs(m.userData.tanX) > 0.35 && (m.userData.sNear - player.s) > -40 && (m.userData.sNear - player.s) < 185) occl = true;
-      // v0.21 画面基準の透過 (横向き系の視点のみ): コーナーではコース基準の
-      // 左右判定が実像とずれる (外側の低いビルが屋根で画面下部を覆うのに
-      // camLat では向こう側になる)。画面に投影した建物の円盤が、プレイヤー
-      // 付近〜画面下部の道路ゾーンにかかり、かつ手前側の縁がプレイヤーより
-      // 近ければ透過させる。向こう側の高いビル群 (背景) は縁が遠く対象外
-      if (!occl && camSide > 0.25 && m.userData.fx !== undefined){
+      // v0.21 画面基準の透過を v0.24 で作り直し (ユーザー報告: 実機で手前の建物が
+      // まだ透過されない)。ハーネスでコース全域を走査すると、視線 (カメラ→
+      // プレイヤー中心) を遮る建物は全て透過していた。実機のスクリーンショットで
+      // 不透明に残る建物は、視線そのものは遮らないが、屋根や壁の面がプレイヤー
+      // 周辺の画面領域 (特に真下) を覆い、道路を隠して「ビルの上に乗っている」
+      // ように見せる建物だった。判定を画面基準に一本化する: 投影した建物の
+      // 円盤がプレイヤーの画面位置の周辺 (下方向へ広め) にかかり、かつ建物の
+      // 手前側の縁がプレイヤーより近ければ透過させる。camSide のゲートは外し、
+      // コーナーの出入り (視点ブレンド中) でも効くようにする。向こう側の高い
+      // ビル群 (背景) は縁がプレイヤーより遠いため対象外
+      if (!occl && m.userData.fx !== undefined){
         const mdx2 = m.position.x - cv.x, mdz2 = m.position.z - cv.z;
         const md = Math.sqrt(mdx2 * mdx2 + mdz2 * mdz2);
-        if (md - m.userData.fadeR < pDist + 12){
+        if (md - m.userData.fadeR < pDist + 4){
           _sv.set(m.position.x, m.userData.fadeTop * 0.5, m.position.z).project(camera);
           if (_sv.z < 1){
-            const rho = Math.min(1.2, (m.userData.fadeR + m.userData.fadeTop * 0.4) / Math.max(8, md) * 1.6);
-            if (Math.abs(_sv.x) < 1 + rho && _sv.y - rho < pvNdc.y + 0.25 && _sv.y + rho > -1.05) occl = true;
+            const rho = Math.min(1.4, (m.userData.fadeR + m.userData.fadeTop * 0.5) / Math.max(8, md) * 1.35);
+            if (Math.abs(_sv.x - pvNdc.x) < rho + 0.30 && _sv.y - rho < pvNdc.y + 0.30 && _sv.y + rho > pvNdc.y - 0.85) occl = true;
           }
         }
       }
