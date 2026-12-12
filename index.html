@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.15 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.16 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.15</div>
+  <div class="small">prototype v0.16</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -770,10 +770,14 @@ const sun = new THREE.DirectionalLight(0xb9c8ff, 1.15); sun.position.set(40, 80,
   mGlow.scale.set(150, 150, 1); mGlow.position.copy(moon.position); scene.add(mGlow);
 }
 
+/* コース形状の規則 (v0.16 ユーザー指示): カーブは最大90度まで。進行方向は北・東・
+   西のみで、南向き区間は作らない。横向き区間の次のカーブは北へ戻る方向に限る
+   (さらに90度曲がって南向きにしない)。北上しながら蛇行する形に組み替えた —
+   制御点の z は単調非増加で、東/西の直線でも z はほぼ一定に保つ */
 const CP = [
  [0,80],[0,0],[0,-140],[0,-280],[30,-360],[110,-395],[200,-400],[330,-400],[430,-400],
- [505,-385],[540,-320],[545,-230],[545,-90],[520,-20],[450,15],[360,20],[240,20],[140,20],
- [75,0],[55,-70],[55,-190],[55,-280]
+ [505,-408],[540,-440],[545,-500],[545,-680],[538,-755],[490,-790],[430,-800],[330,-805],[200,-805],
+ [120,-813],[70,-838],[55,-900],[55,-1040]
 ].map(p => new THREE.Vector3(p[0], 0, p[1]));
 const curve = new THREE.CatmullRomCurve3(CP, false, 'catmullrom', 0.35);
 const L = curve.getLength();
@@ -790,9 +794,10 @@ function frameAt(s){
 }
 
 /* 上段分岐 (v0.14 ユーザー指示): コース途中の分岐で坂を登ると上の道へ進める。
-   分岐は東向き区間の終わりの右コーナーに置く。このコーナーは右旋回で内側は
-   右側 (+lat): 上段は右へ出て内側を回って距離を稼ぎ、旋回後の直線部で本線を
-   乗り越えて (立体交差) 外側から合流する。下段より短い (ショートカット) */
+   分岐は東向き区間の終わりのコーナーに置く。v0.16 のコース組み替えでこの
+   コーナーは左旋回 (東→北) になり、内側は左側 (-lat): 上段は左へ出て内側を
+   回って距離を稼ぎ、旋回後の北向き直線部で本線を乗り越えて (立体交差) 外側
+   から合流する。下段より短い (ショートカット) */
 function findS(tx, tz){
   let best = 0, bd = 1e9;
   for (let i = 0; i <= SAMPLES; i++){
@@ -801,14 +806,16 @@ function findS(tx, tz){
   }
   return best;
 }
-const SA = findS(415, -400);           // 分岐点 (本線 s) — 合流は北レグの先 (520,-20)
-const SB = findS(520, -20);            // 合流点 (本線 s)
+const SA = findS(415, -400);           // 分岐点 (本線 s) — 合流は北レグ2の先 (545,-580)
+const SB = findS(545, -580);           // 合流点 (本線 s)
 const BSPAN = SB - SA;                 // 本線側の対応距離
 const BN = 160;
-// キーフレーム補間 (実測で確定: このコーナーは右旋回で、内側は +lat = 右側):
-// 右へ出て内側 (+13) を回る間に距離を稼ぎ、旋回が終わった直線部で本線を
-// 乗り越えて (立体交差) 外側から合流する。直線部での外側は距離の損にならない
-const BOFF_KEYS = [[0, 0], [0.04, 7], [0.12, 13], [0.58, 13], [0.68, 0], [0.76, -11], [0.90, -11], [1, 0]];
+// キーフレーム補間 (v0.16: コーナーは左旋回で、内側は -lat = 左側):
+// 左へ出て内側 (-13) を回る間に距離を稼ぎ、旋回が終わった直線部で本線を
+// 乗り越えて (立体交差) 外側から合流する。直線部での外側は距離の損にならない。
+// 合流点を近くに取りすぎると横移動の往復が勝って下段より長くなる (実測で
+// BSPAN 169 に対し BLEN 189 になった) ため、合流はレグ2の奥に取る
+const BOFF_KEYS = [[0, 0], [0.04, -7], [0.10, -13], [0.50, -13], [0.62, 0], [0.72, 11], [0.88, 11], [1, 0]];
 const bOff = u => {
   for (let k = 0; k < BOFF_KEYS.length - 1; k++){
     const u0 = BOFF_KEYS[k][0], o0 = BOFF_KEYS[k][1], u1 = BOFF_KEYS[k + 1][0], o1 = BOFF_KEYS[k + 1][1];
@@ -816,7 +823,7 @@ const bOff = u => {
   }
   return 0;
 };
-const bY = u => 0.06 + 7.5 * THREE.MathUtils.smoothstep(u, 0.01, 0.13) * (1 - THREE.MathUtils.smoothstep(u, 0.86, 0.99));
+const bY = u => 0.06 + 7.5 * THREE.MathUtils.smoothstep(u, 0.01, 0.13) * (1 - THREE.MathUtils.smoothstep(u, 0.88, 0.995));
 const bPts = [], bTans = [], bCum = [0];
 for (let i = 0; i <= BN; i++){
   const u = i / BN, { p, side } = frameAt(SA + u * BSPAN), o = bOff(u);
@@ -909,7 +916,7 @@ function racerFrame(r){
     const { p, t, side } = frameAt(SA + 16);
     const board = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.15, 0.35),
       new THREE.MeshBasicMaterial({ map: tex }));
-    board.position.set(p.x + side.x * 13.5, 0.62, p.z + side.z * 13.5);
+    board.position.set(p.x - side.x * 13.5, 0.62, p.z - side.z * 13.5); // v0.16: 分岐は左側
     board.rotation.y = Math.atan2(t.x, t.z);
     scene.add(board);
   }
@@ -1100,6 +1107,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     scene.add(b);
     b.userData.fadeR = 0.5 * Math.max(sx, sz) * 1.15;
     b.userData.fadeTop = h; b.userData.fadeBot = 0; b.userData.fadeO = 1;
+    b.userData.fx = sx / 2; b.userData.fz = sz / 2; b.userData.frot = rotY; // v0.16: 箱判定用
     FADE_OBJECTS.push(b);
     if (h > 30) ROOF_LIGHTS.push([bx, h + 0.7, bz]);
     return b;
@@ -1130,7 +1138,16 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const h = 20 + Math.random() * 26;
       const off = w / 2 + 7.4 + Math.random() * 0.8;
       const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
-      if (obbClear(cx, cz, w, d, rotY, 7.3)) addBuilding(cx, cz, w, h, d, rotY);
+      if (!obbClear(cx, cz, w, d, rotY, 7.3)) continue;
+      // v0.16: 合流先が北レグ (谷間区間) になったので、谷間のビルも分岐デッキと
+      // 重なるものは置かない (デッキより低いビルは下を通れるので可)
+      const halfDiag = 0.5 * Math.sqrt(w * w + d * d);
+      let deckHit = false;
+      for (let j = 0; j <= BN; j += 2){
+        const q = bPts[j], dx = cx - q.x, dz = cz - q.z;
+        if (dx * dx + dz * dz < (halfDiag + 6.0) * (halfDiag + 6.0) && h > q.y - 0.5){ deckHit = true; break; }
+      }
+      if (!deckHit) addBuilding(cx, cz, w, h, d, rotY);
     }
   }
   // ビル群 (v0.14 ユーザー指示): ビルを並べてビル群にする。北向き区間以外の全区間に
@@ -1168,7 +1185,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const h = 24 + Math.random() * 30;
       const w = 14 + Math.random() * 8, d = 13 + Math.random() * 5;
       const halfDiag = 0.5 * Math.sqrt(w * w + d * d);
-      const off = w / 2 + 26 + Math.random() * 6;
+      const off = w / 2 + 33 + Math.random() * 6; // v0.16: 横向きカメラ (31) の帯から遠列を外す
       const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
       if (obbClear(cx, cz, w, d, rotY, 20) && deckClear(cx, cz, halfDiag, h)) addBuilding(cx, cz, w, h, d, rotY);
     }
@@ -1648,7 +1665,7 @@ function advanceRacer(r, adv){
   r.s += adv;
   if (prev < SA && r.s >= SA){
     // 分岐点: プレイヤーは右 (坂側) へ寄せている時、CPU は事前の選択で上段へ入る
-    const wants = r.cpu ? r.useUp : r.lat > 1.8;
+    const wants = r.cpu ? r.useUp : r.lat < -1.8; // v0.16: 分岐は左へ出る
     if (wants){
       r.route = 'up';
       r.bd = (r.s - SA) / BSPAN * BLEN;
@@ -1775,9 +1792,41 @@ function animate(){
     const len2 = dx * dx + dz * dz;
     for (const m of FADE_OBJECTS){
       let occl = false;
-      if (len2 > 0){
-        // カメラ→プレイヤーの線分とオブジェクト中心の最短距離で判定する。
-        // tt を線分の範囲に丸めるので、カメラがオブジェクトの中/間近にある場合も拾える
+      if (len2 > 0 && m.userData.fx !== undefined){
+        // v0.16 ユーザー指摘 (横向きで手前のビルに隠れる/透過が効いていない) への対策:
+        // 旧判定は「中心と視線の距離」で、大きな建物は端が視線にかかっても透けな
+        // かった。視線を建物のローカル座標へ移し、箱 (OBB) と線分の交わりで判定
+        // する。カメラ自体が箱の間近にある場合も透かす (横向きカメラはビル列の
+        // 帯を通るため)
+        const co = Math.cos(m.userData.frot), si = Math.sin(m.userData.frot);
+        const hx = m.userData.fx + 0.8, hz = m.userData.fz + 0.8;
+        const ax = cv.x - m.position.x, az = cv.z - m.position.z;
+        const bx2 = pv.x - m.position.x, bz2 = pv.z - m.position.z;
+        const lax = ax * co - az * si, laz = ax * si + az * co;
+        const lbx = bx2 * co - bz2 * si, lbz = bx2 * si + bz2 * co;
+        const ddx = lbx - lax, ddz = lbz - laz;
+        let t0 = 0, t1 = 1, ok = true;
+        if (Math.abs(ddx) < 1e-9){ if (lax < -hx || lax > hx) ok = false; }
+        else {
+          let ta = (-hx - lax) / ddx, tb = (hx - lax) / ddx;
+          if (ta > tb){ const tmp = ta; ta = tb; tb = tmp; }
+          t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) ok = false;
+        }
+        if (ok){
+          if (Math.abs(ddz) < 1e-9){ if (laz < -hz || laz > hz) ok = false; }
+          else {
+            let ta = (-hz - laz) / ddz, tb = (hz - laz) / ddz;
+            if (ta > tb){ const tmp = ta; ta = tb; tb = tmp; }
+            t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) ok = false;
+          }
+        }
+        if (ok){
+          const ly = cv.y + (pv.y - cv.y) * t0;
+          if (ly > m.userData.fadeBot - 0.5 && ly < m.userData.fadeTop + 0.5) occl = true;
+        }
+        if (!occl && Math.abs(lax) < hx + 1.7 && Math.abs(laz) < hz + 1.7 && cv.y < m.userData.fadeTop + 0.5) occl = true;
+      } else if (len2 > 0){
+        // 看板など (箱でないもの) は従来の中心距離判定
         let tt = ((m.position.x - cv.x) * dx + (m.position.z - cv.z) * dz) / len2;
         tt = Math.max(0, Math.min(1, tt));
         const ly = cv.y + (pv.y - cv.y) * tt;
