@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.12 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.14 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.12</div>
+  <div class="small">prototype v0.14</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -789,6 +789,132 @@ function frameAt(s){
   return { p, t, side: new THREE.Vector3(-t.z, 0, t.x) };
 }
 
+/* 上段分岐 (v0.14 ユーザー指示): コース途中の分岐で坂を登ると上の道へ進める。
+   分岐は東向き区間の終わりの右コーナーに置く。このコーナーは右旋回で内側は
+   右側 (+lat): 上段は右へ出て内側を回って距離を稼ぎ、旋回後の直線部で本線を
+   乗り越えて (立体交差) 外側から合流する。下段より短い (ショートカット) */
+function findS(tx, tz){
+  let best = 0, bd = 1e9;
+  for (let i = 0; i <= SAMPLES; i++){
+    const p = pts[i], d = (p.x - tx) * (p.x - tx) + (p.z - tz) * (p.z - tz);
+    if (d < bd){ bd = d; best = i / SAMPLES * L; }
+  }
+  return best;
+}
+const SA = findS(415, -400);           // 分岐点 (本線 s) — 合流は北レグの先 (520,-20)
+const SB = findS(520, -20);            // 合流点 (本線 s)
+const BSPAN = SB - SA;                 // 本線側の対応距離
+const BN = 160;
+// キーフレーム補間 (実測で確定: このコーナーは右旋回で、内側は +lat = 右側):
+// 右へ出て内側 (+13) を回る間に距離を稼ぎ、旋回が終わった直線部で本線を
+// 乗り越えて (立体交差) 外側から合流する。直線部での外側は距離の損にならない
+const BOFF_KEYS = [[0, 0], [0.04, 7], [0.12, 13], [0.58, 13], [0.68, 0], [0.76, -11], [0.90, -11], [1, 0]];
+const bOff = u => {
+  for (let k = 0; k < BOFF_KEYS.length - 1; k++){
+    const u0 = BOFF_KEYS[k][0], o0 = BOFF_KEYS[k][1], u1 = BOFF_KEYS[k + 1][0], o1 = BOFF_KEYS[k + 1][1];
+    if (u <= u1){ const t = (u - u0) / (u1 - u0); return o0 + (o1 - o0) * (t * t * (3 - 2 * t)); }
+  }
+  return 0;
+};
+const bY = u => 0.06 + 7.5 * THREE.MathUtils.smoothstep(u, 0.01, 0.13) * (1 - THREE.MathUtils.smoothstep(u, 0.86, 0.99));
+const bPts = [], bTans = [], bCum = [0];
+for (let i = 0; i <= BN; i++){
+  const u = i / BN, { p, side } = frameAt(SA + u * BSPAN), o = bOff(u);
+  bPts.push(new THREE.Vector3(p.x + side.x * o, bY(u), p.z + side.z * o));
+  if (i > 0) bCum.push(bCum[i - 1] + bPts[i].distanceTo(bPts[i - 1]));
+}
+const BLEN = bCum[BN];                 // 上段の実距離 (BSPAN より短い = ショートカット)
+for (let i = 0; i <= BN; i++){
+  const a = bPts[Math.max(0, i - 1)], b = bPts[Math.min(BN, i + 1)];
+  bTans.push(b.clone().sub(a).normalize());
+}
+function branchFrameAt(d){
+  d = Math.max(0, Math.min(BLEN, d));
+  let lo = 0, hi = BN;
+  while (lo < hi){ const mid = (lo + hi) >> 1; if (bCum[mid + 1] < d) lo = mid + 1; else hi = mid; }
+  const i = lo, seg = Math.max(1e-6, bCum[i + 1] - bCum[i]), f = (d - bCum[i]) / seg;
+  const p = bPts[i].clone().lerp(bPts[Math.min(i + 1, BN)], f);
+  const t = bTans[i].clone().lerp(bTans[Math.min(i + 1, BN)], f).normalize();
+  const side = new THREE.Vector3(-t.z, 0, t.x).normalize();
+  return { p, t, side, y: p.y };
+}
+function racerFrame(r){
+  if (r.route === 'up') return branchFrameAt(r.bd);
+  const f = frameAt(Math.max(0, r.s));
+  return { p: f.p, t: f.t, side: f.side, y: 0 };
+}
+/* 上段の路面・レール・橋脚・分岐のノーズボード */
+{
+  const W = 5.5, pos = [], idx = [], uvA = [];
+  for (let i = 0; i <= BN; i++){
+    const p = bPts[i], t = bTans[i], sx = -t.z, sz = t.x, il = 1 / Math.max(0.001, Math.hypot(sx, sz));
+    pos.push(p.x - sx * il * W, p.y, p.z - sz * il * W, p.x + sx * il * W, p.y, p.z + sz * il * W);
+    uvA.push(0, i * 0.05, 1, i * 0.05);
+    if (i < BN){ const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvA, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const deck = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0x2b2e36, side: THREE.DoubleSide }));
+  scene.add(deck);
+  // 縁のライン (両側) と中央の金ライン
+  for (const sgn of [-1, 1]){
+    const lp = [];
+    for (let i = 0; i <= BN; i += 2){
+      const p = bPts[i], t = bTans[i], sx = -t.z, sz = t.x, il = 1 / Math.max(0.001, Math.hypot(sx, sz));
+      lp.push(new THREE.Vector3(p.x + sx * il * 5.2 * sgn, p.y + 0.06, p.z + sz * il * 5.2 * sgn));
+    }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lp), new THREE.LineBasicMaterial({ color: 0xdfe6ff })));
+  }
+  {
+    const lp = [];
+    for (let i = 0; i <= BN; i += 2) lp.push(new THREE.Vector3(bPts[i].x, bPts[i].y + 0.06, bPts[i].z));
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lp), new THREE.LineBasicMaterial({ color: 0xf2c14e })));
+  }
+  // ガードレール (両側の薄い帯)
+  const railMat = new THREE.MeshLambertMaterial({ color: 0x8b93a7, side: THREE.DoubleSide });
+  for (const sgn of [-1, 1]){
+    const rp = [], ri = [];
+    for (let i = 0; i <= BN; i++){
+      const p = bPts[i], t = bTans[i], sx = -t.z, sz = t.x, il = 1 / Math.max(0.001, Math.hypot(sx, sz));
+      const ex = p.x + sx * il * 5.5 * sgn, ez = p.z + sz * il * 5.5 * sgn;
+      rp.push(ex, p.y + 0.15, ez, ex, p.y + 0.75, ez);
+      if (i < BN){ const a = i * 2; ri.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const rg = new THREE.BufferGeometry();
+    rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3));
+    rg.setIndex(ri); rg.computeVertexNormals();
+    scene.add(new THREE.Mesh(rg, railMat));
+  }
+  // 橋脚: 高さのある所に立て、本線の真上 (横切る場所) には立てない
+  const pilGeo = new THREE.CylinderGeometry(0.55, 0.7, 1, 8);
+  const pilMat = new THREE.MeshLambertMaterial({ color: 0x565d70 });
+  for (let i = 4; i < BN - 4; i += 6){
+    const u = i / BN, p = bPts[i];
+    if (p.y < 2.4 || Math.abs(bOff(u)) < 9.5) continue;
+    const pil = new THREE.Mesh(pilGeo, pilMat);
+    pil.scale.y = p.y - 0.1;
+    pil.position.set(p.x, (p.y - 0.1) / 2, p.z);
+    scene.add(pil);
+  }
+  // 分岐のノーズボード (縞板): 2つの道が分かれる鼻先に置く
+  {
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+    const cx2 = cv.getContext('2d');
+    cx2.fillStyle = '#14161c'; cx2.fillRect(0, 0, 64, 64);
+    cx2.fillStyle = '#f2c14e';
+    for (let k = -2; k < 6; k++){ cx2.beginPath(); cx2.moveTo(k * 16, 64); cx2.lineTo(k * 16 + 32, 0); cx2.lineTo(k * 16 + 48, 0); cx2.lineTo(k * 16 + 16, 64); cx2.fill(); }
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const { p, t, side } = frameAt(SA + 16);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.15, 0.35),
+      new THREE.MeshBasicMaterial({ map: tex }));
+    board.position.set(p.x + side.x * 13.5, 0.62, p.z + side.z * 13.5);
+    board.rotation.y = Math.atan2(t.x, t.z);
+    scene.add(board);
+  }
+}
+
 /* 道路 */
 {
   const W = 6.5, pos = [], idx = [], uv = [];
@@ -949,7 +1075,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
   // カーブ内側でも道に被らないよう、オフセットの目安ではなく実距離で判定する
   const TUNNEL_S = 205; // トンネルビルの位置 (s=205、この下のトンネルブロックと同位置)。周辺には通常ビルを寄せない
   const tunnelPt = frameAt(TUNNEL_S).p;
-  function clearOfRoad(cx, cz, halfDiag){
+  function clearOfRoad(cx, cz, halfDiag, h = 0){
     let minD = 1e9;
     for (let j = 0; j <= SAMPLES; j += 2){
       const q = pts[j], dx = cx - q.x, dz = cz - q.z, d = dx * dx + dz * dz;
@@ -958,6 +1084,11 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     if (Math.sqrt(minD) < halfDiag + 7.6) return false;
     const tx = cx - tunnelPt.x, tz = cz - tunnelPt.z;
     if (tx * tx + tz * tz < (halfDiag + 24) * (halfDiag + 24)) return false;
+    // v0.14: 上段分岐のデッキに突き刺さるビルも置かない (デッキより低いビルは下を通れるので可)
+    for (let j = 0; j <= BN; j += 2){
+      const q = bPts[j], dx = cx - q.x, dz = cz - q.z, d = dx * dx + dz * dz;
+      if (d < (halfDiag + 6.0) * (halfDiag + 6.0) && h > q.y - 0.5) return false;
+    }
     return true;
   }
   let matIx = 0;
@@ -973,22 +1104,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     if (h > 30) ROOF_LIGHTS.push([bx, h + 0.7, bz]);
     return b;
   }
-  for (let i = 0; i < 150; i++){
-    const far = i >= 100;
-    const h = far ? 16 + Math.random() * 38 : 9 + Math.random() * 30;
-    const sx = 10 + Math.random() * 12, sz = 10 + Math.random() * 12;
-    const halfDiag = 0.5 * Math.sqrt(sx * sx + sz * sz) * 1.08;
-    let bx = 0, bz = 0, placed = false;
-    for (let tr = 0; tr < 12 && !placed; tr++){
-      const s = Math.random() * L;
-      const { p, side } = frameAt(s);
-      const off = (far ? 36 + Math.random() * 34 : 18 + Math.random() * 14) * (Math.random() < 0.5 ? -1 : 1);
-      bx = p.x + side.x * off; bz = p.z + side.z * off;
-      placed = clearOfRoad(bx, bz, halfDiag);
-    }
-    if (!placed){ const { p, side } = frameAt(Math.random() * L); bx = p.x + side.x * 85; bz = p.z + side.z * 85; }
-    addBuilding(bx, bz, sx, h, sz, Math.random() * 0.6);
-  }
+  // (旧: ランダム散布 150 棟は v0.14 で廃止し、下の「ビル群」の列配置に置き換えた)
   // ビルの谷間 (v0.12 ユーザー指示): 北向き区間は REDLINE AGENT のように両脇へ高いビルを
   // 寄せ、谷間を走る形にする。道には置かない (内側の面は路面端から 0.9 以上外側)。
   // 判定は外接円ではなく箱そのもの (OBB) とコース点の実距離で行い、カーブでも被せない
@@ -1015,6 +1131,46 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const off = w / 2 + 7.4 + Math.random() * 0.8;
       const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
       if (obbClear(cx, cz, w, d, rotY, 7.3)) addBuilding(cx, cz, w, h, d, rotY);
+    }
+  }
+  // ビル群 (v0.14 ユーザー指示): ビルを並べてビル群にする。北向き区間以外の全区間に
+  // 沿って近列を並べ、遠列でスカイラインを作る。横向き区間は向こう側 (北側) が
+  // 高い列、手前側 (南側 = カメラ側) は視界を遮らない低い列にする
+  function deckClear(cx, cz, halfDiag, h){
+    for (let j = 0; j <= BN; j += 2){
+      const q = bPts[j], dx = cx - q.x, dz = cz - q.z;
+      if (dx * dx + dz * dz < (halfDiag + 6.0) * (halfDiag + 6.0) && h > q.y - 0.5) return false;
+    }
+    return true;
+  }
+  for (let s = 12; s < L - 12; s += 13.5){
+    const { p, t, side } = frameAt(s + (Math.random() * 4 - 2));
+    if (t.z < -0.72) continue; // 北向き区間は谷間が担当
+    const rotY = Math.atan2(t.x, t.z);
+    const ew = Math.abs(t.x) >= 0.72;
+    for (const sgn of [-1, 1]){
+      const isSouth = side.z * sgn > 0;
+      let h;
+      if (ew && isSouth) h = 5 + Math.random() * 2.5;       // カメラ側は低く
+      else if (ew) h = 13 + Math.random() * 25;             // 向こう側は高く
+      else h = 12 + Math.random() * 22;
+      const w = 10 + Math.random() * 6, d = 11 + Math.random() * 2;
+      const halfDiag = 0.5 * Math.sqrt(w * w + d * d);
+      const off = w / 2 + 7.6 + Math.random() * 1.6;
+      const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
+      if (obbClear(cx, cz, w, d, rotY, 7.3) && deckClear(cx, cz, halfDiag, h)) addBuilding(cx, cz, w, h, d, rotY);
+    }
+  }
+  for (let s = 20; s < L - 20; s += 27){
+    const { p, t, side } = frameAt(s + (Math.random() * 6 - 3));
+    const rotY = Math.atan2(t.x, t.z);
+    for (const sgn of [-1, 1]){
+      const h = 24 + Math.random() * 30;
+      const w = 14 + Math.random() * 8, d = 13 + Math.random() * 5;
+      const halfDiag = 0.5 * Math.sqrt(w * w + d * d);
+      const off = w / 2 + 26 + Math.random() * 6;
+      const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
+      if (obbClear(cx, cz, w, d, rotY, 20) && deckClear(cx, cz, halfDiag, h)) addBuilding(cx, cz, w, h, d, rotY);
     }
   }
   const rlGeo = new THREE.SphereGeometry(0.32, 8, 6);
@@ -1147,6 +1303,7 @@ const SHADOW_TEX = (() => {
 function makeSprite(set, worldH, tint, cycle){
   // fog:false = キャラクターに霞をかけない (ユーザー指示)。馴染ませは影と色味のみ
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: set[0].tex, transparent: true, fog: false, color: tint || 0xffffff }));
+  sp.renderOrder = 10; // v0.14 ユーザー指示: バイクとライダーはブーストの風エフェクト (renderOrder 6) より上のレイヤー
   sp.userData = { set, worldH, cycle: cycle || null };
   setFrame(sp, 0);
   scene.add(sp);
@@ -1176,10 +1333,13 @@ function setFrame(sp, i){
   sp.scale.set(h * f.w / f.h, h, 1);
 }
 for (const r of RACERS){
-  r.spE = makeSprite(TEX[r.key + '_e'], 2.05, 0xaebadd);
+  // v0.14 ユーザー指示: ライバルも背景に馴染ませる (まだ明るい)。レイは現行で可、
+  // ライバルは一段暗い色付けにする。交通車両も同様に一段暗くする (下の addVehicle)
+  const tint = r.key === 'rei' ? 0xaebadd : 0x8792b3;
+  r.spE = makeSprite(TEX[r.key + '_e'], 2.05, tint);
   // レイの北向き素材 2,3 コマ目は深く寝かせたリーンの姿勢で、直進サイクルに入れると体が左右に倒れ込むグラグラになった。
   // 旧1コマ目 (N1) は頭部位置が基準とずれるため直進には使わない。直進は 0コマ目と v0.11 の新規2コマ目 (4コマ目) を回す
-  r.spN = makeSprite(TEX[r.key + '_n'], 2.05, 0xaebadd, r.key === 'rei' ? [0, 4] : null);
+  r.spN = makeSprite(TEX[r.key + '_n'], 2.05, tint, r.key === 'rei' ? [0, 4] : null);
   if (r.key === 'rei'){
     // v0.9 ユーザー指示: 傾きの絵はハンドルを切っている間だけ使う。真っ直ぐの時は使わない
     // v0.10 ユーザー承認: 直進表示は1枚固定。N0⇔N1 / E0⇔E2 の2枚切替は、2枚の頭部位置が
@@ -1201,6 +1361,7 @@ for (const r of RACERS){
     r.spE.userData.boostFrame = 1;
   }
   r.s = 0; r.lat = 0; r.speed = 0; r.fin = 0;
+  r.route = 'main'; r.bd = 0; r.useUp = false; // v0.14 上段分岐の状態
 }
 const VEH_TYPES = {
   sedan: { h: 2.3 }, compact: { h: 2.2 }, van: { h: 2.9 },
@@ -1213,7 +1374,7 @@ function addVehicle(type, s, lat, speed){
   let key = type + (eastish ? '_e' : '_n');
   if (type === 'taxi' && !eastish && lat > 0) key = 'taxi_s'; // 対向タクシーは正面
   const set = TEX[key] || TEX[type + '_e'];
-  const sp = makeSprite(set, VEH_TYPES[type].h, 0xb6c2de);
+  const sp = makeSprite(set, VEH_TYPES[type].h, 0x8791ab);
   const front = (type === 'taxi' && key === 'taxi_s');
   const glow = makeGlow(front ? 0xfff3c4 : 0xff2a20, front ? 2.4 : 1.7, front ? 0.5 : 0.55);
   VEHICLES.push({ sp, s, lat, speed, type, set, glow, front });
@@ -1283,7 +1444,11 @@ for (const k of ['fx_n', 'fx_e', 'fx_w']){
 const boostFx = new THREE.Sprite(fxMats.fx_n[0]);
 boostFx.visible = false; boostFx.renderOrder = 6; boostFx.frustumCulled = false;
 scene.add(boostFx);
-const FX_H = { fx_n: 4.9, fx_e: 3.0, fx_w: 3.0 }; // 表示の高さ。幅は素材の縦横比から決める
+const FX_H = { fx_n: 2.6, fx_e: 2.0, fx_w: 2.0 }; // 表示の高さ。幅は素材の縦横比から決める
+// v0.13 ユーザー指示: 風エフェクトはバイク全体に被せず、バイクの後部に出す。
+// 中心を進行方向の逆側へずらし、低く小さく置く
+const FX_BACK = 1.5; // 後方へのずらし量
+const FX_Y = { fx_n: 0.7, fx_e: 0.75, fx_w: 0.75 }; // 中心の高さ
 // 光のライン: 走行軌跡に沿って地面の両脇 (±1.05) を流れる2本の光のリボン
 const LIGHT_N = 40;
 const lightPos = new Float32Array(LIGHT_N * 2 * 2 * 3);
@@ -1315,6 +1480,7 @@ function resetRace(){
     r.s = -Math.floor(i / 2) * 7; r.lat = (i % 2 === 0 ? -2.2 : 2.2) * (i === 0 ? 0 : 1);
     if (i === 0) r.lat = 0;
     r.speed = 0; r.fin = 0;
+    r.route = 'main'; r.bd = 0; r.useUp = r.cpu && Math.random() < 0.5; // CPU の半数は上段を使う
   });
   boostGauge = 60; raceTime = 0; boosting = false;
   camLookS = 0; stick.x = 0; stick.y = 0;
@@ -1416,7 +1582,7 @@ let camPos = new THREE.Vector3(0, 4.6, 88.6), fovT = 62;
 let camLookS = 0; // カメラ先読み位置の平滑化 (レイのグラグラ対策)
 let camSide = 0; // 0=縦向き後方視点 / 1=横向き側方追跡 (Speed Demons 2 参照) のブレンド係数
 function placeRacer(r, time){
-  const { p, t, side } = frameAt(Math.max(0, r.s));
+  const { p, t, side, y: gy } = racerFrame(r);
   const x = p.x + side.x * r.lat, z = p.z + side.z * r.lat;
   // v0.10 ユーザー承認: プレイヤー (レイ) の上下ボブは外す (グラグラの副因だったため)。CPU は従来どおり
   const bob = r.cpu && r.speed > 1 ? Math.sin(time * 9 + r.s * 0.5) * 0.018 : 0;
@@ -1450,9 +1616,29 @@ function placeRacer(r, time){
     setFrame(sp, cyc ? cyc[fi % cyc.length] : fi);
   }
   if (flipX) sp.scale.x *= -1;
-  sp.position.set(x, sp.userData.worldH / 2 + 0.12 + bob, z);
-  sp.userData.shadow.position.set(x, 0.05, z);
+  sp.position.set(x, gy + sp.userData.worldH / 2 + 0.12 + bob, z);
+  sp.userData.shadow.position.set(x, gy + 0.05, z);
   sp.userData.shadow.scale.set(Math.abs(sp.scale.x) * 0.52, sp.userData.worldH * 0.5, 1);
+}
+// v0.14: 走者の前進 (本線/上段の振り分け)。r.s は常に本線換算の進行度に保つ
+function advanceRacer(r, adv){
+  if (r.route === 'up'){
+    r.bd += adv;
+    if (r.bd >= BLEN){ r.route = 'main'; r.s = SB; r.bd = 0; }
+    else r.s = SA + r.bd / BLEN * BSPAN;
+    return;
+  }
+  const prev = r.s;
+  r.s += adv;
+  if (prev < SA && r.s >= SA){
+    // 分岐点: プレイヤーは右 (坂側) へ寄せている時、CPU は事前の選択で上段へ入る
+    const wants = r.cpu ? r.useUp : r.lat > 1.8;
+    if (wants){
+      r.route = 'up';
+      r.bd = (r.s - SA) / BSPAN * BLEN;
+      r.lat = Math.max(-5.2, Math.min(5.2, r.lat));
+    }
+  }
 }
 function animate(){
   requestAnimationFrame(animate);
@@ -1479,22 +1665,28 @@ function animate(){
     player.speed = Math.max(0, Math.min(maxSpd + 6, player.speed));
     const steer = Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
     player.lat += steer * 7.5 * dt;
-    const offRoad = Math.abs(player.lat) > 6.2;
-    if (offRoad) player.speed = Math.max(0, player.speed - 14 * dt);
-    player.lat = Math.max(-8.4, Math.min(8.4, player.lat));
-    player.s += player.speed * dt;
+    if (player.route === 'up'){
+      // 上段: ガードレールがあるので横は ±5.6 まで。端に寄ると減速 (レール擦り)
+      if (Math.abs(player.lat) > 5.0) player.speed = Math.max(0, player.speed - 10 * dt);
+      player.lat = Math.max(-5.6, Math.min(5.6, player.lat));
+    } else {
+      const offRoad = Math.abs(player.lat) > 6.2;
+      if (offRoad) player.speed = Math.max(0, player.speed - 14 * dt);
+      player.lat = Math.max(-8.4, Math.min(8.4, player.lat));
+    }
+    advanceRacer(player, player.speed * dt);
     // CPU
     for (const r of RACERS.slice(1)){
       const target = 30 * r.pace * (1 + Math.sin(raceTime * 0.23 + r.s) * 0.05);
       r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), 9 * dt);
       r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
       r.lat = Math.max(-4.6, Math.min(4.6, r.lat));
-      r.s += r.speed * dt;
+      advanceRacer(r, r.speed * dt);
       if (!r.fin && r.s >= L - 3) r.fin = raceTime;
     }
-    // 車両との接触
+    // 車両との接触 (交通車両は下段だけにいる)
     for (const v of VEHICLES){
-      if (Math.abs(v.s - player.s) < 4.2 && Math.abs(v.lat - player.lat) < 1.9 && player.speed > 6){
+      if (player.route === 'main' && Math.abs(v.s - player.s) < 4.2 && Math.abs(v.lat - player.lat) < 1.9 && player.speed > 6){
         player.speed *= 0.55; sfx('click');
       }
     }
@@ -1529,7 +1721,7 @@ function animate(){
   // 先の道路が見えるバイクレース式チェイスカメラ)、横向き区間はコースの南側・
   // やや上から道路が左右に流れる横スクロール追跡 (Speed Demons 2 参照)。
   // 区間の境目は係数ブレンドによるカメラの回り込みでつなぎ、画面切り替えはしない
-  const { p, t: ptan, side: pside } = frameAt(Math.max(0, player.s));
+  const { p, t: ptan, side: pside, y: pgy } = racerFrame(player);
   const sideGoal = THREE.MathUtils.smoothstep(Math.abs(ptan.x), 0.45, 0.78);
   camSide += (sideGoal - camSide) * Math.min(1, dt * 2.4);
   const px = p.x + pside.x * player.lat, pz = p.z + pside.z * player.lat;
@@ -1537,13 +1729,14 @@ function animate(){
   camLookS += (player.s + player.speed * 0.14 - camLookS) * Math.min(1, dt * 6);
   const { p: cp } = frameAt(Math.max(0, camLookS));
   // v0.12 ユーザー指示: 北向きデフォルト視点はもう少し斜め上から (高さ 2.9→4.6 / 後方 6.2→8.6)
-  const chasePos = new THREE.Vector3(cp.x, 4.6, cp.z + 8.6);
-  const sidePos = new THREE.Vector3(px - ptan.x * 3, 17.5, pz + 31);
+  // v0.14: 上段にいる間はカメラの高さもデッキに追随させる
+  const chasePos = new THREE.Vector3(cp.x, 4.6 + pgy, cp.z + 8.6);
+  const sidePos = new THREE.Vector3(px - ptan.x * 3, 17.5 + pgy * 0.6, pz + 31);
   const target = chasePos.lerp(sidePos, camSide);
   camPos.lerp(target, 1 - Math.pow(0.0015, dt));
   camera.position.copy(camPos);
-  const chaseLook = new THREE.Vector3(cp.x + player.lat * 0.4, 1.1, cp.z - 9);
-  const sideLook = new THREE.Vector3(px + ptan.x * 5, 1.6, pz);
+  const chaseLook = new THREE.Vector3(cp.x + player.lat * 0.4, 1.1 + pgy, cp.z - 9);
+  const sideLook = new THREE.Vector3(px + ptan.x * 5, 1.6 + pgy, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
   const spdF = THREE.MathUtils.clamp(player.speed / 55, 0, 1);
   const fovGoal = (boosting ? 71 : 62) + camSide * 3 + spdF * 3;
@@ -1612,7 +1805,7 @@ function animate(){
   {
     trailFade += ((boosting && state === 'race' ? 1 : 0) - trailFade) * Math.min(1, dt * 7);
     if (state === 'race' && player.speed > 3){
-      trailHist.unshift({ x: px, z: pz, sx: pside.x, sz: pside.z });
+      trailHist.unshift({ x: px, z: pz, sx: pside.x, sz: pside.z, y: pgy });
       if (trailHist.length > TRAIL_N) trailHist.pop();
     }
     const n = trailHist.length;
@@ -1621,8 +1814,8 @@ function animate(){
       const fade = (1 - i / TRAIL_N) * trailFade;
       for (let r = 0; r < 2; r++){
         const lo = r === 0 ? -0.38 : 0.38, vi = (i * 2 + r) * 2;
-        trailPos[vi * 3] = h.x + h.sx * (lo - 0.14); trailPos[vi * 3 + 1] = 0.32; trailPos[vi * 3 + 2] = h.z + h.sz * (lo - 0.14);
-        trailPos[vi * 3 + 3] = h.x + h.sx * (lo + 0.14); trailPos[vi * 3 + 4] = 0.32; trailPos[vi * 3 + 5] = h.z + h.sz * (lo + 0.14);
+        trailPos[vi * 3] = h.x + h.sx * (lo - 0.14); trailPos[vi * 3 + 1] = (h.y || 0) + 0.32; trailPos[vi * 3 + 2] = h.z + h.sz * (lo - 0.14);
+        trailPos[vi * 3 + 3] = h.x + h.sx * (lo + 0.14); trailPos[vi * 3 + 4] = (h.y || 0) + 0.32; trailPos[vi * 3 + 5] = h.z + h.sz * (lo + 0.14);
         trailCol[vi * 3] = TRAIL_C.r * fade; trailCol[vi * 3 + 1] = TRAIL_C.g * fade; trailCol[vi * 3 + 2] = TRAIL_C.b * fade;
         trailCol[vi * 3 + 3] = TRAIL_C.r * fade; trailCol[vi * 3 + 4] = TRAIL_C.g * fade; trailCol[vi * 3 + 5] = TRAIL_C.b * fade;
       }
@@ -1641,7 +1834,7 @@ function animate(){
       // 記録は距離ベース (0.8 進むごと) にして、長さがフレームレートに左右されないようにする
       const last = lightHist[0];
       if (!last || (px - last.x) * (px - last.x) + (pz - last.z) * (pz - last.z) > 0.64){
-        lightHist.unshift({ x: px, z: pz, sx: pside.x, sz: pside.z });
+        lightHist.unshift({ x: px, z: pz, sx: pside.x, sz: pside.z, y: pgy });
         if (lightHist.length > LIGHT_N) lightHist.pop();
       }
     }
@@ -1655,7 +1848,7 @@ function animate(){
       const f = TEX[fxKey][Math.floor(time * 11) % 2];
       const hh = FX_H[fxKey];
       boostFx.scale.set(hh * f.w / f.h, hh, 1);
-      boostFx.position.set(px - ptan.x * 0.3, 1.3, pz - ptan.z * 0.3);
+      boostFx.position.set(px - ptan.x * FX_BACK, pgy + FX_Y[fxKey], pz - ptan.z * FX_BACK);
       boostFx.material.opacity = trailFade * (0.6 + 0.16 * Math.sin(time * 27));
     }
     // 光のライン: 軌跡の両脇を、後方へ薄れながら流れる明滅つきで描く
@@ -1666,8 +1859,8 @@ function animate(){
       const fade = Math.pow(1 - i / LIGHT_N, 1.3) * trailFade * pulse * 0.6;
       for (let r = 0; r < 2; r++){
         const lc = r === 0 ? -1.05 : 1.05, vi = (i * 2 + r) * 2;
-        lightPos[vi * 3] = h.x + h.sx * (lc - 0.08); lightPos[vi * 3 + 1] = 0.1; lightPos[vi * 3 + 2] = h.z + h.sz * (lc - 0.08);
-        lightPos[vi * 3 + 3] = h.x + h.sx * (lc + 0.08); lightPos[vi * 3 + 4] = 0.1; lightPos[vi * 3 + 5] = h.z + h.sz * (lc + 0.08);
+        lightPos[vi * 3] = h.x + h.sx * (lc - 0.08); lightPos[vi * 3 + 1] = (h.y || 0) + 0.1; lightPos[vi * 3 + 2] = h.z + h.sz * (lc - 0.08);
+        lightPos[vi * 3 + 3] = h.x + h.sx * (lc + 0.08); lightPos[vi * 3 + 4] = (h.y || 0) + 0.1; lightPos[vi * 3 + 5] = h.z + h.sz * (lc + 0.08);
         lightCol[vi * 3] = LIGHT_C.r * fade; lightCol[vi * 3 + 1] = LIGHT_C.g * fade; lightCol[vi * 3 + 2] = LIGHT_C.b * fade;
         lightCol[vi * 3 + 3] = LIGHT_C.r * fade; lightCol[vi * 3 + 4] = LIGHT_C.g * fade; lightCol[vi * 3 + 5] = LIGHT_C.b * fade;
       }
@@ -1694,7 +1887,7 @@ function animate(){
   }
   renderer.render(scene, camera);
 }
-window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; } };
+window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; } };
 resetRace();
 animate();
 addEventListener('resize', () => {
