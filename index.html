@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.26 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.27 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -568,7 +568,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.26</div>
+  <div class="small">prototype v0.27</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -632,33 +632,70 @@ const BASS = [
  [['D2',4],['A2',4]],[['E2',4],['A2',4]],[['A2',4],['D3',4]],
  [['A2',4],['D3',4]],[['D2',8]],[['D2',8]],[['D2',8]],[['D2',8]],
 ];
+/* v0.27 厚み対策 (試聴サンプル v2 と同一設計): 旋律=オクターブ重ね / 内声=アルペジオ+持続根音 /
+   低音=ピチカート・パルス+駆け上がり / フレーズ音量カーブ / 属和音での内声の出し入れ。
+   音符データ (MELODY/CHORDS/BASS) は不変更。 */
+const THIRD = {D:'F', Bb:'D', Eb:'G', A:'C#'};
+const PHRASE_GAIN = [0.70,0.70,0.75,0.85,0.90,0.95,1.05,0.90,0.95,1.00,0.90,0.95,0.90,0.90,0.95,1.00,1.05,1.10,0.95,0.85];
+const INNER_GAIN = [1,1,1,1,1,1,1,1,1,1,1,1.10,1,1.15,1.15,1.15,1.15,0.90,1,1];
+const RUNUP_BARS = new Set([5, 8, 16]);
+function phraseGainAt(slot){
+  const bar = Math.floor(slot / 8), frac = (slot % 8) / 8;
+  const g0 = PHRASE_GAIN[bar], g1 = bar + 1 < 20 ? PHRASE_GAIN[bar + 1] : g0;
+  return g0 + (g1 - g0) * frac;
+}
 const EVENTS = [];
-function addBar(voice, bar, seq, tf){
+function addEv(voice, start, dur, note, gm){
+  EVENTS.push([start, dur, typeof note === 'string' ? midi(note) : note, voice, gm || 1]);
+}
+function addBar(voice, bar, seq, tf, gm){
   let t = bar * 8;
   for (const [note, dur] of seq){
-    if (note) EVENTS.push([t, dur, midi(tf ? tf(note) : note), voice]);
+    if (note) addEv(voice, t, dur, tf ? tf(note) : note, gm);
     t += dur;
   }
 }
 for (let i = 0; i < 20; i++){
   addBar(1, i, MELODY[i]);
-  if (i >= 3) addBar(2, i, MELODY[i], thirdBelow);
+  if (i >= 3){
+    addBar(2, i, MELODY[i], thirdBelow);
+    let t = i * 8;
+    for (const [note, dur] of MELODY[i]){ if (note) addEv(6, t, dur, midi(note) + 12); t += dur; }
+  }
   else addBar(2, i, [['A4',2],['A4',2],['A4',2],['A4',2]]);
   const [root, fifth] = CHORDS[i];
-  let pat = [[root + (root === 'Bb' ? '3' : '4'), 2], [fifth + '4', 2], [root + (root === 'Bb' ? '3' : '4'), 2], [fifth + '4', 2]];
-  if (i === 5) pat = [['Bb3',2],['F4',2],['A3',2],['E4',2]];
-  if (i === 14 || i === 15) pat = [['A3',2],['E4',2],['D4',2],['A4',2]];
-  addBar(3, i, pat);
-  const r3 = root === 'Bb' ? 'Bb2' : root + '3', f3 = fifth + '3';
-  if (i < 3) addBar(4, i, [[r3,2],[f3,2],[r3,2],[f3,2]]);
-  else if (i >= 16) addBar(4, i, [[r3,4],[r3,4]]);
-  else addBar(4, i, [[r3,2],[f3,2],[r3,2],[null,2]]);
-  addBar(5, i, BASS[i]);
+  const rOct = root === 'Bb' ? '3' : '4';
+  if (i < 3){
+    addBar(3, i, [[root + rOct, 2], [fifth + '4', 2], [root + rOct, 2], [fifth + '4', 2]], null, 0.55);
+  } else {
+    let arp = [root + rOct, fifth + '4', THIRD[root] + '4', fifth + '4'];
+    if (i === 14 || i === 15) arp = ['A3', 'E4', 'C#4', 'E4'];
+    addBar(3, i, arp.map(n => [n, 2]));
+  }
+  addEv(4, i * 8, 8, root === 'Bb' ? 'Bb2' : root + '3');
+  let t = i * 8;
+  for (const [note, dur] of BASS[i]){
+    const base = midi(note);
+    if (RUNUP_BARS.has(i) && t === i * 8 + 4){
+      [0, 7, 12, 19].forEach((iv, k) => addEv(5, t + k, 1, base + iv, 0.9 + 0.1 * k));
+    } else if (dur === 4){
+      addEv(5, t, 1, base, 1.0); addEv(5, t + 2, 1, base, 0.7);
+    } else if (dur === 8){
+      [1.0, 0.7, 0.85, 0.7].forEach((g, k) => addEv(5, t + k * 2, 1, base, g));
+    }
+    t += dur;
+  }
 }
-for (const [b, off, n] of [[3,0,'F4'],[7,2,'F4'],[11,0,'Bb4'],[19,0,'F4']]) EVENTS.push([b * 8 + off, 2, midi(n), 2]);
-const VP = {1:[2.0,3.2,0.34], 2:[2.0,2.2,0.22], 3:[1.0,2.6,0.20], 4:[1.0,1.8,0.24], 5:[1.0,1.2,0.34]};
+for (const [b, off, n] of [[3,0,'F4'],[7,2,'F4'],[11,0,'Bb4'],[19,0,'F4']]) EVENTS.push([b * 8 + off, 2, midi(n), 2, 1]);
+for (const e of EVENTS){
+  const bar = Math.floor(e[0] / 8);
+  if (e[3] === 1 || e[3] === 6) e[4] *= phraseGainAt(e[0]);
+  else if (e[3] === 2) e[4] *= phraseGainAt(e[0]) * 0.85 * INNER_GAIN[bar];
+  else if (e[3] === 3) e[4] *= INNER_GAIN[bar];
+}
+const VP = {1:[2.0,3.2,0.34], 6:[2.0,2.2,0.13], 2:[2.0,2.2,0.22], 3:[1.0,2.6,0.16], 4:[1.0,1.8,0.15], 5:[1.0,1.2,0.34]};
 
-let AC = null, master = null, sfxOut = null, bgmOn = localStorage.getItem('vl_bgm') !== '0';
+let AC = null, master = null, sfxOut = null, bgmBus = null, melBus = null, bgmOn = localStorage.getItem('vl_bgm') !== '0';
 let bgmTimer = null, nextSlot = 0, nextTime = 0;
 const sfxBuf = {};
 function initAudio(){
@@ -666,6 +703,28 @@ function initAudio(){
   AC = new (window.AudioContext || window.webkitAudioContext)();
   master = AC.createGain(); master.gain.value = bgmOn ? 0.9 : 0.0; master.connect(AC.destination);
   sfxOut = AC.createGain(); sfxOut.gain.value = 0.8; sfxOut.connect(master);
+  // v0.27: BGM bus + generated-impulse convolver reverb + dotted-8th feedback delay (melody bus). SFX stays dry.
+  bgmBus = AC.createGain(); bgmBus.gain.value = 0.8; bgmBus.connect(master);
+  melBus = AC.createGain(); melBus.connect(bgmBus);
+  const irLen = Math.floor(AC.sampleRate * 1.6);
+  const irBuf = AC.createBuffer(2, irLen, AC.sampleRate);
+  for (let ch = 0; ch < 2; ch++){
+    const d = irBuf.getChannelData(ch); let acc = 0;
+    for (let n = 0; n < irLen; n++){
+      const a = 0.42 - 0.30 * (n / irLen);
+      acc += a * ((Math.random() * 2 - 1) - acc);
+      d[n] = acc * Math.exp(-4.4 * (n / AC.sampleRate)) * 1.4;
+    }
+  }
+  const conv = AC.createConvolver(); conv.buffer = irBuf; conv.normalize = false;
+  const revGain = AC.createGain(); revGain.gain.value = 0.30;
+  bgmBus.connect(revGain); revGain.connect(conv); conv.connect(master);
+  const dly = AC.createDelay(1.0); dly.delayTime.value = 0.375;
+  const dFb = AC.createGain(); dFb.gain.value = 0.25;
+  const dLp = AC.createBiquadFilter(); dLp.type = 'lowpass'; dLp.frequency.value = 1800;
+  const dWet = AC.createGain(); dWet.gain.value = 0.12;
+  melBus.connect(dly); dly.connect(dLp); dLp.connect(dFb); dFb.connect(dly);
+  dly.connect(dWet); dWet.connect(bgmBus);
   for (const k in SFXDATA){
     const bin = atob(SFXDATA[k]); const arr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -677,16 +736,16 @@ function sfx(name){
   const src = AC.createBufferSource(); src.buffer = sfxBuf[name];
   src.connect(sfxOut); src.start();
 }
-function fmNote(freq, t, dur, ratio, idx, gain){
+function fmNote(freq, t, dur, ratio, idx, gain, dest, attack, decEnd){
   const car = AC.createOscillator(), mod = AC.createOscillator(), mg = AC.createGain(), g = AC.createGain();
   car.frequency.value = freq; mod.frequency.value = freq * ratio;
   mg.gain.setValueAtTime(idx * freq, t);
   mg.gain.exponentialRampToValueAtTime(Math.max(1, idx * freq * 0.2), t + dur * 0.6);
   mod.connect(mg); mg.connect(car.frequency);
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(gain, t + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.95);
-  car.connect(g); g.connect(master);
+  g.gain.linearRampToValueAtTime(gain, t + (attack || 0.012));
+  g.gain.exponentialRampToValueAtTime(0.001, t + (decEnd || dur * 0.95));
+  car.connect(g); g.connect(dest || bgmBus);
   mod.start(t); car.start(t); mod.stop(t + dur); car.stop(t + dur);
 }
 function startBGM(){
@@ -696,10 +755,14 @@ function startBGM(){
     if (!bgmOn) return;
     while (nextTime < AC.currentTime + 0.35){
       const slotInLoop = nextSlot % 160;
-      for (const [s, d, md, v] of EVENTS){
+      for (const [s, d, md, v, gm] of EVENTS){
         if (s === slotInLoop){
           const [ratio, idx, gain] = VP[v];
-          fmNote(440 * Math.pow(2, (md - 69) / 12), nextTime, d * SLOT * 0.98, ratio, idx, gain);
+          const freq = 440 * Math.pow(2, (md - 69) / 12), gg = gain * gm;
+          if (v === 5) fmNote(freq, nextTime, 0.32, ratio, idx, gg, bgmBus, 0.012, 0.30);
+          else if (v === 4) fmNote(freq, nextTime, d * SLOT * 0.98, ratio, idx, gg, bgmBus, 0.25);
+          else if (v === 3) fmNote(freq, nextTime, d * SLOT * 0.98, ratio, idx, gg, bgmBus);
+          else fmNote(freq, nextTime, d * SLOT * 0.98, ratio, idx, gg, melBus);
         }
       }
       nextSlot++; nextTime += SLOT;
@@ -2394,7 +2457,7 @@ function animate(){
   }
   renderer.render(scene, camera);
 }
-window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines };
+window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
