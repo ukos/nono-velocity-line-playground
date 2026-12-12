@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.19 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.20 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.19</div>
+  <div class="small">prototype v0.20</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -924,7 +924,7 @@ function racerFrame(r){
 
 /* 道路 */
 {
-  const W = 6.5, pos = [], idx = [], uv = [];
+  const W = 7.8, pos = [], idx = [], uv = []; // v0.20 ユーザー指示: 横向き画面で道が狭く感じるため道幅を広げる (半幅 6.5→7.8)
   for (let i = 0; i <= SAMPLES; i++){
     const { p, side } = frameAt(i / SAMPLES * L);
     pos.push(p.x - side.x * W, 0, p.z - side.z * W, p.x + side.x * W, 0, p.z + side.z * W);
@@ -939,7 +939,7 @@ function racerFrame(r){
   // 縁石ライン
   for (const sgn of [-1, 1]){
     const lp = [];
-    for (let i = 0; i <= SAMPLES; i += 4){ const { p, side } = frameAt(i / SAMPLES * L); lp.push(new THREE.Vector3(p.x + side.x * 6.2 * sgn, 0.06, p.z + side.z * 6.2 * sgn)); }
+    for (let i = 0; i <= SAMPLES; i += 4){ const { p, side } = frameAt(i / SAMPLES * L); lp.push(new THREE.Vector3(p.x + side.x * 7.5 * sgn, 0.06, p.z + side.z * 7.5 * sgn)); }
     const lg = new THREE.BufferGeometry().setFromPoints(lp);
     scene.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xdfe6ff })));
   }
@@ -984,19 +984,19 @@ function racerFrame(r){
     for (let s = 6; s < L - 4; s += 7){
       const { p, t, side } = frameAt(s);
       q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
-      for (const lo of [-3.25, 3.25]){
+      for (const lo of [-3.9, 3.9]){ // v0.20: 道幅に合わせて車線位置も広げる
         m4.compose(new THREE.Vector3(p.x + side.x * lo, 0.045, p.z + side.z * lo), q, one);
         lane.setMatrixAt(li++, m4);
       }
     }
     lane.count = li; scene.add(lane);
     const cwGeo = new THREE.PlaneGeometry(1.05, 0.55); cwGeo.rotateX(-Math.PI / 2);
-    const cw = new THREE.InstancedMesh(cwGeo, new THREE.MeshBasicMaterial({ color: 0xc7d2ee }), 21);
+    const cw = new THREE.InstancedMesh(cwGeo, new THREE.MeshBasicMaterial({ color: 0xc7d2ee }), 27);
     let ci = 0;
     for (const cs of [300, 900, 1500]){
       const { p, t, side } = frameAt(cs);
       q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
-      for (let k = -3; k <= 3; k++){
+      for (let k = -4; k <= 4; k++){ // v0.20: 横断歩道も広い道幅に合わせる
         m4.compose(new THREE.Vector3(p.x + side.x * k * 1.7, 0.045, p.z + side.z * k * 1.7), q, one);
         cw.setMatrixAt(ci++, m4);
       }
@@ -1017,7 +1017,7 @@ const STREETLIGHTS = [];
     const { p, t, side } = frameAt(s);
     q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
     for (const sgn of [-1, 1]){
-      m4.compose(new THREE.Vector3(p.x + side.x * 7.6 * sgn, 0.55, p.z + side.z * 7.6 * sgn), q, one);
+      m4.compose(new THREE.Vector3(p.x + side.x * 8.9 * sgn, 0.55, p.z + side.z * 8.9 * sgn), q, one);
       rail.setMatrixAt(ri++, m4);
     }
   }
@@ -1029,7 +1029,7 @@ const STREETLIGHTS = [];
     const { p, t, side } = frameAt(s);
     q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t);
     for (const sgn of [-1, 1]){
-      m4.compose(new THREE.Vector3(p.x + side.x * 7.48 * sgn, 0.62, p.z + side.z * 7.48 * sgn), q, one);
+      m4.compose(new THREE.Vector3(p.x + side.x * 8.78 * sgn, 0.62, p.z + side.z * 8.78 * sgn), q, one);
       refs.setMatrixAt(fi++, m4);
     }
   }
@@ -1046,8 +1046,8 @@ const STREETLIGHTS = [];
   for (let s = 12; s < L - 10; s += 26){
     const { p, side } = frameAt(s);
     const sgn = (Math.floor(s / 26) % 2 === 0) ? 1 : -1;
-    const bx = p.x + side.x * 8.6 * sgn, bz = p.z + side.z * 8.6 * sgn;
-    const hx = p.x + side.x * 7.7 * sgn, hz = p.z + side.z * 7.7 * sgn;
+    const bx = p.x + side.x * 9.9 * sgn, bz = p.z + side.z * 9.9 * sgn;
+    const hx = p.x + side.x * 9.0 * sgn, hz = p.z + side.z * 9.0 * sgn;
     m4.compose(new THREE.Vector3(bx, 2.8, bz), new THREE.Quaternion(), one); poles.setMatrixAt(pi, m4);
     m4.compose(new THREE.Vector3(hx, 5.55, hz), new THREE.Quaternion(), one); heads.setMatrixAt(pi, m4);
     m4.compose(new THREE.Vector3(hx, 2.75, hz), new THREE.Quaternion(), one); cones.setMatrixAt(pi, m4);
@@ -1079,6 +1079,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
   const geo = new THREE.BoxGeometry(1, 1, 1);
   // v0.12 ユーザー指示: ビルを道の真ん中に置かない。配置のたびにコース全点との距離を測り、
   // ビルの外接円 (回転込み) が路面 (半幅6.5) + 余白に届かない位置だけを採用する。
+  // v0.20: 路面の半幅は 7.8 になったため、余白込みの距離は 8.9 で判定する
   // カーブ内側でも道に被らないよう、オフセットの目安ではなく実距離で判定する
   const TUNNEL_S = 205; // トンネルビルの位置 (s=205、この下のトンネルブロックと同位置)。周辺には通常ビルを寄せない
   const tunnelPt = frameAt(TUNNEL_S).p;
@@ -1088,7 +1089,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const q = pts[j], dx = cx - q.x, dz = cz - q.z, d = dx * dx + dz * dz;
       if (d < minD) minD = d;
     }
-    if (Math.sqrt(minD) < halfDiag + 7.6) return false;
+    if (Math.sqrt(minD) < halfDiag + 8.9) return false;
     const tx = cx - tunnelPt.x, tz = cz - tunnelPt.z;
     if (tx * tx + tz * tz < (halfDiag + 24) * (halfDiag + 24)) return false;
     // v0.14: 上段分岐のデッキに突き刺さるビルも置かない (デッキより低いビルは下を通れるので可)
@@ -1151,9 +1152,9 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const w = 11 + Math.random() * 7;      // 道の横方向の幅
       const d = 10.5 + Math.random() * 2;    // 道の進行方向の奥行き (間隔12.5に対して小さな隙間)
       const h = 20 + Math.random() * 26;
-      const off = w / 2 + 7.4 + Math.random() * 0.8;
+      const off = w / 2 + 8.7 + Math.random() * 0.8; // v0.20: 広い路面に合わせて谷間のビルも外へ
       const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
-      if (!obbClear(cx, cz, w, d, rotY, 7.3)) continue;
+      if (!obbClear(cx, cz, w, d, rotY, 8.6)) continue;
       // v0.16: 合流先が北レグ (谷間区間) になったので、谷間のビルも分岐デッキと
       // 重なるものは置かない (デッキより低いビルは下を通れるので可)
       const halfDiag = 0.5 * Math.sqrt(w * w + d * d);
@@ -1188,9 +1189,9 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       else h = 12 + Math.random() * 22;
       const w = 10 + Math.random() * 6, d = 11 + Math.random() * 2;
       const halfDiag = 0.5 * Math.sqrt(w * w + d * d);
-      const off = w / 2 + 7.6 + Math.random() * 1.6;
+      const off = w / 2 + 8.9 + Math.random() * 1.6;
       const cx = p.x + side.x * off * sgn, cz = p.z + side.z * off * sgn;
-      if (obbClear(cx, cz, w, d, rotY, 7.3) && deckClear(cx, cz, halfDiag, h)) addBuilding(cx, cz, w, h, d, rotY);
+      if (obbClear(cx, cz, w, d, rotY, 8.6) && deckClear(cx, cz, halfDiag, h)) addBuilding(cx, cz, w, h, d, rotY);
     }
   }
   for (let s = 20; s < L - 20; s += 27){
@@ -1213,7 +1214,8 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
 }
 /* トンネルビル (v0.12 ユーザー指示): 梅田のTKPゲートタワービルのように、道の真上にある
    ビルの下をトンネルで抜ける。最初の北向き直線 (s=205) に置き、道がビルの下を貫く形にする。
-   開口は幅15×高さ8.2 (路面の幅13がそのまま通る)。内側は暗い壁と天井灯でトンネルらしく見せる */
+   開口は幅15×高さ8.2 (路面の幅13がそのまま通る)。内側は暗い壁と天井灯でトンネルらしく見せる
+   v0.20: 路面が幅15.6になったため、内壁と天井を広げて開口の幅を約16.5にする */
 {
   const { p, t } = frameAt(205);
   const g = new THREE.Group();
@@ -1241,15 +1243,15 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
   B(9, 34, 20, -12, 17, 0);            // 左棟
   B(9, 34, 20, 12, 17, 0);             // 右棟
   B(33, 25.8, 20, 0, 8.2 + 12.9, 0);   // 開口の上の棟
-  B(0.6, 8.2, 20, -7.2, 4.1, 0, dark); // トンネル内壁 (左)
-  B(0.6, 8.2, 20, 7.2, 4.1, 0, dark);  // トンネル内壁 (右)
-  B(15, 0.6, 20, 0, 8.0, 0, dark);     // トンネル天井
+  B(0.6, 8.2, 20, -8.55, 4.1, 0, dark); // トンネル内壁 (左) v0.20: 広い路面に合わせて外へ
+  B(0.6, 8.2, 20, 8.55, 4.1, 0, dark);  // トンネル内壁 (右)
+  B(17.7, 0.6, 20, 0, 8.0, 0, dark);     // トンネル天井
   // 天井灯と壁灯 (写真のトンネル内の灯りの列)
   const lamp = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
   for (let z = -8; z <= 8; z += 4){
     B(2.4, 0.18, 0.55, 0, 7.65, z, lamp);
-    B(0.18, 0.5, 1.1, -6.85, 5.6, z, lamp);
-    B(0.18, 0.5, 1.1, 6.85, 5.6, z, lamp);
+    B(0.18, 0.5, 1.1, -8.2, 5.6, z, lamp);
+    B(0.18, 0.5, 1.1, 8.2, 5.6, z, lamp);
   }
   // 入口上の案内板 (緑の板のみ。文字は入れない)
   const signMat = new THREE.MeshBasicMaterial({ color: 0x0a7a43 });
@@ -1773,9 +1775,9 @@ function animate(){
       if (Math.abs(player.lat) > 5.0) player.speed = Math.max(0, player.speed - 10 * dt);
       player.lat = Math.max(-5.6, Math.min(5.6, player.lat));
     } else {
-      const offRoad = Math.abs(player.lat) > 6.2;
+      const offRoad = Math.abs(player.lat) > 7.5; // v0.20: 半幅 7.8 に合わせた路外判定
       if (offRoad) player.speed = Math.max(0, player.speed - 14 * dt);
-      player.lat = Math.max(-8.4, Math.min(8.4, player.lat));
+      player.lat = Math.max(-9.6, Math.min(9.6, player.lat));
     }
     advanceRacer(player, player.speed * dt);
     // CPU
@@ -1783,7 +1785,7 @@ function animate(){
       const target = 30 * r.pace * (1 + Math.sin(raceTime * 0.23 + r.s) * 0.05);
       r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), 9 * dt);
       r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
-      r.lat = Math.max(-4.6, Math.min(4.6, r.lat));
+      r.lat = Math.max(-5.6, Math.min(5.6, r.lat)); // v0.20: CPU も広い道幅を使う
       advanceRacer(r, r.speed * dt);
       if (!r.fin && r.s >= L - 3) r.fin = raceTime;
     }
