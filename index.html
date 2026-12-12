@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.21 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.22 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.21</div>
+  <div class="small">prototype v0.22</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -815,7 +815,10 @@ const BN = 160;
 // 乗り越えて (立体交差) 外側から合流する。直線部での外側は距離の損にならない。
 // 合流点を近くに取りすぎると横移動の往復が勝って下段より長くなる (実測で
 // BSPAN 169 に対し BLEN 189 になった) ため、合流はレグ2の奥に取る
-const BOFF_KEYS = [[0, 0], [0.04, -7], [0.10, -13], [0.50, -13], [0.62, 0], [0.72, 11], [0.88, 11], [1, 0]];
+// v0.22 ユーザー指示 (ショートカットからの戻りは中央へ突っ込むのではなく
+// サイドから合流させる): 乗り越えた後は本線の右側へ降りて路面の高さで並走し、
+// 最後の区間で横からなだらかに合流する。並走中は本線へ寄せない (下のクランプ)
+const BOFF_KEYS = [[0, 0], [0.04, -7], [0.10, -13], [0.52, -13], [0.64, 0], [0.74, 13.5], [0.86, 13.5], [1, 0]];
 const bOff = u => {
   for (let k = 0; k < BOFF_KEYS.length - 1; k++){
     const u0 = BOFF_KEYS[k][0], o0 = BOFF_KEYS[k][1], u1 = BOFF_KEYS[k + 1][0], o1 = BOFF_KEYS[k + 1][1];
@@ -823,7 +826,7 @@ const bOff = u => {
   }
   return 0;
 };
-const bY = u => 0.06 + 7.5 * THREE.MathUtils.smoothstep(u, 0.01, 0.13) * (1 - THREE.MathUtils.smoothstep(u, 0.88, 0.995));
+const bY = u => 0.06 + 7.5 * THREE.MathUtils.smoothstep(u, 0.01, 0.13) * (1 - THREE.MathUtils.smoothstep(u, 0.66, 0.80));
 const bPts = [], bTans = [], bCum = [0];
 for (let i = 0; i <= BN; i++){
   const u = i / BN, { p, side } = frameAt(SA + u * BSPAN), o = bOff(u);
@@ -1008,6 +1011,8 @@ function racerFrame(r){
 }
 /* ガードレールと街灯 (v0.4 密度・光) */
 const STREETLIGHTS = [];
+let SL_CONES = null, SL_POOLS = null; // v0.22: コーン/光だまりの個別フェード用
+const _slC = new THREE.Color();
 {
   const railGeo = new THREE.BoxGeometry(0.18, 0.5, 5.0);
   const rail = new THREE.InstancedMesh(railGeo, new THREE.MeshLambertMaterial({ color: 0x8b95ad }), Math.floor(L / 5.1) * 2 + 4);
@@ -1057,6 +1062,9 @@ const STREETLIGHTS = [];
   }
   poles.count = heads.count = cones.count = pools.count = pi;
   scene.add(poles); scene.add(heads); scene.add(cones); scene.add(pools);
+  SL_CONES = cones; SL_POOLS = pools;
+  const _white = new THREE.Color(1, 1, 1);
+  for (let i = 0; i < pi; i++){ cones.setColorAt(i, _white); pools.setColorAt(i, _white); }
 }
 /* 建物 (v0.4: 窓明かりを発光させ、2列配置で密度アップ) */
 const ROOF_LIGHTS = [];
@@ -1693,7 +1701,9 @@ function placeRacer(r, time){
   // ヒステリシスを持たせる。旧判定は接線の45度で即切替だったため、カーブの斜め区間で
   // 北と横の絵が行ったり来たりした。西向きは反転画素を焼いた _w セット (反転表示は使わない)
   const ax = Math.abs(t.x), az = Math.abs(t.z);
-  if (ax > az * 1.55) r.dirSet = t.x >= 0 ? 'e' : 'w';
+  // v0.22 ユーザー指示 (横向きの時は右下向きの絵ではなく横向きの絵を使う):
+  // 斜め区間でも横向きセットへ早めに切り替える (1.55→0.85)
+  if (ax > az * 0.85) r.dirSet = t.x >= 0 ? 'e' : 'w';
   else if (az > ax * 1.9) r.dirSet = 'n';
   const sp = r.dirSet === 'e' ? r.spE : r.dirSet === 'w' ? r.spW : r.spN;
   for (const o of [r.spN, r.spE, r.spW]) if (o !== sp){ o.visible = false; o.userData.shadow.visible = false; }
@@ -1782,6 +1792,10 @@ function animate(){
       // 上段: ガードレールがあるので横は ±5.6 まで。端に寄ると減速 (レール擦り)
       if (Math.abs(player.lat) > 5.0) player.speed = Math.max(0, player.speed - 10 * dt);
       player.lat = Math.max(-5.6, Math.min(5.6, player.lat));
+      // v0.22: 並走区間 (u 0.70..0.86) は本線側へ寄せない (サイド合流の前提。
+      // 合流区間に入るまでは横移動で本線へ割り込めない)
+      const bu = player.bd / BLEN;
+      if (bu > 0.70 && bu < 0.86) player.lat = Math.max(player.lat, -3.5);
     } else {
       const offRoad = Math.abs(player.lat) > 7.5; // v0.20: 半幅 7.8 に合わせた路外判定
       if (offRoad) player.speed = Math.max(0, player.speed - 14 * dt);
@@ -1794,6 +1808,7 @@ function animate(){
       r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), 9 * dt);
       r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
       r.lat = Math.max(-5.6, Math.min(5.6, r.lat)); // v0.20: CPU も広い道幅を使う
+      if (r.route === 'up'){ const bu2 = r.bd / BLEN; if (bu2 > 0.70 && bu2 < 0.86) r.lat = Math.max(r.lat, -3.5); } // v0.22: 並走区間は本線側へ寄せない
       advanceRacer(r, r.speed * dt);
       if (!r.fin && r.s >= L - 3) r.fin = raceTime;
     }
@@ -1982,6 +1997,28 @@ function animate(){
       m.material.transparent = cur < 0.999;
       m.material.depthWrite = cur >= 0.6;
     }
+  }
+  // v0.22 ユーザー報告 (上に出ている・透過していない): 街灯の光コーンがカメラと
+  // プレイヤーの間に入ると、加算の面が画面を覆って黄色い柱に見えた。建物と同じ
+  // 手前判定 (視線の近く / カメラの間近) で、コーンと光だまりを個別に消す
+  if (SL_CONES){
+    const spA = player.dirSet === 'w' ? player.spW : player.dirSet === 'e' ? player.spE : player.spN;
+    const ax = camera.position.x, az = camera.position.z, bx = spA.position.x, bz = spA.position.z;
+    const abx = bx - ax, abz = bz - az, ab2 = Math.max(1e-6, abx * abx + abz * abz);
+    for (let i = 0; i < STREETLIGHTS.length; i++){
+      const sl = STREETLIGHTS[i];
+      const amx = sl.x - ax, amz = sl.z - az;
+      const camD = Math.sqrt(amx * amx + amz * amz);
+      const tt = Math.max(0, Math.min(1, (amx * abx + amz * abz) / ab2));
+      const qx = amx - abx * tt, qz = amz - abz * tt;
+      const segD = Math.sqrt(qx * qx + qz * qz);
+      const target = (segD < 7 || camD < 9) ? 0 : 1;
+      sl.f = sl.f === undefined ? target : sl.f + (target - sl.f) * Math.min(1, dt * 8);
+      _slC.setScalar(Math.max(0, Math.min(1, sl.f)));
+      SL_CONES.setColorAt(i, _slC); SL_POOLS.setColorAt(i, _slC);
+    }
+    SL_CONES.instanceColor.needsUpdate = true;
+    SL_POOLS.instanceColor.needsUpdate = true;
   }
   // 街灯の実光源をプレイヤー近傍へ付け替え (v0.4 光)
   {
