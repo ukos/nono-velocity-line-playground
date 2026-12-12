@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.20 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.21 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.20</div>
+  <div class="small">prototype v0.21</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1432,7 +1432,9 @@ const VEHICLES = [];
 // 逆走には使わない
 const VEH_REAR = { sedan: 'sedan_rear', compact: 'compact_rear', van: 'van_n', truck: 'truck_n', trailer: 'trailer_n', taxi: 'taxi_s' };
 const VEH_FRONT = { sedan: 'sedan_n', compact: 'compact_n', van: 'van_front', truck: 'truck_front', taxi: 'taxi_front', trailer: 'trailer_n' };
-const VEH_E_FACE = { sedan: 'L', taxi: 'L', compact: 'R', truck: 'R', van: 'R', trailer: 'R' };
+const VEH_E_FACE = { sedan: 'R', taxi: 'R', compact: 'R', truck: 'R', van: 'R', trailer: 'R' };
+// v0.21 実測で訂正: sedan/taxi の _e は実際には右向き (v0.15 の記録が誤り)。'L' のままだと
+// 同方向のセダン/タクシーが後ろ向きに走って見えた (ユーザー報告: 斜めで車がバックしてくる)
 function vehSetKey(type, dir, t){
   if (Math.abs(t.x) >= Math.abs(t.z)){
     const faceRight = t.x * dir > 0;
@@ -1548,8 +1550,9 @@ const NEON_DEFS = [
   { lat: 0.37, h: 1.30, c: new THREE.Color(0x2bff62) },
   // v0.19 ユーザー指示: 地面の細い紫ライン (横位置 ±1.05) の上、中空に浮く
   // 蛍光スカイブルーのライン。肘からのラインと同じ残像の仕様で出す
-  { lat: -1.05, h: 1.05, c: new THREE.Color(0x2ec5ff) },
-  { lat: 1.05, h: 1.05, c: new THREE.Color(0x2ec5ff) },
+  // v0.21 ユーザー指示: もう少し体に寄せる (横位置 ±1.05→±0.70)
+  { lat: -0.70, h: 1.10, c: new THREE.Color(0x2ec5ff) },
+  { lat: 0.70, h: 1.10, c: new THREE.Color(0x2ec5ff) },
 ];
 const NEON_R = NEON_DEFS.length;
 const neonPos = new Float32Array(NEON_N * NEON_R * 2 * 3);
@@ -1573,7 +1576,7 @@ let state = 'title'; // title | count | race | result
 let gatePassed = false, justGated = false, raceTime = 0, countT = 0;
 const player = RACERS[0];
 const input = { l: false, r: false, acc: false, brk: false, bst: false };
-let boostGauge = 60, boosting = false;
+let boostGauge = 60, boosting = false, boostCutoff = false;
 
 function resetRace(){
   RACERS.forEach((r, i) => {
@@ -1582,7 +1585,7 @@ function resetRace(){
     r.speed = 0; r.fin = 0;
     r.route = 'main'; r.bd = 0; r.useUp = r.cpu && Math.random() < 0.5; // CPU の半数は上段を使う
   });
-  boostGauge = 60; raceTime = 0; boosting = false;
+  boostGauge = 60; raceTime = 0; boosting = false; boostCutoff = false;
   camLookS = 0; stick.x = 0; stick.y = 0;
 }
 function startCountdown(){
@@ -1764,8 +1767,13 @@ function animate(){
     if (accAmt > 0) player.speed += 15 * accAmt * dt;
     if (brkAmt > 0) player.speed -= 30 * brkAmt * dt;
     player.speed -= player.speed * 0.35 * dt + 1.2 * dt;
-    boosting = input.bst && boostGauge > 0 && player.speed > 4;
-    if (boosting){ player.speed += 22 * dt; boostGauge = Math.max(0, boostGauge - 30 * dt); }
+    // v0.21 ユーザー報告 (左右+ブーストで絵がガチャガチャする) の対策: ゲージが空に
+    // なった瞬間にブーストが切れ、回復のたびに再点火する点滅が、ブースト姿勢と
+    // 傾き姿勢の高速な行き来になっていた。空になったらラッチをかけ、ボタンを
+    // 離すか、ゲージが30まで回復するまで再点火しない
+    if (boostCutoff && (!input.bst || boostGauge >= 30)) boostCutoff = false;
+    boosting = input.bst && !boostCutoff && boostGauge > 0 && player.speed > 4;
+    if (boosting){ player.speed += 22 * dt; boostGauge = Math.max(0, boostGauge - 30 * dt); if (boostGauge <= 0) boostCutoff = true; }
     else boostGauge = Math.min(100, boostGauge + 4.5 * dt);
     player.speed = Math.max(0, Math.min(maxSpd + 6, player.speed));
     const steer = Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
@@ -1839,15 +1847,19 @@ function animate(){
   const px = p.x + pside.x * player.lat, pz = p.z + pside.z * player.lat;
   // チェイス側はカメラ追従の遅れを速度の先読みで相殺し、ライダーとの距離を一定に保つ
   camLookS += (player.s + player.speed * 0.14 - camLookS) * Math.min(1, dt * 6);
-  const { p: cp } = frameAt(Math.max(0, camLookS));
+  const { p: cp, t: ct, side: cs } = frameAt(Math.max(0, camLookS));
   // v0.12 ユーザー指示: 北向きデフォルト視点はもう少し斜め上から (高さ 2.9→4.6 / 後方 6.2→8.6)
   // v0.14: 上段にいる間はカメラの高さもデッキに追随させる
-  const chasePos = new THREE.Vector3(cp.x, 4.6 + pgy, cp.z + 8.6);
+  // v0.21 ユーザー報告 (右に曲がって横から戻った際に画面からいなくなる): チェイス側の
+  // 錨が北向き前提の固定オフセット (後方=+z / 注視=-z) だったため、横向きから戻る
+  // 途中 (まだ西や斜めを向いている間) は狙いが北へ先行し、レイが画面外へ出た。
+  // 錨は camLookS 地点の接線基準にする (北向き直線では従来と同一の位置になる)
+  const chasePos = new THREE.Vector3(cp.x - ct.x * 8.6, 4.6 + pgy, cp.z - ct.z * 8.6);
   const sidePos = new THREE.Vector3(px - ptan.x * 3, 17.5 + pgy * 0.6, pz + 31);
   const target = chasePos.lerp(sidePos, camSide);
   camPos.lerp(target, 1 - Math.pow(0.0015, dt));
   camera.position.copy(camPos);
-  const chaseLook = new THREE.Vector3(cp.x + player.lat * 0.4, 1.1 + pgy, cp.z - 9);
+  const chaseLook = new THREE.Vector3(cp.x + ct.x * 9 + cs.x * player.lat * 0.4, 1.1 + pgy, cp.z + ct.z * 9 + cs.z * player.lat * 0.4);
   const sideLook = new THREE.Vector3(px + ptan.x * 5, 1.6 + pgy, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
   const spdF = THREE.MathUtils.clamp(player.speed / 55, 0, 1);
@@ -1864,8 +1876,23 @@ function animate(){
     const pv = pp.position, cv = camera.position;
     const dx = pv.x - cv.x, dz = pv.z - cv.z;
     const len2 = dx * dx + dz * dz;
+    // v0.21 画面基準の透過判定の下準備: プレイヤーの画面位置と距離
+    const pvNdc = pv.clone().project(camera);
+    const pDist = Math.sqrt(len2);
+    const _sv = new THREE.Vector3();
     for (const m of FADE_OBJECTS){
       let occl = false;
+      // v0.21 ユーザー報告 (斜めでまだビルに重なる): camLat/sNear はコース基準の
+      // 判定で、配置によっては手前の大きな建物がどのルールにも掛からず不透明に
+      // 残った (配置ランダムのため再現が不安定だった)。幾何の一律ルールを追加:
+      // カメラよりプレイヤーに近い位置でカメラの前方にある建物は、手前にある
+      // こと自体をもって透過させる。チェイス視点ではカメラ〜プレイヤー間が
+      // 短いため、谷間の壁など脇の建物は巻き込まない
+      if (len2 > 0){
+        const mdx = m.position.x - cv.x, mdz = m.position.z - cv.z;
+        const md2 = mdx * mdx + mdz * mdz;
+        if (md2 < len2 * 1.15 + 60 && (mdx * dx + mdz * dz) > -4 * Math.sqrt(len2)) occl = true;
+      }
       // v0.17 ユーザー指示: 横向きのレースでは手前のオブジェクトを透過させる。
       // 視線との交わりだけでは、視線の少し脇で画面を覆う建物が不透明に残る
       // (実機スクリーンショットで確認)。横向き視点が効いている間は、カメラ側の
@@ -1881,6 +1908,22 @@ function animate(){
       // 建物が画面を覆うため)。範囲はコーナー全長をカバーするため前方に広く取る
       // (実測: 最初のコーナーは接線の横成分 0.35 を超えてから約160先まで続く)
       if (!occl && m.userData.camLat !== undefined && m.userData.camLat > 0.5 && m.userData.sNear !== undefined && Math.abs(m.userData.tanX) > 0.35 && (m.userData.sNear - player.s) > -40 && (m.userData.sNear - player.s) < 185) occl = true;
+      // v0.21 画面基準の透過 (横向き系の視点のみ): コーナーではコース基準の
+      // 左右判定が実像とずれる (外側の低いビルが屋根で画面下部を覆うのに
+      // camLat では向こう側になる)。画面に投影した建物の円盤が、プレイヤー
+      // 付近〜画面下部の道路ゾーンにかかり、かつ手前側の縁がプレイヤーより
+      // 近ければ透過させる。向こう側の高いビル群 (背景) は縁が遠く対象外
+      if (!occl && camSide > 0.25 && m.userData.fx !== undefined){
+        const mdx2 = m.position.x - cv.x, mdz2 = m.position.z - cv.z;
+        const md = Math.sqrt(mdx2 * mdx2 + mdz2 * mdz2);
+        if (md - m.userData.fadeR < pDist + 12){
+          _sv.set(m.position.x, m.userData.fadeTop * 0.5, m.position.z).project(camera);
+          if (_sv.z < 1){
+            const rho = Math.min(1.2, (m.userData.fadeR + m.userData.fadeTop * 0.4) / Math.max(8, md) * 1.6);
+            if (Math.abs(_sv.x) < 1 + rho && _sv.y - rho < pvNdc.y + 0.25 && _sv.y + rho > -1.05) occl = true;
+          }
+        }
+      }
       if (!occl && len2 > 0 && m.userData.fx !== undefined){
         // v0.16 ユーザー指摘 (横向きで手前のビルに隠れる/透過が効いていない) への対策:
         // 旧判定は「中心と視線の距離」で、大きな建物は端が視線にかかっても透けな
@@ -1929,8 +1972,11 @@ function animate(){
           occl = (qx * qx + qz * qz) < rr * rr;
         }
       }
-      const goal = occl ? 0.22 : 1;
-      const cur = m.userData.fadeO + (goal - m.userData.fadeO) * Math.min(1, dt * 7);
+      // v0.21 ユーザー報告 (斜めのところでまだキャラクターがビルの上に重なる): 0.22 では
+      // 手前ビルの屋根の格子が残って「ビルの上に乗っている」ように読めたため、透過の
+      // 目標を 0.10 まで深くし、追いつきも速くする
+      const goal = occl ? 0.10 : 1;
+      const cur = m.userData.fadeO + (goal - m.userData.fadeO) * Math.min(1, dt * 9);
       m.userData.fadeO = cur;
       m.material.opacity = cur;
       m.material.transparent = cur < 0.999;
