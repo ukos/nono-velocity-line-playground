@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.18 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.19 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.18</div>
+  <div class="small">prototype v0.19</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1119,6 +1119,9 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
       const tt = tans[bi], q = pts[bi];
       const lat = (bx - q.x) * (-tt.z) + (bz - q.z) * tt.x;
       b.userData.camLat = lat * (tt.x >= 0 ? 1 : -1);
+      // v0.19: カーブの曲がりかけの透過判定用に、最も近いコース点の進行距離と接線も保持する
+      b.userData.sNear = bi / SAMPLES * L;
+      b.userData.tanX = tt.x;
     }
     FADE_OBJECTS.push(b);
     if (h > 30) ROOF_LIGHTS.push([bx, h + 0.7, bz]);
@@ -1291,6 +1294,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     scene.add(sign);
     sign.userData.fadeR = 3.4;
     sign.userData.camLat = 11.5 * sgn * (t.x >= 0 ? 1 : -1); // v0.18: 建物と同じカメラ側の横位置 (看板も一律透過の対象)
+    sign.userData.sNear = Math.min(s, L - 30); sign.userData.tanX = t.x; // v0.19: カーブの曲がりかけの透過判定用
     sign.userData.fadeTop = sign.position.y + 1.6; sign.userData.fadeBot = sign.position.y - 1.6; sign.userData.fadeO = 1;
     FADE_OBJECTS.push(sign);
   }
@@ -1540,13 +1544,18 @@ const NEON_DEFS = [
   { lat: -0.37, h: 1.30, c: new THREE.Color(0xff2d95) },
   { lat: 0.0, h: 1.56, c: new THREE.Color(0xff2a2a) },
   { lat: 0.37, h: 1.30, c: new THREE.Color(0x2bff62) },
+  // v0.19 ユーザー指示: 地面の細い紫ライン (横位置 ±1.05) の上、中空に浮く
+  // 蛍光スカイブルーのライン。肘からのラインと同じ残像の仕様で出す
+  { lat: -1.05, h: 1.05, c: new THREE.Color(0x2ec5ff) },
+  { lat: 1.05, h: 1.05, c: new THREE.Color(0x2ec5ff) },
 ];
-const neonPos = new Float32Array(NEON_N * 3 * 2 * 3);
-const neonCol = new Float32Array(NEON_N * 3 * 2 * 3);
+const NEON_R = NEON_DEFS.length;
+const neonPos = new Float32Array(NEON_N * NEON_R * 2 * 3);
+const neonCol = new Float32Array(NEON_N * NEON_R * 2 * 3);
 const neonIdx = [];
-for (let i = 0; i < NEON_N - 1; i++) for (let r = 0; r < 3; r++){
-  const a = i * 6 + r * 2; // ステップ i のライン r の2頂点。次のステップは +6
-  neonIdx.push(a, a + 1, a + 6, a + 1, a + 7, a + 6);
+for (let i = 0; i < NEON_N - 1; i++) for (let r = 0; r < NEON_R; r++){
+  const a = i * NEON_R * 2 + r * 2; // ステップ i のライン r の2頂点。次のステップは +NEON_R*2
+  neonIdx.push(a, a + 1, a + NEON_R * 2, a + 1, a + NEON_R * 2 + 1, a + NEON_R * 2);
 }
 const neonGeo = new THREE.BufferGeometry();
 neonGeo.setAttribute('position', new THREE.BufferAttribute(neonPos, 3));
@@ -1554,7 +1563,7 @@ neonGeo.setAttribute('color', new THREE.BufferAttribute(neonCol, 3));
 neonGeo.setIndex(neonIdx);
 const neonLines = new THREE.Mesh(neonGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
 neonLines.frustumCulled = false; neonLines.visible = false; scene.add(neonLines);
-const neonHist = []; // {a: [[x,y,z] x3], sx, sz} 記録ステップごとの3アンカー
+const neonHist = []; // {a: [[x,y,z] xNEON_R], sx, sz} 記録ステップごとのアンカー
 
 /* ================= レース進行 ================= */
 const $ = id => document.getElementById(id);
@@ -1864,6 +1873,12 @@ function animate(){
       // 外し、カメラ側 (camLat>0.5) の建物・看板は距離を問わず一律に透かす。
       // 効き始めも camSide 0.25 に早める
       if (camSide > 0.25 && m.userData.camLat !== undefined && m.userData.camLat > 0.5) occl = true;
+      // v0.19 ユーザー指示: カーブの曲がりかけでも手前を透過させる。横向き区間の
+      // 近くにいる間は、カメラ側のオブジェクトを camSide の立ち上がりを待たずに
+      // 透かす (曲がりかけではカメラがまだ回りきっておらず、先の区間の手前側の
+      // 建物が画面を覆うため)。範囲はコーナー全長をカバーするため前方に広く取る
+      // (実測: 最初のコーナーは接線の横成分 0.35 を超えてから約160先まで続く)
+      if (!occl && m.userData.camLat !== undefined && m.userData.camLat > 0.5 && m.userData.sNear !== undefined && Math.abs(m.userData.tanX) > 0.35 && (m.userData.sNear - player.s) > -40 && (m.userData.sNear - player.s) < 185) occl = true;
       if (!occl && len2 > 0 && m.userData.fx !== undefined){
         // v0.16 ユーザー指摘 (横向きで手前のビルに隠れる/透過が効いていない) への対策:
         // 旧判定は「中心と視線の距離」で、大きな建物は端が視線にかかっても透けな
@@ -2034,8 +2049,8 @@ function animate(){
       const h = neonHist[Math.min(i, Math.max(0, nn - 1))] || { a: NEON_DEFS.map(d => [px + pside.x * d.lat, pgy + d.h, pz + pside.z * d.lat]), sx: pside.x, sz: pside.z };
       const fade = Math.pow(1 - i / NEON_N, 1.5) * trailFade;
       const drift = Math.sin(time * 18 - i * 0.65) * 0.03 * (i / NEON_N); // 尾ほどわずかに揺れて消える
-      for (let r = 0; r < 3; r++){
-        const c = NEON_DEFS[r].c, vi = (i * 3 + r) * 2;
+      for (let r = 0; r < NEON_R; r++){
+        const c = NEON_DEFS[r].c, vi = (i * NEON_R + r) * 2;
         const cxp = h.a[r][0], cyp = h.a[r][1] + drift, czp = h.a[r][2];
         neonPos[vi * 3] = cxp - h.sx * 0.035; neonPos[vi * 3 + 1] = cyp; neonPos[vi * 3 + 2] = czp - h.sz * 0.035;
         neonPos[vi * 3 + 3] = cxp + h.sx * 0.035; neonPos[vi * 3 + 4] = cyp; neonPos[vi * 3 + 5] = czp + h.sz * 0.035;
