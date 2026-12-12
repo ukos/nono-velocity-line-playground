@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.16 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.17 (2026-12-12) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -566,7 +566,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.16</div>
+  <div class="small">prototype v0.17</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1108,6 +1108,18 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     b.userData.fadeR = 0.5 * Math.max(sx, sz) * 1.15;
     b.userData.fadeTop = h; b.userData.fadeBot = 0; b.userData.fadeO = 1;
     b.userData.fx = sx / 2; b.userData.fz = sz / 2; b.userData.frot = rotY; // v0.16: 箱判定用
+    // v0.17: 最も近いコース点から見た横位置 (カメラ側を正に直した符号つき)。
+    // 横向き視点で「手前のオブジェクト」をまとめて透かす判定に使う
+    {
+      let bi = 0, bd2 = 1e18;
+      for (let i = 0; i <= SAMPLES; i++){
+        const q = pts[i], ddx = bx - q.x, ddz = bz - q.z, dd = ddx * ddx + ddz * ddz;
+        if (dd < bd2){ bd2 = dd; bi = i; }
+      }
+      const tt = tans[bi], q = pts[bi];
+      const lat = (bx - q.x) * (-tt.z) + (bz - q.z) * tt.x;
+      b.userData.camLat = lat * (tt.x >= 0 ? 1 : -1);
+    }
     FADE_OBJECTS.push(b);
     if (h > 30) ROOF_LIGHTS.push([bx, h + 0.7, bz]);
     return b;
@@ -1784,7 +1796,8 @@ function animate(){
   camera.updateProjectionMatrix();
   // 手前オブジェクトの透過 (v0.9 ユーザー指示): カメラとプレイヤーの間に割り込んで
   // プレイヤーを遮る建物・看板だけを半透明にし、プレイヤーが隠れないようにする。
-  // 遮っていないものは不透明のまま (常時透過はしない)
+  // v0.17 ユーザー指示で拡張: 横向き視点の間はカメラ側の帯の建物をまとめて透かす
+  // (下のループ内)。北向き視点では従来どおり遮るものだけ
   {
     const pp = player.spN.visible ? player.spN : player.spE;
     const pv = pp.position, cv = camera.position;
@@ -1792,7 +1805,13 @@ function animate(){
     const len2 = dx * dx + dz * dz;
     for (const m of FADE_OBJECTS){
       let occl = false;
-      if (len2 > 0 && m.userData.fx !== undefined){
+      // v0.17 ユーザー指示: 横向きのレースでは手前のオブジェクトを透過させる。
+      // 視線との交わりだけでは、視線の少し脇で画面を覆う建物が不透明に残る
+      // (実機スクリーンショットで確認)。横向き視点が効いている間は、カメラ側の
+      // 帯 (camLat 2..48) にある建物をまとめて半透明にする。向こう側と北向き
+      // 区間 (camSide≈0) は対象外
+      if (camSide > 0.4 && m.userData.camLat !== undefined && m.userData.camLat > 2 && m.userData.camLat < 48) occl = true;
+      if (!occl && len2 > 0 && m.userData.fx !== undefined){
         // v0.16 ユーザー指摘 (横向きで手前のビルに隠れる/透過が効いていない) への対策:
         // 旧判定は「中心と視線の距離」で、大きな建物は端が視線にかかっても透けな
         // かった。視線を建物のローカル座標へ移し、箱 (OBB) と線分の交わりで判定
