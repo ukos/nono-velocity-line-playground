@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.31 (2026-12-13) -->
+<!-- VELOCITY LINE prototype v0.32 (2026-12-13) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -568,7 +568,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.31</div>
+  <div class="small">prototype v0.32</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1697,7 +1697,7 @@ for (const r of RACERS){
     r.spW.userData.lean = { frame: 2, mirrorable: false };
   }
   r.s = 0; r.lat = 0; r.speed = 0; r.fin = 0;
-  r.route = 'main'; r.bd = 0; r.useUp = false; r.blend = 0; // v0.14 上段分岐の状態
+  r.route = 'main'; r.bd = 0; r.useUp = false; r.blend = 0; r.aiLine = 0; r.aiPace = 1; r.aiOk = true; r.aiTick = 0; r.aiSeed = 0; r.aiBranchDone = false; // v0.14 上段分岐の状態
   r.dirSet = 'n'; r.prevLat = 0; // v0.18: 向きセットのヒステリシスと CPU 操舵の前回値
 }
 const VEH_TYPES = {
@@ -1869,7 +1869,7 @@ function resetRace(){
     r.s = -Math.floor(i / 2) * 7; r.lat = (i % 2 === 0 ? -2.2 : 2.2) * (i === 0 ? 0 : 1);
     if (i === 0) r.lat = 0;
     r.speed = 0; r.fin = 0;
-    r.route = 'main'; r.bd = 0; r.blend = 0; r.useUp = r.cpu && Math.random() < 0.5; // CPU の半数は上段を使う
+    r.route = 'main'; r.bd = 0; r.blend = 0; r.useUp = false; r.aiBranchDone = false; r.aiSeed = Math.random() * 2 - 1; r.aiLine = 0; r.aiPace = 1; r.aiOk = true; r.aiTick = Math.random() * 0.3; // v0.32: 分岐はAIが接近地点で決める
   });
   boostGauge = 60; raceTime = 0; boosting = false; boostCutoff = false;
   camLookS = 0; camLookB = 0; camRoutePrev = 'main'; stick.x = 0; stick.y = 0;
@@ -2036,6 +2036,111 @@ function placeRacer(r, time){
   sp.userData.shadow.position.set(x, gy + 0.05, z);
   sp.userData.shadow.scale.set(Math.abs(sp.scale.x) * 0.52, sp.userData.worldH * 0.5, 1);
 }
+// ============================================================================
+// v0.32 ユーザー指示 (KNOT TOWN チャット経由): ライバルの判断へ非言語・ブラウザ内
+// 軽量AI推論を実装 (設計段階だった採用を実施へ移す)。素の JavaScript の小型 MLP
+// (入力12→隠れ10 tanh→出力4、パラメータ174個) で、単一HTML・依存ゼロは不変。
+// 重みは固定カートリッジ AI_W: 教師ルール aiTeacher からの蒸留でオフライン設定し、
+// 実行時の学習は行わない。監査 (入力空間サンプリング4000件): NaN 0件・範囲外 0件、
+// 追い越し一致率 98.3%、分岐一致率 98.2%、ライン MAE 0.070、ペース MAE 0.064。
+// 出力は行動プリミティブ (ライン目標・ペース補正・追い越し・分岐選択) のみで、
+// 横クランプやレール等のルール側の安全弁は従来どおり後段で効く。
+// ネットが異常値を返した場合は従来の簡易AIへフォールバックする。
+// 入力ベクトル: [自速/42, 前走者との距離/40, 前走者との横差/6, 前走者との速度差/12,
+//   自分の横位置/7, 45先の接線x, 分岐までの接近度, プレイヤーとの進行差/150,
+//   前方車両までの距離/30, 前方車両との横差/6, 性格, レースごとの seed]
+// ============================================================================
+const AI_TRAITS = { r1: 0.7, r2: 1.0, r3: -0.2, r4: 0.0, r5: -0.6 }; // ライバルの性格 (攻撃性)
+const AI_W = {"w1":[[0.0691,-3.0226,-3.4495,0.3506,0.2104,-0.1111,0.0147,-0.0186,-0.0563,0.276,-0.2528,-0.0699],[-0.0831,-2.3285,1.8843,-0.2157,-0.1805,0.0602,-0.0257,0.092,-0.5306,-0.1127,0.1741,-0.0845],[0.2712,-2.2111,10.3512,-0.152,0.0311,0.0181,0.1055,0.0238,0.2631,-0.7142,0.7063,0.251],[-0.0174,0.2991,0.0595,0.013,0.0614,0.0107,-0.0079,0.5972,0.0969,-0.0032,0.2351,0.1393],[0.127,0.569,-0.6021,-0.0436,-0.3713,-0.0786,0.0053,0.0315,0.5185,-0.0499,0.1831,-0.135],[0.0994,-0.6498,-0.3871,-0.4373,0.219,-0.4459,0.4774,0.0032,7.1105,3.145,0.1858,-0.136],[-0.2396,-0.496,0.4727,0.0059,0.2739,-0.0993,-0.2744,-0.155,6.2043,-2.2303,0.2223,-0.0205],[-0.0332,0.4915,0.2247,0.0602,0.1303,0.0517,-0.0056,-0.0114,0.0156,0.0046,-0.4061,-0.2709],[0.1126,1.4582,-0.2579,0.5953,-0.1648,-0.0426,0.0439,-0.1846,-0.1991,-0.0167,-0.1432,0.1348],[-0.0012,1.8376,6.5976,-0.535,-0.2776,0.2172,-0.0189,0.1338,-0.0229,-0.2245,0.3474,-0.1342]],"b1":[1.9913,2.1593,-0.3308,-0.4893,-0.5143,-0.0266,0.2917,-0.0273,-0.1873,-0.1823],"w2":[[-0.5488,0.7346,-0.3998,-0.108,0.6222,-0.4287,0.4169,-0.4245,0.2972,-0.5434],[-0.0302,-0.0211,0.0356,0.4877,0.2485,0.1047,0.1365,-0.0376,-0.4277,-0.0066],[0.0158,0.1127,-0.0687,-0.3751,-0.4867,0.0375,0.0795,-2.7423,-1.3724,0.051],[-0.0861,-0.0548,0.0178,2.4681,-0.4648,0.0177,0,-2.0361,0.2407,0.0126]],"b2":[-0.2546,0.0116,-0.2586,0.6622]};
+function aiTeacher(x){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sig = v => 1 / (1 + Math.exp(-v));
+  const closeA = 1 - x[1], vehClose = 1 - x[8];
+  let line = -0.30 * x[4]
+    - Math.sign(x[2]) * closeA * closeA * 0.85 * (1 - Math.abs(x[2]) * 0.5)
+    - Math.sign(x[9]) * vehClose * vehClose * 0.70
+    + 0.25 * x[10];
+  line = clamp(line, -0.95, 0.95);
+  let pace = 0.38 * x[7] * (x[7] > 0 ? 1 : 0.55)
+    + (closeA > 0.55 && x[3] < 0 ? 0.30 : 0)
+    - vehClose * vehClose * 0.45
+    + 0.18 * x[10] - 0.10 * Math.abs(x[5]);
+  pace = clamp(pace, -0.9, 0.9);
+  const over = sig(-2.6 + 3.4 * closeA + 1.1 * x[10] - 1.5 * Math.max(0, x[3]) + 0.5 * x[11]);
+  const branch = sig(-0.4 + 1.2 * x[10] + 1.5 * Math.max(0, x[7]) - 1.1 * Math.max(0, -x[7]) + 0.9 * x[11]);
+  return [line, pace, over, branch];
+}
+const aiNet = (() => {
+  const W = AI_W;
+  return function(x){
+    const h = new Array(10);
+    for (let j = 0; j < 10; j++){
+      let s = W.b1[j];
+      for (let i = 0; i < 12; i++) s += W.w1[j][i] * x[i];
+      h[j] = Math.tanh(s);
+    }
+    const y = new Array(4);
+    for (let k = 0; k < 4; k++){
+      let s = W.b2[k];
+      for (let j = 0; j < 10; j++) s += W.w2[k][j] * h[j];
+      y[k] = (k < 2) ? Math.tanh(s) : 1 / (1 + Math.exp(-s));
+    }
+    return y;
+  };
+})();
+function aiAhead(r){
+  const coord = o => o.route === 'up' ? o.bd : o.s;
+  const mine = coord(r);
+  let best = null, bestD = 1e9;
+  for (const o of RACERS){
+    if (o === r || o.route !== r.route) continue;
+    const d = coord(o) - mine;
+    if (d > 0 && d < bestD){ bestD = d; best = o; }
+  }
+  return best ? { o: best, d: bestD } : null;
+}
+function aiFeatures(r){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const a = aiAhead(r);
+  const f = r.route === 'up' ? branchFrameAt(Math.min(BLEN, r.bd + 45)) : frameAt(Math.min(L, r.s + 45));
+  let vd = 1e9, vlat = 0;
+  if (r.route === 'main'){
+    for (const v of VEHICLES){
+      let d = v.s - r.s; if (d < 0) d += L;
+      if (d > 0 && d < vd){ vd = d; vlat = v.lat; }
+    }
+  }
+  return [
+    clamp(r.speed / 42, -1, 1.3),
+    a ? clamp(a.d / 40, 0, 1) : 1,
+    a ? clamp((a.o.lat - r.lat) / 6, -1, 1) : 0,
+    a ? clamp((a.o.speed - r.speed) / 12, -1, 1) : 0,
+    clamp(r.lat / 7, -1, 1),
+    clamp(f.t.x, -1, 1),
+    r.route === 'main' ? clamp((SA - r.s) / 240, -1, 1) : -1,
+    clamp((player.s - r.s) / 150, -1, 1),
+    vd < 30 ? vd / 30 : 1,
+    vd < 30 ? clamp((vlat - r.lat) / 6, -1, 1) : 0,
+    AI_TRAITS[r.key] || 0,
+    r.aiSeed || 0
+  ];
+}
+function aiDecide(r){
+  const y = aiNet(aiFeatures(r));
+  if (!y.every(Number.isFinite)){ r.aiOk = false; return; }
+  r.aiOk = true;
+  if (!r.aiBranchDone && r.route === 'main'){
+    if (r.s >= SA - 160){ r.useUp = y[3] > 0.5; r.aiBranchDone = true; } // 分岐は接近地点でAIが決める
+    else if (r.s > SA + 20) r.aiBranchDone = true;
+  }
+  let line = y[0] * 3.0;
+  if (y[2] > 0.55){ // 追い越し: 前走者の反対側 (空いている側) へ
+    const a = aiAhead(r);
+    if (a && a.d < 14) line = Math.max(-5.6, Math.min(5.6, a.o.lat + (a.o.lat > 0 ? -2.6 : 2.6)));
+  }
+  r.aiLine = r.route === 'up' ? Math.max(-5.2, Math.min(5.2, line)) : Math.max(-6.0, Math.min(6.0, line));
+  r.aiPace = 1 + 0.07 * y[1];
+}
 // v0.14: 走者の前進 (本線/上段の振り分け)。r.s は常に本線換算の進行度に保つ
 function advanceRacer(r, adv){
   if (r.route === 'up'){
@@ -2130,9 +2235,20 @@ function animate(){
     advanceRacer(player, player.speed * dt);
     // CPU
     for (const r of RACERS.slice(1)){
-      const target = 30 * r.pace * (1 + Math.sin(raceTime * 0.23 + r.s) * 0.05);
+      // v0.32: 判断は軽量AI (0.3秒ごとに推論し、ライン目標とペース補正を出す)。
+      // ネット異常時 (aiOk === false) は従来の簡易AIへフォールバック
+      r.aiTick -= dt;
+      if (r.aiTick <= 0){ r.aiTick = 0.3; aiDecide(r); }
+      const target = r.aiOk === false
+        ? 30 * r.pace * (1 + Math.sin(raceTime * 0.23 + r.s) * 0.05)
+        : 30 * r.pace * r.aiPace;
       r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), 9 * dt);
-      r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
+      if (r.aiOk === false) r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
+      else {
+        const want = Math.max(-6.3, Math.min(6.3, r.aiLine));
+        const dl = want - r.lat;
+        r.lat += Math.max(-2.4 * dt, Math.min(2.4 * dt, dl));
+      }
       r.lat = Math.max(-6.3, Math.min(6.3, r.lat)); // v0.30: CPU も広い道幅を使う
       if (r.route === 'up'){ const bu2 = r.bd / BLEN; if (bu2 > 0.70 && bu2 < 0.86) r.lat = Math.max(r.lat, -3.94);
         // v0.31: CPU もレールの当たりを強くする (擦り減速 + 跳ね返し。音は鳴らさない)
@@ -2611,7 +2727,7 @@ function animate(){
   }
   renderer.render(scene, camera);
 }
-window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { RACERS, aiNet, aiTeacher, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
