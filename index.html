@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.28 (2026-12-13) -->
+<!-- VELOCITY LINE prototype v0.29 (2026-12-13) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -514,6 +514,8 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
 .ctl { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--mako-border-mid); background: rgb(10 2 24 / 0.62); color: var(--mako-ink); font-size: 24px; display: flex; align-items: center; justify-content: center; }
 .ctl.on { background: rgb(124 58 237 / 0.55); }
 .ctl.boost { border-color: var(--mako-ink-yellow); color: var(--mako-ink-yellow); font-size: 15px; font-weight: 700; }
+.ctl.rev { font-size: 15px; font-weight: 700; }
+.ctl.rev.on { background: rgb(109 40 217 / 0.45); }
 #stickBase { position: relative; width: 124px; height: 124px; border-radius: 50%; border: 2px solid var(--mako-border-mid); background: rgb(10 2 24 / 0.45); pointer-events: auto; touch-action: none; }
 #stickKnob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--mako-border-hi); background: rgb(124 58 237 / 0.5); transform: translate(-50%, -50%); pointer-events: none; }
 #stickBase .stickLabel { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 10px; letter-spacing: 0.14em; color: var(--mako-ink-muted); pointer-events: none; }
@@ -554,7 +556,8 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
   <div class="ctlGroup">
     <div id="stickBase"><div id="stickKnob"></div><div class="stickLabel">STICK</div></div>
   </div>
-  <div class="ctlGroup" style="align-items:flex-end">
+  <div class="ctlGroup" style="flex-direction:column; align-items:center">
+    <div class="ctl rev" id="btnRev">ふかし</div>
     <div class="ctl boost" id="btnBoost">BOOST</div>
   </div>
 </div>
@@ -568,7 +571,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.28</div>
+  <div class="small">prototype v0.29</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -695,7 +698,7 @@ for (const e of EVENTS){
 }
 const VP = {1:[2.0,3.2,0.34], 6:[2.0,2.2,0.13], 2:[2.0,2.2,0.22], 3:[1.0,2.6,0.16], 4:[1.0,1.8,0.15], 5:[1.0,1.2,0.34]};
 
-let AC = null, master = null, sfxOut = null, bgmBus = null, melBus = null, bgmOn = localStorage.getItem('vl_bgm') !== '0';
+let AC = null, master = null, sfxOut = null, bgmBus = null, melBus = null, boostNoiseSrc = null, boostFilter = null, boostGainNode = null, bgmOn = localStorage.getItem('vl_bgm') !== '0';
 let bgmTimer = null, nextSlot = 0, nextTime = 0;
 const sfxBuf = {};
 function initAudio(){
@@ -703,6 +706,14 @@ function initAudio(){
   AC = new (window.AudioContext || window.webkitAudioContext)();
   master = AC.createGain(); master.gain.value = bgmOn ? 0.9 : 0.0; master.connect(AC.destination);
   sfxOut = AC.createGain(); sfxOut.gain.value = 0.8; sfxOut.connect(master);
+  // v0.29: ブースト風切りループ (ノイズ→バンドパス→ゲイン)。常時再生し、ゲインで出し入れする
+  const nLen = AC.sampleRate * 2, nBuf = AC.createBuffer(1, nLen, AC.sampleRate), nd = nBuf.getChannelData(0);
+  for (let n = 0; n < nLen; n++) nd[n] = Math.random() * 2 - 1;
+  boostNoiseSrc = AC.createBufferSource(); boostNoiseSrc.buffer = nBuf; boostNoiseSrc.loop = true;
+  boostFilter = AC.createBiquadFilter(); boostFilter.type = 'bandpass'; boostFilter.frequency.value = 800; boostFilter.Q.value = 1.1;
+  boostGainNode = AC.createGain(); boostGainNode.gain.value = 0;
+  boostNoiseSrc.connect(boostFilter); boostFilter.connect(boostGainNode); boostGainNode.connect(sfxOut);
+  boostNoiseSrc.start();
   // v0.27: BGM bus + generated-impulse convolver reverb + dotted-8th feedback delay (melody bus). SFX stays dry.
   bgmBus = AC.createGain(); bgmBus.gain.value = 0.8; bgmBus.connect(master);
   melBus = AC.createGain(); melBus.connect(bgmBus);
@@ -735,6 +746,88 @@ function sfx(name){
   if (!AC || AC.state !== 'running' || !sfxBuf[name]) return;
   const src = AC.createBufferSource(); src.buffer = sfxBuf[name];
   src.connect(sfxOut); src.start();
+}
+/* v0.29 効果音 (ユーザー指示: 特にブースト、あと接触・事故、カウントダウン)。
+   素材は追加せず手続き生成し、効果音は sfxOut (ドライ) へ出す */
+let sndBeeps = 0, sndWhoosh = 0, sndCrash = 0, lastCrashT = -9, prevBoostingSnd = false;
+function beep(freq, dur, gain){
+  if (!AC || AC.state !== 'running') return;
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(gain, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(sfxOut);
+  o.start(t); o.stop(t + dur + 0.05);
+  sndBeeps++;
+}
+function noiseBurst(dur, fType, f0, f1, gain, q){
+  const t = AC.currentTime, len = Math.max(1, Math.floor(AC.sampleRate * dur));
+  const buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for (let n = 0; n < len; n++) d[n] = (Math.random() * 2 - 1) * (1 - n / len);
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const fl = AC.createBiquadFilter(); fl.type = fType; fl.Q.value = q || 0.9;
+  fl.frequency.setValueAtTime(f0, t);
+  if (f1) fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  const g = AC.createGain(); g.gain.value = gain;
+  src.connect(fl); fl.connect(g); g.connect(sfxOut);
+  src.start(t);
+}
+function whoosh(){
+  if (!AC || AC.state !== 'running') return;
+  noiseBurst(0.45, 'bandpass', 420, 2600, 0.30, 1.4);
+  sndWhoosh++;
+}
+function crashSound(strength){
+  if (!AC || AC.state !== 'running') return;
+  const now = AC.currentTime;
+  if (now - lastCrashT < 0.25) return;
+  lastCrashT = now;
+  noiseBurst(0.16 + 0.16 * strength, 'lowpass', 1500, 300, 0.28 + 0.30 * strength);
+  const t = now, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(46, t + 0.22);
+  g.gain.setValueAtTime(0.30 * strength + 0.10, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+  o.connect(g); g.connect(sfxOut);
+  o.start(t); o.stop(t + 0.3);
+  sndCrash++;
+}
+let sndRev = 0;
+function revSound(){
+  if (!AC || AC.state !== 'running') return;
+  const t = AC.currentTime;
+  const o1 = AC.createOscillator(); o1.type = 'sawtooth';
+  const o2 = AC.createOscillator(); o2.type = 'square';
+  const g2 = AC.createGain(); g2.gain.value = 0.45;
+  const fl = AC.createBiquadFilter(); fl.type = 'lowpass'; fl.Q.value = 2.2;
+  const g = AC.createGain();
+  const F = [[0, 84], [0.15, 252], [0.30, 232], [0.42, 258], [0.54, 238], [0.95, 88]];
+  o1.frequency.setValueAtTime(F[0][1], t);
+  o2.frequency.setValueAtTime(F[0][1] / 2, t);
+  for (let k = 1; k < F.length; k++){
+    o1.frequency.exponentialRampToValueAtTime(F[k][1], t + F[k][0]);
+    o2.frequency.exponentialRampToValueAtTime(F[k][1] / 2, t + F[k][0]);
+  }
+  fl.frequency.setValueAtTime(600, t);
+  fl.frequency.exponentialRampToValueAtTime(2800, t + 0.15);
+  fl.frequency.exponentialRampToValueAtTime(700, t + 0.95);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.30, t + 0.03);
+  g.gain.setValueAtTime(0.30, t + 0.55);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+  o1.connect(fl); o2.connect(g2); g2.connect(fl); fl.connect(g); g.connect(sfxOut);
+  o1.start(t); o2.start(t); o1.stop(t + 1.0); o2.stop(t + 1.0);
+  sndRev++;
+}
+function updateBoostSnd(){
+  if (!AC || !boostGainNode) return;
+  const on = state === 'race' && boosting;
+  if (on && !prevBoostingSnd) whoosh();
+  prevBoostingSnd = on;
+  boostGainNode.gain.setTargetAtTime(on ? 0.13 : 0, AC.currentTime, 0.09);
+  if (on) boostFilter.frequency.setTargetAtTime(650 + player.speed * 9, AC.currentTime, 0.1);
 }
 function fmNote(freq, t, dur, ratio, idx, gain, dest, attack, decEnd){
   const car = AC.createOscillator(), mod = AC.createOscillator(), mg = AC.createGain(), g = AC.createGain();
@@ -1772,7 +1865,7 @@ const neonHist = []; // {a: [[x,y,z] xNEON_R], sx, sz} 記録ステップごと�
 /* ================= レース進行 ================= */
 const $ = id => document.getElementById(id);
 let state = 'title'; // title | count | race | result
-let gatePassed = false, justGated = false, raceTime = 0, countT = 0;
+let gatePassed = false, justGated = false, raceTime = 0, countT = 0, lastCountShown = 4;
 const player = RACERS[0];
 const input = { l: false, r: false, acc: false, brk: false, bst: false };
 let boostGauge = 60, boosting = false, boostCutoff = false;
@@ -1790,7 +1883,7 @@ function resetRace(){
 }
 function startCountdown(){
   resetRace();
-  state = 'count'; countT = 3.0;
+  state = 'count'; countT = 3.0; lastCountShown = 4;
   $('titleScreen').classList.add('hidden');
   $('resultScreen').classList.add('hidden');
   $('hud').classList.remove('hidden');
@@ -1846,6 +1939,10 @@ function bindBtn(id, key){
   el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
 }
 bindBtn('btnBoost', 'bst');
+$('btnRev').addEventListener('pointerdown', e => {
+  e.preventDefault(); initAudio(); revSound();
+  $('btnRev').classList.add('on'); setTimeout(() => $('btnRev').classList.remove('on'), 180);
+});
 /* 仮想スティック: 左右=ハンドル / 上=アクセル / 下=ブレーキ (v0.5) */
 const stick = { x: 0, y: 0 };
 {
@@ -1976,7 +2073,9 @@ function animate(){
   if (state === 'count'){
     countT -= dt;
     $('count').textContent = countT > 0 ? Math.ceil(countT) : 'GO!';
-    if (countT <= 0 && countT + dt > 0) sfx('confirm');
+    const shown = Math.ceil(countT);
+    if (shown !== lastCountShown && shown >= 1 && shown <= 3){ beep(660, 0.13, 0.22); lastCountShown = shown; }
+    if (countT <= 0 && countT + dt > 0) beep(990, 0.42, 0.28);
     if (countT <= -0.8){ state = 'race'; $('count').classList.add('hidden'); }
   }
   if (state === 'race'){
@@ -2038,7 +2137,7 @@ function animate(){
     // 車両との接触 (交通車両は下段だけにいる)
     for (const v of VEHICLES){
       if (player.route === 'main' && Math.abs(v.s - player.s) < 4.2 && Math.abs(v.lat - player.lat) < 1.9 && player.speed > 6){
-        player.speed *= 0.55; sfx('click');
+        player.speed *= 0.55; crashSound(1);
       }
     }
     // v0.28: レーサー同士の接触 (従来は交通車両のみで、ライバルはすり抜けていた)。
@@ -2061,7 +2160,7 @@ function animate(){
         if (b.route === 'up'){ const ub = b.bd / BLEN; if (ub > 0.70 && ub < 0.86) b.lat = Math.max(b.lat, -3.5); }
         const front = ds >= 0 ? b : a, back = ds >= 0 ? a : b;
         if (back.speed > front.speed){
-          if (back === player && back.speed - front.speed > 4) sfx('click');
+          if (back === player && back.speed - front.speed > 4) crashSound(0.45);
           back.speed = front.speed;
         }
       }
@@ -2101,6 +2200,7 @@ function animate(){
       v.glow.position.set(v.sp.position.x - t.x * v.sp.userData.worldH * 0.42, 0.85, v.sp.position.z - t.z * v.sp.userData.worldH * 0.42);
     }
   }
+  updateBoostSnd();
   for (const r of RACERS) placeRacer(r, time);
   // カメラ: 縦向き区間は低い後方視点 (ライダーのすぐ後ろ・主人公が画面下部中央に大きく、
   // 先の道路が見えるバイクレース式チェイスカメラ)、横向き区間はコースの南側・
@@ -2503,7 +2603,7 @@ function animate(){
   }
   renderer.render(scene, camera);
 }
-window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot }) };
+window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, whoosh: sndWhoosh, crash: sndCrash, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, rev: sndRev }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
