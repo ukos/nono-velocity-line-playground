@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.30 (2026-12-13) -->
+<!-- VELOCITY LINE prototype v0.31 (2026-12-13) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -568,7 +568,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.30</div>
+  <div class="small">prototype v0.31</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -791,6 +791,16 @@ function crashSound(strength){
   o.start(t); o.stop(t + 0.3);
   sndCrash++;
 }
+let sndScrape = 0, lastScrapeT = -9;
+// v0.31: デッキのレール擦り音 (バンドパスの短いノイズ。クールダウン付きで擦り続けると断続的に鳴る)
+function scrapeSound(){
+  if (!AC || AC.state !== 'running') return;
+  const now = AC.currentTime;
+  if (now - lastScrapeT < 0.22) return;
+  lastScrapeT = now;
+  noiseBurst(0.11, 'bandpass', 2600, 1700, 0.16, 1.4);
+  sndScrape++;
+}
 function updateBoostSnd(){
   if (!AC || !boostGainNode) return;
   const on = state === 'race' && boosting;
@@ -979,7 +989,17 @@ function branchFrameAt(d){
   return { p, t, side, y: p.y };
 }
 function racerFrame(r){
-  if (r.route === 'up') return branchFrameAt(r.bd);
+  if (r.route === 'up'){
+    const bf = branchFrameAt(r.bd);
+    // v0.31: 入口ゾーンの後半で入った場合はデッキが横・上に離れているため、
+    // blend の間だけ本線フレームからデッキフレームへ滑らかに寄せる (カメラも同じ経路で追う)
+    if (r.blend > 0){
+      const mf = frameAt(Math.max(0, r.s)), k = 1 - r.blend;
+      const p = mf.p.clone().lerp(bf.p, k);
+      return { p, t: bf.t, side: bf.side, y: p.y };
+    }
+    return bf;
+  }
   const f = frameAt(Math.max(0, r.s));
   return { p: f.p, t: f.t, side: f.side, y: 0 };
 }
@@ -1677,7 +1697,7 @@ for (const r of RACERS){
     r.spW.userData.lean = { frame: 2, mirrorable: false };
   }
   r.s = 0; r.lat = 0; r.speed = 0; r.fin = 0;
-  r.route = 'main'; r.bd = 0; r.useUp = false; // v0.14 上段分岐の状態
+  r.route = 'main'; r.bd = 0; r.useUp = false; r.blend = 0; // v0.14 上段分岐の状態
   r.dirSet = 'n'; r.prevLat = 0; // v0.18: 向きセットのヒステリシスと CPU 操舵の前回値
 }
 const VEH_TYPES = {
@@ -1842,13 +1862,14 @@ let gatePassed = false, justGated = false, raceTime = 0, countT = 0, lastCountSh
 const player = RACERS[0];
 const input = { l: false, r: false, acc: false, brk: false, bst: false };
 let boostGauge = 60, boosting = false, boostCutoff = false;
+let railBounceCd = 0; // v0.31: レール跳ね返しのクールダウン
 
 function resetRace(){
   RACERS.forEach((r, i) => {
     r.s = -Math.floor(i / 2) * 7; r.lat = (i % 2 === 0 ? -2.2 : 2.2) * (i === 0 ? 0 : 1);
     if (i === 0) r.lat = 0;
     r.speed = 0; r.fin = 0;
-    r.route = 'main'; r.bd = 0; r.useUp = r.cpu && Math.random() < 0.5; // CPU の半数は上段を使う
+    r.route = 'main'; r.bd = 0; r.blend = 0; r.useUp = r.cpu && Math.random() < 0.5; // CPU の半数は上段を使う
   });
   boostGauge = 60; raceTime = 0; boosting = false; boostCutoff = false;
   camLookS = 0; camLookB = 0; camRoutePrev = 'main'; stick.x = 0; stick.y = 0;
@@ -2019,18 +2040,23 @@ function placeRacer(r, time){
 function advanceRacer(r, adv){
   if (r.route === 'up'){
     r.bd += adv;
-    if (r.bd >= BLEN){ r.route = 'main'; r.s = SB; r.bd = 0; }
+    r.blend = Math.max(0, (r.blend || 0) - adv / 16); // v0.31: 入口ブレンドを 16 進む間に解消
+    if (r.bd >= BLEN){ r.route = 'main'; r.s = SB; r.bd = 0; r.blend = 0; }
     else r.s = SA + r.bd / BLEN * BSPAN;
     return;
   }
   const prev = r.s;
   r.s += adv;
-  if (prev < SA && r.s >= SA){
-    // 分岐点: プレイヤーは右 (坂側) へ寄せている時、CPU は事前の選択で上段へ入る
-    const wants = r.cpu ? r.useUp : r.lat < -1.8; // v0.16: 分岐は左へ出る
+  // v0.31 ユーザー指示: ショートカットの当たり判定を強くする (入口の判定を広げる)。
+  // 従来は SA を跨ぐ瞬間に lat < -1.8 でなければ入れず、タイミングを逃すとそのまま通過していた。
+  // SA..SA+20 を入口ゾーンとし、プレイヤーの横条件も -0.5 へ緩和 (少し左寄りでよい)。
+  // CPU は従来どおり跨ぐ瞬間の事前選択のみ (挙動を変えない)
+  if (r.s >= SA && r.s < SA + 20){
+    const wants = r.cpu ? (r.useUp && prev < SA) : r.lat < -0.5; // v0.16: 分岐は左へ出る
     if (wants){
       r.route = 'up';
       r.bd = (r.s - SA) / BSPAN * BLEN;
+      r.blend = Math.min(1, r.bd / 14); // ゾーン後半で入るほどデッキが離れているため、寄せを強める
       r.lat = Math.max(-5.85, Math.min(5.85, r.lat)); // v0.30: デッキ幅1.125倍
     }
   }
@@ -2076,13 +2102,22 @@ function animate(){
     if (boosting){ player.speed += 22 * dt; boostGauge = Math.max(0, boostGauge - 30 * dt); if (boostGauge <= 0) boostCutoff = true; }
     else boostGauge = Math.min(100, boostGauge + 4.5 * dt);
     player.speed = Math.max(0, Math.min(maxSpd + 6, player.speed));
+    railBounceCd = Math.max(0, railBounceCd - dt); // v0.31: 跳ね返しのクールダウンは常時進める (レールを離れている間も回復する)
     const steer = Math.max(-1, Math.min(1, keySteer + (1 - camSide) * stick.x + camSide * stick.y * sgnT));
     player.steerVis = steer; // v0.24: 傾きの絵の選択にも同じ実効操舵を使う
     player.lat += steer * 7.5 * dt;
     if (player.route === 'up'){
-      // 上段: ガードレールがあるので横は ±5.6 まで。端に寄ると減速 (レール擦り)
-      if (Math.abs(player.lat) > 5.63) player.speed = Math.max(0, player.speed - 10 * dt);
+      // 上段: ガードレールがあるので横は ±6.3 まで。端に寄ると減速 (レール擦り)
+      // v0.31 ユーザー指示: レールの当たりを強くする。擦りの減速を -10 → -18 へ強め、
+      // クランプへ当たった瞬間は内側へ跳ね返し + 速度カット + 擦り音 (クールダウン付き)
+      if (Math.abs(player.lat) > 5.63) player.speed = Math.max(0, player.speed - 18 * dt);
       player.lat = Math.max(-6.3, Math.min(6.3, player.lat));
+      if (Math.abs(player.lat) >= 6.29 && player.speed > 6 && railBounceCd <= 0){
+        player.lat = Math.sign(player.lat) * 6.0;
+        player.speed *= 0.94;
+        scrapeSound();
+        railBounceCd = 0.3;
+      }
       // v0.22: 並走区間 (u 0.70..0.86) は本線側へ寄せない (サイド合流の前提。
       // 合流区間に入るまでは横移動で本線へ割り込めない)
       const bu = player.bd / BLEN;
@@ -2099,7 +2134,11 @@ function animate(){
       r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), 9 * dt);
       r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
       r.lat = Math.max(-6.3, Math.min(6.3, r.lat)); // v0.30: CPU も広い道幅を使う
-      if (r.route === 'up'){ const bu2 = r.bd / BLEN; if (bu2 > 0.70 && bu2 < 0.86) r.lat = Math.max(r.lat, -3.94); } // v0.22: 並走区間は本線側へ寄せない
+      if (r.route === 'up'){ const bu2 = r.bd / BLEN; if (bu2 > 0.70 && bu2 < 0.86) r.lat = Math.max(r.lat, -3.94);
+        // v0.31: CPU もレールの当たりを強くする (擦り減速 + 跳ね返し。音は鳴らさない)
+        if (Math.abs(r.lat) > 5.63) r.speed = Math.max(0, r.speed - 18 * dt);
+        if (Math.abs(r.lat) >= 6.29 && r.speed > 6){ r.lat = Math.sign(r.lat) * 6.0; r.speed *= 0.94; }
+      } // v0.22: 並走区間は本線側へ寄せない
       advanceRacer(r, r.speed * dt);
       if (!r.fin && r.s >= L - 3) r.fin = raceTime;
     }
@@ -2572,7 +2611,7 @@ function animate(){
   }
   renderer.render(scene, camera);
 }
-window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { RACERS, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
