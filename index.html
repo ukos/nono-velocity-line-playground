@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.27 (2026-12-12) -->
+<!-- VELOCITY LINE prototype v0.28 (2026-12-13) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -568,7 +568,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.27</div>
+  <div class="small">prototype v0.28</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1657,8 +1657,8 @@ addVehicle('taxi', 960, -3.0, 0); addVehicle('van', 1060, 2.8, 8);
 addVehicle('truck', 1180, 2.9, 7); addVehicle('sedan', 1300, -2.6, 10);
 addVehicle('trailer', 1420, -3.4, 0); addVehicle('taxi', 1520, 2.7, 9);
 addVehicle('sedan', 300, 3.1, 11); addVehicle('compact', 470, -3.2, 9);
-addVehicle('taxi', 700, 2.7, 10, -1); addVehicle('van', 920, 3.0, 8);
-addVehicle('sedan', 1120, -3.1, 11); addVehicle('compact', 1260, 2.7, 9, -1);
+addVehicle('taxi', 700, 2.7, 10); // v0.28: 逆走を減らす (4台→2台) addVehicle('van', 920, 3.0, 8);
+addVehicle('sedan', 1120, -3.1, 11); addVehicle('compact', 1260, 2.7, 9); // v0.28: 逆走を減らす
 addVehicle('truck', 1360, -2.9, 7); addVehicle('taxi', 1620, -2.8, 0);
 addVehicle('van', 1740, 2.9, 8); addVehicle('sedan', 1860, -2.6, 10);
 addVehicle('compact', 1960, 3.0, 9, -1);
@@ -1785,7 +1785,7 @@ function resetRace(){
     r.route = 'main'; r.bd = 0; r.useUp = r.cpu && Math.random() < 0.5; // CPU の半数は上段を使う
   });
   boostGauge = 60; raceTime = 0; boosting = false; boostCutoff = false;
-  camLookS = 0; stick.x = 0; stick.y = 0;
+  camLookS = 0; camLookB = 0; camRoutePrev = 'main'; stick.x = 0; stick.y = 0;
   player.portalPassed = false; warpFlashT = 0; $('warpFlash').style.opacity = 0;
 }
 function startCountdown(){
@@ -1883,6 +1883,7 @@ const dots = RACERS.map(r => {
 const clock = new THREE.Clock();
 let camPos = new THREE.Vector3(0, 4.6, 88.6), fovT = 62;
 let camLookS = 0; // カメラ先読み位置の平滑化 (レイのグラグラ対策)
+let camLookB = 0, camRoutePrev = 'main'; // v0.28: 上段用の先読み錨
 let camSide = 0; // 0=縦向き後方視点 / 1=横向き側方追跡 (Speed Demons 2 参照) のブレンド係数
 function placeRacer(r, time){
   const { p, t, side, y: gy } = racerFrame(r);
@@ -2040,6 +2041,31 @@ function animate(){
         player.speed *= 0.55; sfx('click');
       }
     }
+    // v0.28: レーサー同士の接触 (従来は交通車両のみで、ライバルはすり抜けていた)。
+    // 同じルート同士だけを対象に、横方向へ分け合い、追う側の速度を前走者に合わせる
+    const coordOf = r => r.route === 'up' ? r.bd : r.s;
+    for (let i = 0; i < RACERS.length; i++){
+      for (let j = i + 1; j < RACERS.length; j++){
+        const a = RACERS[i], b = RACERS[j];
+        if (a.route !== b.route) continue;
+        const ds = coordOf(b) - coordOf(a), dl = b.lat - a.lat;
+        if (Math.abs(ds) >= 3.6 || Math.abs(dl) >= 1.7) continue;
+        const dirL = dl >= 0 ? 1 : -1;
+        const push = (1.7 - Math.abs(dl)) * 0.5;
+        a.lat -= dirL * push; b.lat += dirL * push;
+        const limA = a.route === 'up' ? 5.6 : (a === player ? 9.6 : 5.6);
+        const limB = b.route === 'up' ? 5.6 : (b === player ? 9.6 : 5.6);
+        a.lat = Math.max(-limA, Math.min(limA, a.lat));
+        b.lat = Math.max(-limB, Math.min(limB, b.lat));
+        if (a.route === 'up'){ const ua = a.bd / BLEN; if (ua > 0.70 && ua < 0.86) a.lat = Math.max(a.lat, -3.5); }
+        if (b.route === 'up'){ const ub = b.bd / BLEN; if (ub > 0.70 && ub < 0.86) b.lat = Math.max(b.lat, -3.5); }
+        const front = ds >= 0 ? b : a, back = ds >= 0 ? a : b;
+        if (back.speed > front.speed){
+          if (back === player && back.speed - front.speed > 4) sfx('click');
+          back.speed = front.speed;
+        }
+      }
+    }
     // v0.23: ポータルをくぐった瞬間にワープフラッシュ (フィニッシュ判定は従来どおり L-3)
     if (!player.portalPassed && player.s >= L - 12){ player.portalPassed = true; warpFlashT = 1; }
     if (player.s >= L - 3){ player.fin = raceTime; finishRace(); }
@@ -2085,8 +2111,21 @@ function animate(){
   camSide += (sideGoal - camSide) * Math.min(1, dt * 2.4);
   const px = p.x + pside.x * player.lat, pz = p.z + pside.z * player.lat;
   // チェイス側はカメラ追従の遅れを速度の先読みで相殺し、ライダーとの距離を一定に保つ
-  camLookS += (player.s + player.speed * 0.14 - camLookS) * Math.min(1, dt * 6);
-  const { p: cp, t: ct, side: cs } = frameAt(Math.max(0, camLookS));
+  // v0.28 ユーザー報告 (ショートカットに入るとレイが中心から外れる): 先読みの錨が
+  // 本線の frameAt 固定だったため、上段ではデッキと本線の横ずれ (最大 ±13.5) の分だけ
+  // 狙いが本線側に残った。上段にいる間は branchFrameAt を錨にし、切替時に平滑値を同期する
+  if (player.route !== camRoutePrev){
+    if (player.route === 'up') camLookB = player.bd; else camLookS = player.s;
+    camRoutePrev = player.route;
+  }
+  let cp, ct, cs;
+  if (player.route === 'up'){
+    camLookB += (player.bd + player.speed * 0.14 - camLookB) * Math.min(1, dt * 6);
+    ({ p: cp, t: ct, side: cs } = branchFrameAt(camLookB));
+  } else {
+    camLookS += (player.s + player.speed * 0.14 - camLookS) * Math.min(1, dt * 6);
+    ({ p: cp, t: ct, side: cs } = frameAt(Math.max(0, camLookS)));
+  }
   // v0.12 ユーザー指示: 北向きデフォルト視点はもう少し斜め上から (高さ 2.9→4.6 / 後方 6.2→8.6)
   // v0.14: 上段にいる間はカメラの高さもデッキに追随させる
   // v0.21 ユーザー報告 (右に曲がって横から戻った際に画面からいなくなる): チェイス側の
@@ -2094,6 +2133,10 @@ function animate(){
   // 途中 (まだ西や斜めを向いている間) は狙いが北へ先行し、レイが画面外へ出た。
   // 錨は camLookS 地点の接線基準にする (北向き直線では従来と同一の位置になる)
   const chasePos = new THREE.Vector3(cp.x - ct.x * 8.6, 4.6 + pgy, cp.z - ct.z * 8.6);
+  // v0.28 追加検証で判明: デッキ後半 (下降〜並走〜合流) は本線より曲率がきつく、
+  // 先読み錨のままだとレイがカーブ外側へ最大 -0.80 ずれた。上段ではプレイヤー
+  // 自身のフレームを錨にする (本線の見え方は一切変えない)
+  if (player.route === 'up') chasePos.set(px - ptan.x * 8.6, 4.6 + pgy, pz - ptan.z * 8.6);
   // v0.24 ユーザー指示 (横向きのレースを真横にして): 従来は南側・高さ17.5・距離31の
   // 斜め上からだったため、道路が斜めに流れ「真横」になっていなかった。カメラを
   // コースの真南・低い位置 (高さ4.0・距離24) に置き、視線をほぼ水平にして、
@@ -2102,12 +2145,15 @@ function animate(){
   // 約6度で、まだ真横に届いていなかった。カメラの高さを 13.0 へ上げて見下ろしを
   // 約26度 (約20度上) にし、あわせてカメラと注視点の前方オフセットを同じ 4 に
   // 揃え、視線の軸を進行方向と完全に直交させる (従来は前後のずれで約14度斜めだった)
-  const sidePos = new THREE.Vector3(px + ptan.x * 4, 13.0 + pgy, pz + 24);
+  // v0.28 ユーザー指示 (北向きで必ず中心になることを優先): 横向きでもレイを画面中心に
+  // 揃え、北向きとの中心位置のギャップをなくす (従来は前方 +4 の先読みで横向きだけ中心からずれていた)
+  const sidePos = new THREE.Vector3(px, 13.0 + pgy, pz + 24);
   const target = chasePos.lerp(sidePos, camSide);
   camPos.lerp(target, 1 - Math.pow(0.0015, dt));
   camera.position.copy(camPos);
   const chaseLook = new THREE.Vector3(cp.x + ct.x * 9 + cs.x * player.lat * 0.4, 1.1 + pgy, cp.z + ct.z * 9 + cs.z * player.lat * 0.4);
-  const sideLook = new THREE.Vector3(px + ptan.x * 4, 1.5 + pgy, pz);
+  if (player.route === 'up') chaseLook.set(px + ptan.x * 5.5 + pside.x * player.lat * 0.4, 1.1 + pgy, pz + ptan.z * 5.5 + pside.z * player.lat * 0.4); // 先読み 9→5.5: 合流カーブでの振れを抑える
+  const sideLook = new THREE.Vector3(px, 1.5 + pgy, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
   const spdF = THREE.MathUtils.clamp(player.speed / 55, 0, 1);
   const fovGoal = (boosting ? 71 : 62) + camSide * 6 + spdF * 3;
