@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.34 (2026-12-13) -->
+<!-- VELOCITY LINE prototype v0.35 (2026-12-13) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -615,7 +615,7 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
     <button class="vl-btn" id="startBtn">▶ スタート</button>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.34</div>
+  <div class="small">prototype v0.35</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1651,7 +1651,9 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     for (const sgn of [-1, 1]){
       const isSouth = side.z * sgn > 0;
       let h;
-      if (ew && isSouth) h = 5 + Math.random() * 2.5;       // カメラ側は低く
+      // v0.35 ユーザー指示: 横向き区間の手前 (カメラ側) のビルは置かない。透過した枠線が
+      // 画面の下半分を何本も横切って、道路と走りが見えにくかった
+      if (ew && isSouth) continue;
       else if (ew) h = 13 + Math.random() * 25;             // 向こう側は高く
       else h = 12 + Math.random() * 22;
       const w = 10 + Math.random() * 6, d = 11 + Math.random() * 2;
@@ -2036,20 +2038,91 @@ function addVehicle(type, s, lat, speed, dir){
   VEHICLES.push({ sp, s, lat, speed, type, set, setKey: key, glow, dir });
   return sp;
 }
-addVehicle('sedan', 120, -2.6, 9); addVehicle('compact', 210, 2.8, 10);
-addVehicle('van', 330, -2.8, 8); addVehicle('taxi', 430, 3.0, 0);
-addVehicle('truck', 540, -3.0, 7); addVehicle('sedan', 640, 2.6, 10, -1);
-addVehicle('trailer', 760, 3.4, 0); addVehicle('compact', 850, -2.7, 9);
-addVehicle('taxi', 960, -3.0, 0); addVehicle('van', 1060, 2.8, 8);
-addVehicle('truck', 1180, 2.9, 7); addVehicle('sedan', 1300, -2.6, 10);
-addVehicle('trailer', 1420, -3.4, 0); addVehicle('taxi', 1520, 2.7, 9);
-addVehicle('sedan', 300, 3.1, 11); addVehicle('compact', 470, -3.2, 9);
-addVehicle('taxi', 700, 2.7, 10); // v0.28: 逆走を減らす (4台→2台) addVehicle('van', 920, 3.0, 8);
-addVehicle('sedan', 1120, -3.1, 11); addVehicle('compact', 1260, 2.7, 9); // v0.28: 逆走を減らす
-addVehicle('truck', 1360, -2.9, 7); addVehicle('taxi', 1620, -2.8, 0);
-addVehicle('van', 1740, 2.9, 8); addVehicle('sedan', 1860, -2.6, 10);
-addVehicle('compact', 1960, 3.0, 9, -1);
+// v0.35 ユーザー指示: 車は原則道なりに走らせ、台数を少し増やす (25台→34台)。
+// 止まっている車 (速度0) を無くし、全車が車線の中央を道に沿って進む。逆走は従来どおり2台だけ残す。
+// 車線の中央は道幅1.125倍に合わせて ±2.3 (内側) / ±6.3 (外側)
+addVehicle('sedan', 95, -2.3, 10); addVehicle('compact', 158, -6.3, 9);
+addVehicle('van', 213, 6.3, 10); addVehicle('truck', 250, 2.3, 7);
+addVehicle('taxi', 311, -2.3, 11); addVehicle('trailer', 366, -6.3, 7);
+addVehicle('sedan', 432, 6.3, 8); addVehicle('compact', 493, 2.3, 10);
+addVehicle('taxi', 546, -2.3, 10); addVehicle('van', 604, -6.3, 8);
+addVehicle('sedan', 649, 6.3, 8); addVehicle('compact', 710, 2.3, 8, -1);
+addVehicle('van', 753, -2.3, 11); addVehicle('truck', 817, -6.3, 7);
+addVehicle('taxi', 885, 6.3, 8); addVehicle('trailer', 928, 2.3, 7);
+addVehicle('sedan', 995, -2.3, 11); addVehicle('compact', 1031, -6.3, 8);
+addVehicle('taxi', 1093, 6.3, 10); addVehicle('van', 1144, 2.3, 9);
+addVehicle('sedan', 1208, -2.3, 9); addVehicle('compact', 1272, -6.3, 8);
+addVehicle('van', 1325, 6.3, 10); addVehicle('truck', 1368, 2.3, 7);
+addVehicle('taxi', 1431, -2.3, 9); addVehicle('trailer', 1496, -6.3, 7);
+addVehicle('sedan', 1536, 6.3, 9); addVehicle('compact', 1607, 2.3, 11, -1);
+addVehicle('taxi', 1661, -2.3, 10); addVehicle('van', 1714, -6.3, 11);
+addVehicle('sedan', 1759, 6.3, 10); addVehicle('compact', 1838, 2.3, 11);
+addVehicle('van', 1886, -2.3, 8); addVehicle('truck', 1929, -6.3, 7);
 
+
+/* ============ v0.35 ユーザー採用: ダッシュパネル ============
+   路面に光る矢印のパネルを置き、踏むと短く加速する (約0.9秒、最高速はブーストと同じ55)。
+   ブーストゲージは減らない。ライバルも踏めば加速する (AI の判断は変えず、通過した時だけ効く)。
+   パネルは車線の中央に置き、狙って取る位置取りの要素にする */
+const DASH_PADS = [];
+{
+  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128;
+  const cx = cv.getContext('2d');
+  cx.fillStyle = 'rgba(0,0,0,0)'; cx.clearRect(0, 0, 64, 128);
+  cx.strokeStyle = '#ffffff'; cx.lineWidth = 9; cx.lineCap = 'round'; cx.lineJoin = 'round';
+  for (const y0 of [20, 84]){ cx.beginPath(); cx.moveTo(10, y0 + 24); cx.lineTo(32, y0); cx.lineTo(54, y0 + 24); cx.stroke(); }
+  const tex = new THREE.CanvasTexture(cv); tex.wrapT = THREE.RepeatWrapping;
+  const arrowMat = hdr(new THREE.MeshBasicMaterial({ map: tex, color: 0xffb020, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 2.2);
+  const baseMat = new THREE.MeshBasicMaterial({ color: 0x2a1600, transparent: true, opacity: 0.85, depthWrite: false });
+  const frameMat = hdr(new THREE.MeshBasicMaterial({ color: 0xff8c1a, side: THREE.DoubleSide }), 2.0);
+  const W = 2.6, H = 4.4;
+  const baseGeo = new THREE.PlaneGeometry(W, H); baseGeo.rotateX(-Math.PI / 2);
+  const arrGeo = new THREE.PlaneGeometry(W * 0.86, H * 0.9); arrGeo.rotateX(-Math.PI / 2);
+  const edgeGeo = new THREE.PlaneGeometry(0.16, H); edgeGeo.rotateX(-Math.PI / 2);
+  function addPad(route, c, lat){
+    const f = route === 'up' ? branchFrameAt(c) : frameAt(c);
+    const y = (route === 'up' ? f.y : 0) + 0.055;
+    const g = new THREE.Group();
+    g.position.set(f.p.x + f.side.x * lat, y, f.p.z + f.side.z * lat);
+    g.rotation.y = Math.atan2(f.t.x, f.t.z) + Math.PI; // 矢印の先を進行方向へ
+    const base = new THREE.Mesh(baseGeo, baseMat); g.add(base);
+    const arr = new THREE.Mesh(arrGeo, arrowMat); arr.position.y = 0.01; g.add(arr);
+    for (const sx of [-1, 1]){ const e = new THREE.Mesh(edgeGeo, frameMat); e.position.set(sx * W / 2, 0.012, 0); g.add(e); }
+    scene.add(g);
+    DASH_PADS.push({ route, c, lat });
+  }
+  // 本線: 北向き・横向き・コーナー出口に散らす (車線の中央 ±2.3 / ±6.3)
+  const MAIN = [[190, -2.3], [420, 6.3], [600, -6.3], [760, 2.3], [980, -2.3], [1180, 6.3], [1390, -6.3], [1560, 2.3], [1760, -2.3]];
+  for (const [c, lat] of MAIN) if (c < L - 60) addPad('main', c, lat);
+  // 上段 (ショートカット): 1枚
+  addPad('up', BLEN * 0.30, 0);
+  DASH_PADS.tex = tex;
+}
+function dashSound(){
+  if (!AC || AC.state !== 'running') return;
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(1180, t + 0.22);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.10, t + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+  o.connect(g); g.connect(sfxOut); o.start(t); o.stop(t + 0.32);
+}
+let dashHits = 0;
+function checkDashPads(){
+  for (const r of RACERS){
+    const c = r.route === 'up' ? r.bd : r.s;
+    const prev = r.padPrev;
+    r.padPrev = { route: r.route, c };
+    if (!prev || prev.route !== r.route) continue;
+    for (const pd of DASH_PADS){
+      if (pd.route !== r.route) continue;
+      if (prev.c < pd.c + 2.2 && c >= pd.c - 2.2 && Math.abs(r.lat - pd.lat) < 1.7 && !(r.dashT > 0.4)){
+        r.dashT = 0.9;
+        if (r === player){ boostPunch = 1; dashSound(); dashHits++; }
+        else r.speed += 5;
+      }
+    }
+  }
+}
 /* 風切りライン */
 const WIND_N = 64, windPos = new Float32Array(WIND_N * 6), windDat = [];
 const windGeo = new THREE.BufferGeometry();
@@ -2173,6 +2246,7 @@ function resetRace(){
     r.route = 'main'; r.bd = 0; r.blend = 0; r.useUp = false; r.aiBranchDone = false; r.aiSeed = Math.random() * 2 - 1; r.aiLine = 0; r.aiPace = 1; r.aiOk = true; r.aiTick = Math.random() * 0.3; r.item = 0; r.meter = 50; r.aiBoost = false; r.aiBoostT = 0; r.slowT = 0; // v0.33: アイテム/ブースト/被妨害の初期化
   });
   boostGauge = 60; raceTime = 0; boosting = false; boostCutoff = false;
+  RACERS.forEach(r => { r.dashT = 0; r.padPrev = null; }); // v0.35
   // v0.33: ピックアップ復活、判断ログ消去、癖ウィンドウ初期化、アイテムボタン隠し
   for (const p of PICKUPS){ p.alive = true; p.timer = 0; }
   AI_LOG.length = 0; AI_EVENTS.length = 0;
@@ -2568,7 +2642,11 @@ function makeBoltTex(){
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+// v0.35 ユーザー指示: アイテムは無し。ピックアップを置かないので、誰もアイテムを持たず使わない
+// (アイテムの仕組み・AI の入出力・セーブ形式はそのまま残し、ここで止めるだけ)
+const ITEMS_ENABLED = false;
 function initPickups(){
+  if (!ITEMS_ENABLED) return;
   if (PICKUPS.length) return;
   const mat = new THREE.SpriteMaterial({ map: makeBoltTex(), transparent: true, depthWrite: false, fog: false });
   const defs = [[150, -3.2], [320, 3.4], [470, -3.8], [620, 2.8], [760, -2.8], [1010, 3.6], [1230, -3.4], [1470, 3.2], [1700, -3.6], [1900, 2.6]];
@@ -2788,7 +2866,8 @@ function animate(){
   if (state === 'race'){
     raceTime += dt;
     // プレイヤー
-    const maxSpd = boosting ? 55 : 38;
+    const dashing = player.dashT > 0; // v0.35: ダッシュパネル
+    const maxSpd = (boosting || dashing) ? 55 : 38;
     // v0.24 ユーザー指示: 真横視点の間はスティックを画面の向きに合わせる。
     // 進行方向へ倒す=アクセル、逆方向=ブレーキ、上下=車線変更 (上が奥の車線、
     // 下が手前の車線)。キーボードも同じ読み替え (左右=加減速、上下=車線変更)。
@@ -2800,7 +2879,12 @@ function animate(){
     const keyBrk = sideKeys ? (sgnT > 0 ? input.l : input.r) : input.brk;
     const keySteer = sideKeys ? ((input.brk ? 1 : 0) - (input.acc ? 1 : 0)) * sgnT
                                : (input.l ? -1 : 0) + (input.r ? 1 : 0);
-    const accAmt = Math.min(1, (keyAcc ? 1 : 0) + (1 - camSide) * Math.max(0, -stick.y) + camSide * Math.max(0, stick.x * sgnT));
+    // v0.35 ユーザー報告 (ショートカットで横を向いたままはまる) の対策: 横向き視点では上下が
+    // 車線移動だけでアクセルが入らず、上に倒し続けると止まってしまった。横向き視点で上下に
+    // 倒している間 (逆方向=ブレーキを倒していない時) は 6 割のアクセルを自動で入れる
+    const brakingSide = Math.max(0, -stick.x * sgnT) > 0.3 || keyBrk;
+    const laneAssist = brakingSide ? 0 : camSide * 0.6 * Math.max(Math.abs(stick.y), sideKeys && (input.acc || input.brk) ? 1 : 0);
+    const accAmt = Math.min(1, (keyAcc ? 1 : 0) + (1 - camSide) * Math.max(0, -stick.y) + camSide * Math.max(0, stick.x * sgnT) + laneAssist);
     const brkAmt = Math.min(1, (keyBrk ? 1 : 0) + (1 - camSide) * Math.max(0, stick.y) + camSide * Math.max(0, -stick.x * sgnT));
     if (accAmt > 0) player.speed += 15 * accAmt * dt;
     if (brkAmt > 0) player.speed -= 30 * brkAmt * dt;
@@ -2814,6 +2898,7 @@ function animate(){
     if (boosting){ player.speed += 22 * dt; boostGauge = Math.max(0, boostGauge - 30 * dt); if (boostGauge <= 0) boostCutoff = true; }
     else boostGauge = Math.min(100, boostGauge + 4.5 * dt);
     player.speed = Math.max(0, Math.min(maxSpd + 6, player.speed));
+    if (dashing){ player.dashT -= dt; player.speed += 26 * dt; }
     if (player.slowT > 0){ player.slowT -= dt; player.speed = Math.min(player.speed, 20); } // v0.33: 妨害を受けた間は頭打ち
     railBounceCd = Math.max(0, railBounceCd - dt); // v0.31: 跳ね返しのクールダウンは常時進める (レールを離れている間も回復する)
     const steer = Math.max(-1, Math.min(1, keySteer + (1 - camSide) * stick.x + camSide * stick.y * sgnT));
@@ -2823,12 +2908,15 @@ function animate(){
       // 上段: ガードレールがあるので横は ±6.3 まで。端に寄ると減速 (レール擦り)
       // v0.31 ユーザー指示: レールの当たりを強くする。擦りの減速を -10 → -18 へ強め、
       // クランプへ当たった瞬間は内側へ跳ね返し + 速度カット + 擦り音 (クールダウン付き)
-      if (Math.abs(player.lat) > 5.63) player.speed = Math.max(0, player.speed - 18 * dt);
+      // v0.35 ユーザー報告 (ショートカットで横を向いたままはまる): 擦りの減速 (18/s) が最大加速 (15/s)
+      // を上回り、レールに張り付くと速度0から抜け出せなかった。擦りの減速は速度14までで止め、
+      // 跳ね返しは速度を問わず行う (当たりの強さは維持し、止まり切らないようにする)
+      if (Math.abs(player.lat) > 5.63 && player.speed > 14) player.speed = Math.max(14, player.speed - 18 * dt);
       player.lat = Math.max(-6.3, Math.min(6.3, player.lat));
-      if (Math.abs(player.lat) >= 6.29 && player.speed > 6 && railBounceCd <= 0){
+      if (Math.abs(player.lat) >= 6.29 && railBounceCd <= 0){
         player.lat = Math.sign(player.lat) * 6.0;
         player.speed *= 0.94;
-        scrapeSound();
+        if (player.speed > 6) scrapeSound();
         railBounceCd = 0.3;
       }
       // v0.22: 並走区間 (u 0.70..0.86) は本線側へ寄せない (サイド合流の前提。
@@ -2837,7 +2925,7 @@ function animate(){
       if (bu > 0.70 && bu < 0.86) player.lat = Math.max(player.lat, -3.94);
     } else {
       const offRoad = Math.abs(player.lat) > 8.44; // v0.30: 半幅 8.78 に合わせた路外判定
-      if (offRoad) player.speed = Math.max(0, player.speed - 14 * dt);
+      if (offRoad && player.speed > 12) player.speed = Math.max(12, player.speed - 14 * dt); // v0.35: 路外でも止まり切らない
       player.lat = Math.max(-10.8, Math.min(10.8, player.lat));
     }
     advanceRacer(player, player.speed * dt);
@@ -2858,7 +2946,8 @@ function animate(){
       else r.meter = Math.min(100, r.meter + 5 * dt);
       const target = r.aiOk === false
         ? 30 * r.pace * (1 + Math.sin(raceTime * 0.23 + r.s) * 0.05)
-        : 30 * r.pace * r.aiPace * (r.aiBoost ? 1.30 : 1) * (r.slowT > 0 ? 0.5 : 1); // v0.33: ブーストと被妨害
+        : 30 * r.pace * r.aiPace * (r.aiBoost ? 1.30 : 1) * (r.slowT > 0 ? 0.5 : 1) * (r.dashT > 0 ? 1.3 : 1); // v0.33: ブーストと被妨害 / v0.35: ダッシュパネル
+      if (r.dashT > 0) r.dashT -= dt;
       if (r.slowT > 0) r.slowT -= dt;
       r.speed += Math.sign(target - r.speed) * Math.min(Math.abs(target - r.speed), 9 * dt);
       if (r.aiOk === false) r.lat += Math.sin(raceTime * 0.4 + r.name.length * 3) * 0.55 * dt;
@@ -2870,12 +2959,13 @@ function animate(){
       r.lat = Math.max(-6.3, Math.min(6.3, r.lat)); // v0.30: CPU も広い道幅を使う
       if (r.route === 'up'){ const bu2 = r.bd / BLEN; if (bu2 > 0.70 && bu2 < 0.86) r.lat = Math.max(r.lat, -3.94);
         // v0.31: CPU もレールの当たりを強くする (擦り減速 + 跳ね返し。音は鳴らさない)
-        if (Math.abs(r.lat) > 5.63) r.speed = Math.max(0, r.speed - 18 * dt);
-        if (Math.abs(r.lat) >= 6.29 && r.speed > 6){ r.lat = Math.sign(r.lat) * 6.0; r.speed *= 0.94; }
+        if (Math.abs(r.lat) > 5.63 && r.speed > 14) r.speed = Math.max(14, r.speed - 18 * dt); // v0.35: 張り付き防止
+        if (Math.abs(r.lat) >= 6.29){ r.lat = Math.sign(r.lat) * 6.0; r.speed *= 0.94; }
       } // v0.22: 並走区間は本線側へ寄せない
       advanceRacer(r, r.speed * dt);
       if (!r.fin && r.s >= L - 3) r.fin = raceTime;
     }
+    checkDashPads();
     // 車両との接触 (交通車両は下段だけにいる)
     for (const v of VEHICLES){
       if (player.route === 'main' && Math.abs(v.s - player.s) < 4.2 && Math.abs(v.lat - player.lat) < 1.9 && player.speed > 6){
@@ -3000,7 +3090,7 @@ function animate(){
   const sideLook = new THREE.Vector3(px, 1.5 + pgy, pz);
   camera.lookAt(chaseLook.lerp(sideLook, camSide));
   const spdF = THREE.MathUtils.clamp(player.speed / 55, 0, 1);
-  const fovGoal = (boosting ? 71 : 62) + camSide * 6 + spdF * 3;
+  const fovGoal = ((boosting || player.dashT > 0) ? 71 : 62) + camSide * 6 + spdF * 3;
   camera.fov += (fovGoal - camera.fov) * Math.min(1, dt * 5);
   camera.updateProjectionMatrix();
   // 手前オブジェクトの透過 (v0.9 ユーザー指示): カメラとプレイヤーの間に割り込んで
@@ -3228,7 +3318,7 @@ function animate(){
   }
   // ブーストの軌跡 (v0.4 速度感)
   {
-    trailFade += ((boosting && state === 'race' ? 1 : 0) - trailFade) * Math.min(1, dt * 7);
+    trailFade += (((boosting || player.dashT > 0) && state === 'race' ? 1 : 0) - trailFade) * Math.min(1, dt * 7); // v0.35: ダッシュ中も
     if (state === 'race' && player.speed > 3){
       trailHist.unshift({ x: px, z: pz, sx: pside.x, sz: pside.z, y: pgy });
       if (trailHist.length > TRAIL_N) trailHist.pop();
@@ -3345,6 +3435,7 @@ function animate(){
     }
     windGeo.attributes.position.needsUpdate = true;
   }
+  if (DASH_PADS.tex) DASH_PADS.tex.offset.y = (DASH_PADS.tex.offset.y - dt * 1.6) % 1; // v0.35: 矢印を流す
   updateOverpasses(dt); // v0.34: 高架の光は常に流す (タイトル背景でも)
   // v0.34: 画面仕上げの入力 (ブーストの残光・速度・点火の一瞬の閃光)
   if (boosting && !prevBoosting && state === 'race') boostPunch = 1;
@@ -3359,7 +3450,7 @@ function animate(){
   renderFrame();
 }
 let prevBoosting = false, boostPunch = 0;
-window.VL_DEBUG = { RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
