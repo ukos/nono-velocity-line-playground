@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.57 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.58 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -739,7 +739,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.57</div>
+  <div class="small">prototype v0.58</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3267,7 +3267,8 @@ const PKT = FOOT ? (() => {
 })() : null;
 function updateParkour(dt){
   // プレイヤーの ACTION (押した瞬間だけ)
-  if ((input.bst && !pkPrevBtn) || input.bstTap) doAction(player);
+  if ((input.bst && !pkPrevBtn) || input.bstTap){ if (nextObst(player, 10) || player.act) doAction(player); else if (state === 'race') player.brakeHold = true; } // v0.58: 越える障害が無い時の ACTION は「押している間止まる」
+  if (!input.bst && !input.bstTap) player.brakeHold = false;
   input.bstTap = false;
   pkPrevBtn = input.bst;
   if (PK.combo > 0){ PK.comboT -= dt; if (PK.comboT <= 0) pkBreak(true); }
@@ -4152,8 +4153,11 @@ function animate(){
     // 倒している間 (逆方向=ブレーキを倒していない時) は 6 割のアクセルを自動で入れる
     const brakingSide = Math.max(0, -stick.x * sgnT) > 0.3 || keyBrk;
     const laneAssist = brakingSide ? 0 : camSide * 0.6 * Math.max(Math.abs(stick.y), sideKeys && (input.acc || input.brk) ? 1 : 0);
-    const accAmt = Math.min(1, (keyAcc ? 1 : 0) + (1 - camSide) * Math.max(0, -stick.y) + camSide * Math.max(0, stick.x * sgnT) + laneAssist);
-    const brkAmt = Math.min(1, (keyBrk ? 1 : 0) + (1 - camSide) * Math.max(0, stick.y) + camSide * Math.max(0, -stick.x * sgnT));
+    let accAmt = Math.min(1, (keyAcc ? 1 : 0) + (1 - camSide) * Math.max(0, -stick.y) + camSide * Math.max(0, stick.x * sgnT) + laneAssist);
+    let brkAmt = Math.min(1, (keyBrk ? 1 : 0) + (1 - camSide) * Math.max(0, stick.y) + camSide * Math.max(0, -stick.x * sgnT));
+    // v0.58 ユーザー指示 (パルクールでスティックの進行方向の効きが甘い): 徒歩は常に自動で走り続け、スティックは横移動だけにする。
+    // ACTION を押した時に越える障害が無ければ、押している間は止まる (離すとまた走り出す)
+    if (FOOT){ accAmt = player.brakeHold ? 0 : 1; brkAmt = player.brakeHold ? 1 : 0; }
     if (accAmt > 0) player.speed += 15 * SPDK * accAmt * dt;
     if (brkAmt > 0) player.speed -= 30 * brkAmt * dt;
     player.speed -= player.speed * 0.35 * dt + 1.2 * dt;
@@ -4169,7 +4173,9 @@ function animate(){
     if (dashing){ player.dashT -= dt; player.speed += 26 * dt; }
     if (player.slowT > 0){ player.slowT -= dt; player.speed = Math.min(player.speed, 20); } // v0.33: 妨害を受けた間は頭打ち
     railBounceCd = Math.max(0, railBounceCd - dt); // v0.31: 跳ね返しのクールダウンは常時進める (レールを離れている間も回復する)
-    const steer = Math.max(-1, Math.min(1, keySteer + (1 - camSide) * stick.x + camSide * stick.y * sgnT));
+    // 徒歩: 中心からどちらへ倒したかだけで判定する (斜めでも反応。少し倒せば最大の速さで横へ動く)。後ろ向き視点は左右、横向き視点は上下
+    const fk = FOOT ? 1.9 : 1;
+    const steer = Math.max(-1, Math.min(1, keySteer + Math.max(-1, Math.min(1, ((1 - camSide) * stick.x + camSide * stick.y * sgnT) * fk))));
     player.steerVis = steer; // v0.24: 傾きの絵の選択にも同じ実効操舵を使う
     player.lat += steer * 7.5 * dt;
     if (player.route === 'up'){
