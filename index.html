@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.52 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.53 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -739,7 +739,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.52</div>
+  <div class="small">prototype v0.53</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3018,7 +3018,13 @@ if (FOOT){
   }
 
   /* ----- ローポリの障害物 (ユーザー指示: 車の代わりに、デスク・金網・ゴミ箱・駐車中の車・コンクリートの壁やブロック・小屋・ガードレールなど) ----- */
-  const place = (obj, s0, lat, yAdd) => { const f = frameAt(s0); obj.position.set(f.p.x + f.side.x * lat, ySurf(s0) + (yAdd || 0), f.p.z + f.side.z * lat); obj.rotation.y = Math.atan2(f.t.x, f.t.z); scene.add(obj); return obj; };
+  // v0.50 ユーザー指摘 (暗いコースで障害が見えにくい): 障害物の輪郭に、種類ごとの色の蛍光ラインを走らせる。
+  // 色は案内と同じ (黄=乗り越え / 水色=滑り込み / 赤橙=よける) で、白に寄せて明るくし、ブルームでにじませる
+  const EDGE_COL = { low: 0xfff0a8, high: 0xa8f6ff, block: 0xffa88a }; let edgeCol = EDGE_COL.low; const _edgeM = {};
+  const glowEdges = (g, col) => { const key = col; const m = _edgeM[key] || (_edgeM[key] = hdr(new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.95, fog: false }), 1.7));
+    const add2 = []; g.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type !== 'PlaneGeometry' && o.geometry.type !== 'SphereGeometry') add2.push(o); });
+    for (const o of add2){ const ls = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), m); o.add(ls); } };
+  const place = (obj, s0, lat, yAdd) => { glowEdges(obj, edgeCol); const f = frameAt(s0); obj.position.set(f.p.x + f.side.x * lat, ySurf(s0) + (yAdd || 0), f.p.z + f.side.z * lat); obj.rotation.y = Math.atan2(f.t.x, f.t.z); scene.add(obj); return obj; };
   const G = () => new THREE.Group();
   const box = (g, w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'number' ? M(c) : c); m.position.set(x, y, z); g.add(m); return m; };
   const cyl = (g, r, h, c, x, y, z, seg, rz) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 14), typeof c === 'number' ? M(c) : c); m.position.set(x, y, z); if (rz) m.rotation.z = rz; g.add(m); return m; };
@@ -3059,7 +3065,10 @@ if (FOOT){
     pipe(w){ const g = G(); cyl(g, 0.22, w, 0x9a7a5a, 0, 1.25, 0, 12, Math.PI / 2); for (const x of [-w / 2, w / 2]) box(g, 0.25, 1.4, 0.25, 0x6a5a4a, x, 0.7, 0); box(g, w * 0.3, 0.14, 0.04, hdr(new THREE.MeshBasicMaterial({ color: 0xffb020 }), 1.4), 0, 1.25, 0.24); return g; },
     sign(w){ const g = G(); box(g, w, 0.9, 0.1, 0x0f8a4c, 0, 1.45, 0); for (const x of [-w / 2 + 0.2, w / 2 - 0.2]) box(g, 0.06, 1.0, 0.06, 0x9aa3b5, x, 2.4, 0); return g; },
   };
-  const add = (kind, s0, lat0, lat1, mesh, len) => { OBST.push({ kind, s: s0, len: len || 1.2, lat0, lat1 }); if (mesh) place(mesh, s0, (lat0 + lat1) / 2); };
+  // v0.50 ユーザー指摘 (障害物が高すぎて乗り越えが突き抜ける): 乗り越える種類は高さを抑える (縦方向だけ縮める)
+  const LOW_K = { desk: 0.62, partition: 0.6, fence: 0.55, bin: 0.65, dumpster: 0.65, ac: 0.75, block: 0.85 };
+  for (const k in LOW_K){ const f = B[k]; B[k] = (...a) => { const g = f(...a); g.scale.y = LOW_K[k]; return g; }; }
+  const add = (kind, s0, lat0, lat1, mesh, len) => { edgeCol = EDGE_COL[kind] || EDGE_COL.low; OBST.push({ kind, s: s0, len: len || 1.2, lat0, lat1 }); if (mesh) place(mesh, s0, (lat0 + lat1) / 2); };
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   // 横向き区間 (東西) では、片側に置く障害物は必ずカメラの反対側 (奥) に置く。手前に置くとカメラが中に入る
   const side = s0 => { const f = frameAt(s0); if (Math.abs(f.t.x) > Math.abs(f.t.z)) return f.side.z > 0 ? -1 : 1; return rnd() < 0.5 ? -1 : 1; };
@@ -3205,14 +3214,14 @@ const PKV = FOOT ? (() => {
     }
     for (const k in tags) tags[k].visible = false;
     if (!o){ g.visible = false; cur = null; return; }
-    const d = o.s - player.s, a = Math.min(1, Math.max(0, (30 - d) / 16)) * (0.75 + 0.25 * Math.sin(t * 9));
+    const d = o.s - player.s, a = Math.min(1, Math.max(0, (30 - d) / 16)) * (0.85 + 0.15 * Math.sin(t * 5));
     const l0 = Math.max(-8.7, o.lat0), l1 = Math.min(8.7, o.lat1), lc = (l0 + l1) / 2, w = l1 - l0;
     const s0 = o.s - 0.7, f = frameAt(s0), y = ySurf(s0) + 0.05;
     g.visible = true; g.position.set(f.p.x + f.side.x * lc, y, f.p.z + f.side.z * lc); g.rotation.y = Math.atan2(f.t.x, f.t.z);
     const col = COL[o.kind];
     bar.scale.x = w; bar.material.color.setHex(col); bar.material.opacity = a;
-    chev.forEach((m, i) => { m.position.set(0, 0, -1.4 - i * 1.3); m.material.color.setHex(col); m.rotation.z = o.kind === 'block' ? Math.PI / 2 : 0;
-      m.material.opacity = a * (0.35 + 0.65 * ((Math.sin(t * 10 - i * 1.6) + 1) / 2)); m.visible = o.kind !== 'block'; });
+    chev.forEach((m, i) => { m.position.set(0, 0, -1.4 - i * 1.3); m.material.color.setHex(col); m.rotation.z = o.kind === 'block' ? Math.PI / 2 : Math.PI;
+      m.material.opacity = a * (0.55 + 0.45 * ((Math.sin(t * 6 + i * 1.6) + 1) / 2)); m.visible = o.kind !== 'block'; });
     const tg = tags[o.kind], f2 = frameAt(o.s);
     const plat = o.kind === 'gap' ? player.lat : Math.max(l0, Math.min(l1, player.lat));
     tg.visible = d < 24; tg.material.opacity = a;
@@ -3233,7 +3242,7 @@ const PKT = FOOT ? (() => {
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('a', new THREE.BufferAttribute(al, 1)); geo.setIndex(idx);
     const mat = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Color(col) }, uO: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
       vertexShader: 'attribute float a; varying float vA; void main(){ vA = a; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'uniform vec3 uC; uniform float uO, uK; varying float vA; void main(){ vec3 c = mix(uC, vec3(1.0), uK > 0.9 ? vA * vA * 0.35 : 0.0); gl_FragColor = vec4(c * 1.7 * pow(vA, 1.6) * uO * uK, 1.0); }' });
+      fragmentShader: 'uniform vec3 uC; uniform float uO, uK; varying float vA; void main(){ vec3 c = mix(uC, vec3(1.0), uK > 0.9 ? clamp(vA, 0.0, 1.0) * clamp(vA, 0.0, 1.0) * 0.35 : 0.0); float va = clamp(vA, 0.0, 1.0); gl_FragColor = vec4(c * 1.7 * va * va * (0.5 + 0.5 * va) * uO * uK, 1.0); }' });
     mat.uniforms.uK = { value: ks };
     const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); meshes.push({ m, pos, hgt, off, ws });
   }
