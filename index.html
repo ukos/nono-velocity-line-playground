@@ -3165,7 +3165,7 @@ if (FOOT){
 }
 /* ACTION: 目の前の障害に合わせて 跳ぶ (gap/low の高い物)・乗り越える (low)・滑り込む (high) を選ぶ。
    ぴったりの間合い (手前1.2〜6) なら NICE で加速 */
-const ACT_DEF = { jump: { dur: 0.72, peak: 1.8 }, vault: { dur: 0.8, peak: 1.0 }, slide: { dur: 0.7, peak: 0 } };
+const ACT_DEF = { jump: { dur: 0.86, peak: 2.4 }, vault: { dur: 0.92, peak: 1.5 }, slide: { dur: 0.7, peak: 0 } }; // v0.63 ユーザー提案 (爽快感): 跳ぶ・乗り越えるを高く長く
 function nextObst(r, within){
   for (const o of OBST){
     const d = o.s - r.s;
@@ -3292,7 +3292,10 @@ let pkFx = 0;
 const PKT = FOOT ? (() => {
   const N = 18, mats = [], meshes = [], hist = []; let tt = 0;
   // v0.50: 光のラインを2層に (細く白い芯 + 広くやわらかい光)、後ろへ細く尖って消え、ゆるく波打つ。左右で水色と桃色の対
-  for (const [hgt, col, off, ws, ks] of [[1.0, 0x45e3ff, -0.13, 1, 1], [1.0, 0x45e3ff, -0.13, 2.6, 0.2], [1.0, 0xff4fd8, 0.13, 1, 1], [1.0, 0xff4fd8, 0.13, 2.6, 0.2]]){ // v0.50: 左右の手 (腕の振り) の高さから、水色は左・桃は右
+  // v0.63 ユーザー指示 (2本だけでバイクのような格好良さがない・赤も使う): 6本に増やす。腰は赤の長い線 (テールランプの残光。地面の線にはしない)、
+  // 手は水色と桃色、肩は細く短い赤と水色。それぞれ芯 (細く白寄り) と光 (太くやわらかい) の2層
+  const LINES = [[0.78, 0xff2a3a, -0.2, 1.0, 1.35], [0.78, 0xff2a3a, 0.2, 1.0, 1.35], [1.0, 0x45e3ff, -0.26, 1, 1], [1.0, 0xff4fd8, 0.26, 1, 1], [1.42, 0xff3a5a, -0.17, 0.6, 0.7], [1.42, 0x6ff0ff, 0.17, 0.6, 0.7]];
+  for (const [hgt, col, off, ws, ks, lk] of LINES.flatMap(([h, c, o, w, l]) => [[h, c, o, w, 1, l], [h, c, o, w * 2.6, 0.2, l]])){ // v0.50: 左右の手 (腕の振り) の高さから、水色は左・桃は右
     const pos = new Float32Array((N + 1) * 2 * 3), idx = [];
     for (let i = 0; i < N; i++){ const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     const al = new Float32Array((N + 1) * 2); for (let i = 0; i <= N; i++){ al[i * 2] = al[i * 2 + 1] = 1 - i / N; }
@@ -3301,7 +3304,7 @@ const PKT = FOOT ? (() => {
       vertexShader: 'attribute float a; varying float vA; void main(){ vA = a; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: 'uniform vec3 uC; uniform float uO, uK; varying float vA; void main(){ vec3 c = mix(uC, vec3(1.0), uK > 0.9 ? clamp(vA, 0.0, 1.0) * clamp(vA, 0.0, 1.0) * 0.35 : 0.0); float va = clamp(vA, 0.0, 1.0); gl_FragColor = vec4(c * 1.7 * va * va * (0.5 + 0.5 * va) * uO * uK, 1.0); }' });
     mat.uniforms.uK = { value: ks };
-    const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); meshes.push({ m, pos, hgt, off, ws });
+    const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); meshes.push({ m, pos, hgt, off, ws, lk });
   }
   return { update(dt){
     const top = 38 * SPDK;
@@ -3310,12 +3313,23 @@ const PKT = FOOT ? (() => {
     const fr = racerFrame(player), x = fr.p.x + fr.side.x * player.lat, z = fr.p.z + fr.side.z * player.lat, y = (fr.y || 0) + (player.jumpY || 0);
     if (state === 'race' && player.speed > 2){ hist.unshift({ x, z, y, sx: fr.side.x, sz: fr.side.z }); if (hist.length > N + 1) hist.pop(); } else if (state !== 'race') hist.length = 0;
     tt += dt;
-    for (const { m, pos, hgt, off, ws } of meshes){
-      for (let i = 0; i <= N; i++){ const h = hist[Math.min(i + 2, hist.length - 1)] || { x, z, y, sx: fr.side.x, sz: fr.side.z };
-        const u = i / N, w = 0.05 * ws * Math.pow(1 - u, 1.1) + 0.003;                // 後ろへ行くほど細く尖る
-        const wave = Math.sin(tt * 11 - i * 0.7) * 0.04 * u * (off < 0 ? 1 : -1);         // 左右で逆位相にゆるく波打つ
-        const hx = h.x + h.sx * (off * (1 + u * 0.3) + wave), hz = h.z + h.sz * (off * (1 + u * 0.3) + wave), yy = h.y + hgt + Math.sin(tt * 7 - i * 0.5 + off * 9) * 0.05 * u;
-        pos[i * 6] = hx; pos[i * 6 + 1] = yy - w; pos[i * 6 + 2] = hz; pos[i * 6 + 3] = hx; pos[i * 6 + 4] = yy + w; pos[i * 6 + 5] = hz; }
+    // v0.63 ユーザー指摘 (縦に長い帯で襷に見える): 線をカメラの手前まで伸ばしていたため、画面の下まで縦に走っていた。
+    // 長さを体の後ろ 2.2〜3.6m に限り、その範囲を等間隔に取り直す。幅はカメラに向けた細い線 (どの向きから見ても同じ細さ)
+    const maxLen = Math.min(4.8, 2.6 + player.speed * 0.06), P = [{ x, z, y, sx: fr.side.x, sz: fr.side.z }];
+    { let acc = 0; for (let k = 1; k < hist.length && acc < maxLen; k++){ const a = hist[k - 1], b = hist[k], d = Math.hypot(b.x - a.x, b.z - a.z, b.y - a.y);
+        if (acc + d >= maxLen){ const f = (maxLen - acc) / Math.max(1e-6, d); P.push({ x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f, y: a.y + (b.y - a.y) * f, sx: b.sx, sz: b.sz }); acc = maxLen; break; }
+        acc += d; P.push(b); } }
+    const at = u => { const t = u * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), f = t - k, a = P[Math.max(0, k)], b = P[Math.min(P.length - 1, k + 1)];
+      return { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f, y: a.y + (b.y - a.y) * f, sx: a.sx, sz: a.sz }; };
+    const cam = camera.position, pt = [], tmp = new THREE.Vector3(), dv = new THREE.Vector3(), vv = new THREE.Vector3();
+    for (const { m, pos, hgt, off, ws, lk } of meshes){
+      pt.length = 0;
+      for (let i = 0; i <= N; i++){ const u = i / N, h = P.length > 1 ? at(u * lk / 1.35) : P[0];
+        pt.push(new THREE.Vector3(h.x + h.sx * off * (1 + u * 2.4), h.y + hgt - u * 0.2, h.z + h.sz * off * (1 + u * 2.4))); } // 後ろへ行くほど外へ開く (ハの字)
+      for (let i = 0; i <= N; i++){ const u = i / N, w = 0.022 * ws * Math.pow(1 - u, 0.8) + 0.002;
+        dv.copy(pt[Math.min(N, i + 1)]).sub(pt[Math.max(0, i - 1)]); vv.copy(cam).sub(pt[i]);
+        tmp.crossVectors(dv, vv); const cl = tmp.length() / Math.max(1e-6, dv.length() * vv.length()); if (cl < 0.25){ tmp.set(-vv.z, 0, vv.x).normalize(); } else tmp.normalize(); tmp.multiplyScalar(w); // 真後ろから見て線が潰れる時は、水平な幅にする
+        pos[i * 6] = pt[i].x - tmp.x; pos[i * 6 + 1] = pt[i].y - tmp.y; pos[i * 6 + 2] = pt[i].z - tmp.z; pos[i * 6 + 3] = pt[i].x + tmp.x; pos[i * 6 + 4] = pt[i].y + tmp.y; pos[i * 6 + 5] = pt[i].z + tmp.z; }
       m.geometry.attributes.position.needsUpdate = true; m.material.uniforms.uO.value = pkFx; m.visible = pkFx > 0.02 && hist.length > 3;
     }
   } };
