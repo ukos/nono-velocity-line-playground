@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.56 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.57 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -739,7 +739,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.56</div>
+  <div class="small">prototype v0.57</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -2506,7 +2506,9 @@ if (FOOT){
     const tint = r.key === 'rei' ? 0xffffff : r.key === 'r4' ? 0xa4acc2 : 0xdfe4f2, H = 1.95; // v0.50: 大学生は服・肌が明るすぎるので落とす
     r.spE = makeSprite(sheetFrames(sideK, false), H, tint);
     r.spW = makeSprite(sheetFrames(sideK, true), H, tint);
-    r.spN = makeSprite(sheetFrames(backK, false), H, tint);
+    // v0.57 ユーザー指摘 (縦向きでライバルのスケールが合わない・大学生が大きい): 後ろ姿の体の高さが人物ごとに違う (レイ 119 / 他 126〜136)。体の高さが126に揃うよう大きさを補正する
+    const BACK_BH = { rei: 119, r1: 135, r2: 126, r3: 134, r4: 136, r5: 132 };
+    r.spN = makeSprite(sheetFrames(backK, false), H * 126 / (BACK_BH[r.key] || 126), tint);
     // v0.46 ユーザー指摘 (走る姿がピョンピョン跳ねる): レイの素材は最後の数コマが跳び上がる動きだったので、
     // 走りの輪はその前のコマだけにする (横: 6〜10 / 後ろ: 7〜10)。ライバルは従来どおり
     if (r.key === 'rei'){ r.spE.userData.straight = r.spW.userData.straight = [7, 8, 9, 10]; /* v0.50: 6 は 8・10 と同じ蹴り足の絵で、10→6 に戻る所でコマが重なりバタついた。踏み込み(7,9)と蹴り(8,10)が交互になる4コマにする */ r.spN.userData.straight = [7, 8, 9, 10]; }
@@ -3132,7 +3134,7 @@ function doAction(r){
 }
 const PK_FRONT = 1.0, PK_BACK = 1.35; // v0.50 ユーザー指摘 (当たるとめり込む): ぶつかったら障害物の手前で一歩下がって止まる
 function stumble(r, hard){
-  r.speed *= hard ? 0.2 : 0.4; r.tiltT = 0.5;
+  r.speed *= hard ? 0.2 : 0.4; r.tiltT = 0.5; r.act = null; r.jumpY = 0; // v0.57 ぶつかったら動作を打ち切り、すぐ ACTION し直せるようにする
   if (r === player){ crashSound(hard ? 0.9 : 0.5); hitFlashT = 0.35; pkPop(hard ? 'CRASH' : 'STUMBLE', '#ff6a4a'); pkBreak(); }
 }
 let pkPrevBtn = false;
@@ -3265,7 +3267,8 @@ const PKT = FOOT ? (() => {
 })() : null;
 function updateParkour(dt){
   // プレイヤーの ACTION (押した瞬間だけ)
-  if (input.bst && !pkPrevBtn) doAction(player);
+  if ((input.bst && !pkPrevBtn) || input.bstTap) doAction(player);
+  input.bstTap = false;
   pkPrevBtn = input.bst;
   if (PK.combo > 0){ PK.comboT -= dt; if (PK.comboT <= 0) pkBreak(true); }
   pkUi();
@@ -3284,6 +3287,8 @@ function updateParkour(dt){
       const D = ACT_DEF[r.act.kind]; r.act.t += dt;
       // 屋上の切れ目の上にいる間は、跳んだ体を頂点付近に保つ (踏み切りさえ間に合えば渡り切れる)
       if (r.act.kind === 'jump' && r.act.t > D.dur * 0.5 && OBST.some(o => o.kind === 'gap' && r.s > o.s - 0.5 && r.s < o.s + o.len + 0.5)) r.act.t = D.dur * 0.5;
+      // v0.57 ユーザー指摘 (ぶつかった後 ACTION が効かなくなる): 切れ目の上の「頂点で保つ」処理が長引いて動作が終わらないことがあった。上限 1.6 秒で必ず終える
+      r.act.age = (r.act.age || 0) + dt; if (r.act.age > 1.6){ r.act = null; r.jumpY = 0; continue; }
       const u = Math.min(1, r.act.t / D.dur);
       r.jumpY = D.peak * Math.sin(Math.PI * u);
       if (u >= 1){ r.act = null; r.jumpY = 0; }
@@ -3522,7 +3527,7 @@ if (new URLSearchParams(location.search).get('go') === '1'){
   setTimeout(beginRace, 60);
 }
 
-// v0.56 ユーザー指摘 (BGMボタンの反応が遅い): 指を置いた瞬間 (pointerdown) に表示を切り替え、重い音の準備は次のフレームへ回す。直後の click は無視する
+// v0.57 ユーザー指摘 (BGMボタンの反応が遅い): 指を置いた瞬間 (pointerdown) に表示を切り替え、重い音の準備は次のフレームへ回す。直後の click は無視する
 let bgmTapT = 0;
 const bgmTap = (e) => { if (e.type === 'click' && performance.now() - bgmTapT < 600) return; if (e.type === 'pointerdown') bgmTapT = performance.now();
   const on = !bgmOn; bgmOn = on; localStorage.setItem('vl_bgm', on ? '1' : '0');
@@ -3541,7 +3546,9 @@ setBGM(bgmOn);
 /* 入力 */
 function bindBtn(id, key){
   const el = $(id);
-  const on = e => { e.preventDefault(); input[key] = true; el.classList.add('on'); };
+  // v0.57 ユーザー指摘 (当たった後に ACTION が効かないことがある / 反応が遅い): 押した事実をラッチして、1コマより短いタップや
+  // 指を離した通知の取りこぼし (pointerup の欠落で押しっぱなし扱い) でも、押した瞬間に必ず1回 ACTION が出るようにする
+  const on = e => { e.preventDefault(); input[key] = true; if (key === 'bst') input.bstTap = true; el.classList.add('on'); try { el.setPointerCapture(e.pointerId); } catch (_) {} };
   const off = e => { e.preventDefault(); input[key] = false; el.classList.remove('on'); };
   el.addEventListener('pointerdown', on);
   el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
@@ -3571,7 +3578,7 @@ const stick = { x: 0, y: 0 };
   base.addEventListener('pointercancel', reset);
 }
 const KEYMAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'acc', KeyW: 'acc', ArrowDown: 'brk', KeyS: 'brk', ShiftLeft: 'bst', ShiftRight: 'bst', Space: 'bst' };
-addEventListener('keydown', e => { const k = KEYMAP[e.code]; if (k){ input[k] = true; e.preventDefault(); } if ((e.code === 'KeyF' || e.code === 'Enter') && state === 'race' && player.item) useItem(player); });
+addEventListener('keydown', e => { const k = KEYMAP[e.code]; if (k){ if (k === 'bst' && !input.bst) input.bstTap = true; input[k] = true; e.preventDefault(); } if ((e.code === 'KeyF' || e.code === 'Enter') && state === 'race' && player.item) useItem(player); });
 addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k){ input[k] = false; e.preventDefault(); } });
 
 /* 進捗ドット */
@@ -3633,7 +3640,7 @@ function placeRacer(r, time){
   if (!(r.fadeT > 0)) r.fadeFrom = null;
   for (const o of [r.spN, r.spE, r.spW, r.spDE, r.spDW]) if (o && o !== sp && o !== r.fadeFrom){ o.visible = false; o.userData.shadow.visible = false; }
   sp.visible = true; sp.userData.shadow.visible = true;
-  // v0.56 ユーザー指摘 (横向きでバタつく): 速さが変わるたびに「時間×速さ」でコマ番号が飛んでいた。位相を足し込んで連続にする
+  // v0.57 ユーザー指摘 (横向きでバタつく): 速さが変わるたびに「時間×速さ」でコマ番号が飛んでいた。位相を足し込んで連続にする
   r.animPh = (r.animPh || 0) + dtP * (2.5 + r.speed * 0.25);
   const fi = Math.floor(r.animPh);
   // 操舵量: プレイヤーは入力、CPU は横位置の変化速度から推定する
@@ -3666,7 +3673,8 @@ function placeRacer(r, time){
   // (足元を地面に合わせる。跳ぶ高さは絵に描かれているので、屋上の切れ目を跳ぶ時だけ少し足す)
   if (FOOT && r.act && r.actSets){
     const A = r.actSets[r.act.kind][r.dirSet === 'w' ? 'w' : r.dirSet === 'e' ? 'e' : 'n'];
-    const u = Math.min(0.999, r.act.t / ACT_DEF[r.act.kind].dur), f = A.fr[Math.floor(u * A.fr.length)];
+    // v0.57 ユーザー指摘 (乗り越える際の絵の切り替えが遅い): 障害物を越える瞬間は動作の前半なので、跳び出しの絵へ早く切り替わるよう時間配分を前に寄せる (滑り込みは従来どおり)
+    const u0 = Math.min(0.999, r.act.t / ACT_DEF[r.act.kind].dur), u = r.act.kind === 'slide' ? u0 : Math.pow(u0, 0.55), f = A.fr[Math.floor(u * A.fr.length)];
     wH = sp.userData.worldH * A.wh;
     sp.material.map = f.tex; sp.scale.set(wH * f.w / f.h, wH, 1);
   }
@@ -4351,7 +4359,7 @@ function animate(){
     pkSlow += ((over ? 0.62 : 1) - pkSlow) * (over ? 0.3 : 0.15);
     if (pkAir > 0.001){ chasePos.y += pkAir * 3.6; chasePos.x -= ptan.x * pkAir * 1.4; chasePos.z -= ptan.z * pkAir * 1.4; sidePos.y += pkAir * 2.4; }
   }
-  // v0.56 ユーザー指示 (縦画面の横向きレースは障害物に気づくのが遅い): 縦画面では横向きの間、レイを進行方向と反対側の端寄りに置き、
+  // v0.57 ユーザー指示 (縦画面の横向きレースは障害物に気づくのが遅い): 縦画面では横向きの間、レイを進行方向と反対側の端寄りに置き、
   // 進む先の道を広く見せる (カメラと注視点を進行方向へ同じだけずらす)。横画面は従来どおり中央
   const sideLead = FOOT && camera.aspect < 0.9 ? 1.5 * camSide * Math.sign(ptan.x || 0) * Math.min(1, Math.abs(ptan.x) * 1.2) : 0;
   sidePos.x += sideLead;
