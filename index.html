@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.53 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.54 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -739,7 +739,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.53</div>
+  <div class="small">prototype v0.54</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3235,7 +3235,7 @@ let pkFx = 0;
 const PKT = FOOT ? (() => {
   const N = 18, mats = [], meshes = [], hist = []; let tt = 0;
   // v0.50: 光のラインを2層に (細く白い芯 + 広くやわらかい光)、後ろへ細く尖って消え、ゆるく波打つ。左右で水色と桃色の対
-  for (const [hgt, col, off, ws, ks] of [[1.25, 0x45e3ff, -0.3, 1, 1], [1.25, 0x45e3ff, -0.3, 2.6, 0.2], [1.25, 0xff4fd8, 0.3, 1, 1], [1.25, 0xff4fd8, 0.3, 2.6, 0.2]]){ // v0.50: 左右の手 (腕の振り) の高さから、水色は左・桃は右
+  for (const [hgt, col, off, ws, ks] of [[1.08, 0x45e3ff, -0.23, 1, 1], [1.08, 0x45e3ff, -0.23, 2.6, 0.2], [1.08, 0xff4fd8, 0.23, 1, 1], [1.08, 0xff4fd8, 0.23, 2.6, 0.2]]){ // v0.50: 左右の手 (腕の振り) の高さから、水色は左・桃は右
     const pos = new Float32Array((N + 1) * 2 * 3), idx = [];
     for (let i = 0; i < N; i++){ const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     const al = new Float32Array((N + 1) * 2); for (let i = 0; i <= N; i++){ al[i * 2] = al[i * 2 + 1] = 1 - i / N; }
@@ -3626,7 +3626,9 @@ function placeRacer(r, time){
   if (!(r.fadeT > 0)) r.fadeFrom = null;
   for (const o of [r.spN, r.spE, r.spW, r.spDE, r.spDW]) if (o && o !== sp && o !== r.fadeFrom){ o.visible = false; o.userData.shadow.visible = false; }
   sp.visible = true; sp.userData.shadow.visible = true;
-  const fi = Math.floor(time * (2.5 + r.speed * 0.25));
+  // v0.54 ユーザー指摘 (横向きでバタつく): 速さが変わるたびに「時間×速さ」でコマ番号が飛んでいた。位相を足し込んで連続にする
+  r.animPh = (r.animPh || 0) + dtP * (2.5 + r.speed * 0.25);
+  const fi = Math.floor(r.animPh);
   // 操舵量: プレイヤーは入力、CPU は横位置の変化速度から推定する
   let steerNow;
   if (!r.cpu) steerNow = r.steerVis !== undefined ? r.steerVis : Math.max(-1, Math.min(1, (input.l ? -1 : 0) + (input.r ? 1 : 0) + stick.x));
