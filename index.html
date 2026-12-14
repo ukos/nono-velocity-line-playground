@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.73 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.74 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -740,7 +740,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.73</div>
+  <div class="small">prototype v0.74</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3357,16 +3357,17 @@ let pkFx = 0;
 const PKT = FOOT ? (() => {
   // v0.67 ユーザー指示 (ボールペンで描いたような光の軌跡): 線の形は記録した瞬間に空間へ固定する (後から揺らさない)。
   // 体が進んだ距離に合わせて手足の振りのような緩い波を描き、一定の細さで残す。尾だけ色が消える
-  const N = 30, STEP = 0.1, STRIDE = 1.7, hist = []; let run = 0;
+  const N = 44, STEP = 0.1, STRIDE = 1.7, hist = []; let run = 0;
   // v0.68 ユーザー指示: 帯ではなく線。体の横に並べず、レイが通った道筋そのものを細い線でなぞり、尾で消える (波打たせない)
   const DEFS = [ { lat: -0.05, h: 0.95, c: new THREE.Color(0xff2d95), ph: 0, ax: 0, ay: 0 }, { lat: 0.05, h: 1.1, c: new THREE.Color(0x2ec5ff), ph: 0, ax: 0, ay: 0 },
     { lat: 0.0, h: 1.25, c: new THREE.Color(0xff2a2a), ph: 0, ax: 0, ay: 0 }, { lat: -0.05, h: 1.4, c: new THREE.Color(0x6ff0ff), ph: 0, ax: 0, ay: 0 }, { lat: 0.05, h: 0.8, c: new THREE.Color(0xff2a2a), ph: 0, ax: 0, ay: 0 } ];
-  const SPREAD = [-1, 1, 0, -0.5, 0.5], TRV = { spread: 0.18, droop: 0.04, pw: 0.9, gap: 2 };
+  // v0.74 ユーザー指示: 北向きは両肩・両肘から出す (0=左肘/1=右肘/2=右肩/3=左肩/4=背中の中央)
+  const LATN = [-0.20, 0.20, 0.13, -0.13, 0], HN = [0.95, 0.95, 1.2, 1.2, 1.1], SPREAD = [-1, 1, 0.8, -0.8, -0.55], TRV = { base: 0, spread: 0, ease: 1.0, rise: 0, gap: 6, up: 0.5 }, _tvDir = new THREE.Vector3(), _tvP = new THREE.Vector3();
   const R = DEFS.length, pos = new Float32Array(N * R * 2 * 3), col = new Float32Array(N * R * 2 * 3), idx = [];
   for (let i = 0; i < N - 1; i++) for (let r = 0; r < R; r++){ const a = i * R * 2 + r * 2; idx.push(a, a + 1, a + R * 2, a + 1, a + R * 2 + 1, a + R * 2); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setIndex(idx);
   const mesh = new THREE.Mesh(geo, hdr(new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }), 1.8));
-  mesh.frustumCulled = false; mesh.visible = false; scene.add(mesh);
+  mesh.frustumCulled = false; mesh.visible = false; mesh.renderOrder = -2; scene.add(mesh); // v0.74 体より先に描く (後ろから生える)
   const pts = (x, y, z, sx, sz, ph, u) => DEFS.map(D => { u = u || UPY; const w = Math.sin(ph + D.ph), v = Math.cos(ph * 2 + D.ph), h = D.h + v * D.ay; return [x + sx * (D.lat + w * D.ax) + u.x * h, y + u.y * h, z + sz * (D.lat + w * D.ax) + u.z * h]; }); // v0.69 レールの上では線の高さもレールの「上」向き
   const T = new THREE.Vector3(), V = new THREE.Vector3(), W = new THREE.Vector3(), UPY = new THREE.Vector3(0, 1, 0);
   return { update(dt){
@@ -3389,14 +3390,21 @@ const PKT = FOOT ? (() => {
     const head = pts(px, py, pz, fr.side.x, fr.side.z, nn ? hist[0].ph : run, fr.up); // 先頭は今の体の位置 (前には出ない)
     // v0.72 ユーザー指示 (背面から少し開いて出る / 直線的過ぎる→流れるように。波打ちはダメ): 古い点ほど線ごとに少しずつ左右へ開き、わずかに地面へ流れ落ちる (単調なカーブ。波は作らない)
     const TV = window.VL_TRV || TRV, AP = [];
+    // v0.74 ユーザー指示 (体から離して・背面から少し開いて・自然でスタイリッシュに): 開きは出だしで広がって後は平行に流れる (指数で頭打ち、波なし)。
+    // 後ろから見る時 (北向き) は線が手前ほど画面の下へ落ちて「体の下から出る」ように見えるので、カメラの見下ろし分だけ線を持ち上げて背中の高さに保つ
+    camera.getWorldDirection(_tvDir); const cl = Math.hypot(_tvDir.x, _tvDir.z) || 1, wN = Math.pow(Math.abs((_tvDir.x * fr.t.x + _tvDir.z * fr.t.z) / cl), 2);
     for (let i = 0; i < N; i++){
-      const h = i === 0 ? null : hist[Math.min(i - 1, Math.max(0, nn - 1))], P0 = i === 0 ? head : (h ? h.p : head), d = Math.pow(i * STEP, TV.pw), sx = h ? h.sx : fr.side.x, sz = h ? h.sz : fr.side.z;
-      AP.push(P0.map((p, r) => [p[0] + sx * SPREAD[r] * TV.spread * d, p[1] - TV.droop * d * (0.6 + 0.4 * (DEFS[r].h - 0.8)), p[2] + sz * SPREAD[r] * TV.spread * d]));
+      const h = i === 0 ? null : hist[Math.min(i - 1, Math.max(0, nn - 1))], P0 = i === 0 ? head : (h ? h.p : head), dist = i * STEP, sx = h ? h.sx : fr.side.x, sz = h ? h.sz : fr.side.z;
+      const open = TV.spread * (1 - Math.exp(-dist / TV.ease)), lift = TV.rise * wN * dist;
+      AP.push(P0.map((p, r) => [p[0] + sx * (SPREAD[r] * (TV.base + open) + LATN[r] * wN), p[1] + (HN[r] - DEFS[r].h) * wN + lift * (0.7 + 0.3 * r / (R - 1)), p[2] + sz * (SPREAD[r] * (TV.base + open) + LATN[r] * wN)]));
     }
+    _tvP.set(px, py, pz).project(camera); const feetY = _tvP.y;
     for (let i = 0; i < N; i++){
       const h = i === 0 ? null : hist[Math.min(i - 1, Math.max(0, nn - 1))], k = i / (N - 1);
       const dc = h ? Math.hypot(h.x - camera.position.x, h.z - camera.position.z) : 9, near = Math.min(1, Math.max(0, (dc - 1.2) / 2.0));
-      const fade = Math.pow(1 - k, 1.5) * pkFx * 1.4 * near * Math.min(1, Math.max(0, (i - TV.gap) / 2.5)); // v0.72 体から直接ではなく少し離れた所から出始める // バイクと同じ減衰 // 尾 45% だけ消えていく。それ以外は一定の明るさ
+      _tvP.set(AP[i][0][0], AP[i][0][1], AP[i][0][2]).project(camera);
+      const below = Math.min(1, Math.max(0, (feetY + 0.03 - _tvP.y) / 0.03)), scr = 1 - wN * below; // v0.74 北向き: 足元より下へはみ出る部分は消す (後ろ姿の下から出ているように見えるため)
+      const fade = Math.pow(1 - k, 1.5) * pkFx * 1.4 * near * Math.min(1, Math.max(0, (i - TV.gap * (1 - wN)) / 4)) * scr; // v0.72 体から直接ではなく少し離れた所から出始める // バイクと同じ減衰 // 尾 45% だけ消えていく。それ以外は一定の明るさ
       for (let r = 0; r < R; r++){
         const P = AP[i][r];
         const Q = i + 1 < N && hist[i] ? AP[i + 1][r] : P, Pp = i === 0 ? AP[0][r] : (hist[i - 2] ? AP[i - 1][r] : AP[0][r]);
@@ -5102,7 +5110,7 @@ function animate(){
   renderFrame();
 }
 let prevBoosting = false, boostPunch = 0, pkClean = 0, pkAir = 0, pkSlow = 1;
-window.VL_DEBUG = { THREE_V: THREE.Vector3, COASTERS, ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { THREE_V: THREE.Vector3, OBST, COASTERS, ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 // v0.72 ユーザー指摘 (縦から横に変えた時に画面が追従せず半分しか映らない): 回転の直後は innerWidth/innerHeight が古いままのことがあるので、
