@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.62 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.64 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -546,10 +546,10 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
 #hudBoost.boosting { box-shadow: 0 0 16px rgb(154 107 255 / 0.85); }
 #count { font-style: italic; font-weight: 900; letter-spacing: -0.03em; color: #fff3c4;
   text-shadow: 0 0 18px rgb(242 193 78 / 0.95), 0 0 42px rgb(124 58 237 / 0.85), 4px 4px 0 #000; }
-#count span { display: inline-block; padding: 0 0.2em 0 0.12em; margin: 0 -0.12em; } /* v0.50: 斜体の字の右端が箱で欠けるのを防ぐ */
+#count span { display: inline-block; padding: 0.6em 0.7em; margin: -0.6em -0.7em; background: none; } /* v0.50: 斜体の字の右端が箱で欠けるのを防ぐ */
 #count .pop { animation: vlPop 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
 #count .go { font-size: 118px; color: #eafcff; text-shadow: 0 0 20px rgb(69 227 255 / 1), 0 0 52px rgb(124 58 237 / 0.9), 4px 4px 0 #000; animation: vlGo 0.9s linear both; }
-@keyframes vlPop { 0% { transform: scale(2.1) skewX(-8deg); opacity: 0; filter: blur(6px); } 22% { transform: scale(0.94) skewX(-8deg); opacity: 1; filter: blur(0); } 34% { transform: scale(1) skewX(-8deg); } 100% { transform: scale(0.96) skewX(-8deg); opacity: 1; } }
+@keyframes vlPop { 0% { transform: scale(2.1) skewX(-8deg); opacity: 0; } 22% { transform: scale(0.94) skewX(-8deg); opacity: 1; } 34% { transform: scale(1) skewX(-8deg); } 100% { transform: scale(0.96) skewX(-8deg); opacity: 1; } }
 @keyframes vlGo { 0% { transform: scale(0.4) skewX(-10deg); opacity: 0; } 20% { transform: scale(1.12) skewX(-10deg); opacity: 1; } 32% { transform: scale(1) skewX(-10deg); } 70% { transform: scale(1.04) skewX(-10deg); opacity: 1; letter-spacing: -0.03em; } 100% { transform: scale(1.5) skewX(-10deg); opacity: 0; letter-spacing: 0.2em; } }
 #finishBanner { position: fixed; left: 0; right: 0; top: 34%; z-index: 9; pointer-events: none; text-align: center; font-size: 62px; font-weight: 900; font-style: italic; letter-spacing: 0.06em; color: #fff3c4;
   text-shadow: 0 0 18px rgb(242 193 78 / 0.95), 0 0 46px rgb(124 58 237 / 0.9), 4px 4px 0 #000; opacity: 0; }
@@ -740,7 +740,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.62</div>
+  <div class="small">prototype v0.64</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1079,12 +1079,30 @@ function setBGM(on){
 }
 
 /* ================= スプライト ================= */
+// v0.64 ユーザー指摘 (キャラの周りにマゼンタが残って背景から浮く): 画像の輪郭 2px 以内にあるマゼンタ寄りの色を、近くの暗い色へ寄せて透かす (背景抜きの名残)
+function defringe(img){
+  try {
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; if (!w || !h) return img;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+    const im = cx.getImageData(0, 0, w, h), d = im.data;
+    for (let pass = 0; pass < 2; pass++){
+      const edge = new Uint8Array(w * h);
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++){ const i = y * w + x;
+        if (d[i * 4 + 3] < 8) continue;
+        if (d[(i - 1) * 4 + 3] < 128 || d[(i + 1) * 4 + 3] < 128 || d[(i - w) * 4 + 3] < 128 || d[(i + w) * 4 + 3] < 128 || d[i * 4 + 3] < 200) edge[i] = 1; }
+      for (let i = 0; i < w * h; i++){ if (!edge[i]) continue;
+        const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], m = Math.min(r, b) - g; // マゼンタ度 (赤と青が緑より強い)
+        if (m > 28){ const l = g * 0.9 + 6; d[i * 4] = Math.min(r, l + 20); d[i * 4 + 2] = Math.min(b, l + 26); d[i * 4 + 1] = g * 0.9; if (m > 70) d[i * 4 + 3] = d[i * 4 + 3] * 0.35; } }
+    }
+    cx.putImageData(im, 0, 0); return cv;
+  } catch (e){ return img; }
+}
 function loadTex(b64){
   const img = new Image();
   const tex = new THREE.Texture(img);
   // sRGB 指定が無いとレンダラー側でガンマ持ち上げされ、スプライト全体が白く霞んで明るく見える (v0.5 までの不具合の主因)
   if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
-  img.onload = () => { tex.needsUpdate = true; };
+  img.onload = () => { tex.image = defringe(img); tex.needsUpdate = true; };
   img.src = 'data:image/png;base64,' + b64;
   return tex;
 }
@@ -2508,7 +2526,7 @@ for (const r of RACERS){
 function sheetFrames(key, mirror){
   const c = CAST[key], img = new Image(), base = new THREE.Texture(img);
   if (THREE.SRGBColorSpace) base.colorSpace = THREE.SRGBColorSpace;
-  img.onload = () => { base.needsUpdate = true; frames.forEach(f => { f.tex.image = img; f.tex.needsUpdate = true; }); };
+  img.onload = () => { const dc = defringe(img); base.needsUpdate = true; frames.forEach(f => { f.tex.image = dc; f.tex.needsUpdate = true; }); };
   img.src = 'data:image/png;base64,' + c.b64;
   const frames = [];
   for (let i = 0; i < c.n; i++){
@@ -3310,12 +3328,12 @@ const PKT = FOOT ? (() => {
     const top = 38 * SPDK;
     const want = state === 'race' ? Math.min(1, Math.max(0, (player.speed / top - 0.62) / 0.4)) * 0.75 + Math.min(4, PK.combo) * 0.06 : 0;
     pkFx += (want - pkFx) * Math.min(1, dt * 4);
-    const fr = racerFrame(player), x = fr.p.x + fr.side.x * player.lat, z = fr.p.z + fr.side.z * player.lat, y = (fr.y || 0) + (player.jumpY || 0);
+    const fr = racerFrame(player), x = fr.p.x + fr.side.x * player.lat, z = fr.p.z + fr.side.z * player.lat, y = (fr.y || 0) + (player.jumpY || 0) * (player.act && player.act.kind === 'jump' ? 0.45 : 0); // 絵が実際に持ち上がる量に合わせる (線だけ高く浮かない)
     if (state === 'race' && player.speed > 2){ hist.unshift({ x, z, y, sx: fr.side.x, sz: fr.side.z }); if (hist.length > N + 1) hist.pop(); } else if (state !== 'race') hist.length = 0;
     tt += dt;
     // v0.63 ユーザー指摘 (縦に長い帯で襷に見える): 線をカメラの手前まで伸ばしていたため、画面の下まで縦に走っていた。
     // 長さを体の後ろ 2.2〜3.6m に限り、その範囲を等間隔に取り直す。幅はカメラに向けた細い線 (どの向きから見ても同じ細さ)
-    const maxLen = Math.min(4.8, 2.6 + player.speed * 0.06), P = [{ x, z, y, sx: fr.side.x, sz: fr.side.z }];
+    const maxLen = Math.min(4.8, 2.6 + player.speed * 0.06), P = [{ x, z, y, sx: fr.side.x, sz: fr.side.z }]; // 先頭は必ず体の位置。体より前には出さない
     { let acc = 0; for (let k = 1; k < hist.length && acc < maxLen; k++){ const a = hist[k - 1], b = hist[k], d = Math.hypot(b.x - a.x, b.z - a.z, b.y - a.y);
         if (acc + d >= maxLen){ const f = (maxLen - acc) / Math.max(1e-6, d); P.push({ x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f, y: a.y + (b.y - a.y) * f, sx: b.sx, sz: b.sz }); acc = maxLen; break; }
         acc += d; P.push(b); } }
@@ -3325,7 +3343,7 @@ const PKT = FOOT ? (() => {
     for (const { m, pos, hgt, off, ws, lk } of meshes){
       pt.length = 0;
       for (let i = 0; i <= N; i++){ const u = i / N, h = P.length > 1 ? at(u * lk / 1.35) : P[0];
-        pt.push(new THREE.Vector3(h.x + h.sx * off * (1 + u * 2.4), h.y + hgt - u * 0.2, h.z + h.sz * off * (1 + u * 2.4))); } // 後ろへ行くほど外へ開く (ハの字)
+        pt.push(new THREE.Vector3(h.x + h.sx * off * (1 + u * 0.7), Math.min(h.y, P[0].y + 0.05) + hgt - u * 0.2, h.z + h.sz * off * (1 + u * 0.7))); } // 後ろへ行くほど外へ開く (ハの字)
       for (let i = 0; i <= N; i++){ const u = i / N, w = 0.022 * ws * Math.pow(1 - u, 0.8) + 0.002;
         dv.copy(pt[Math.min(N, i + 1)]).sub(pt[Math.max(0, i - 1)]); vv.copy(cam).sub(pt[i]);
         tmp.crossVectors(dv, vv); const cl = tmp.length() / Math.max(1e-6, dv.length() * vv.length()); if (cl < 0.25){ tmp.set(-vv.z, 0, vv.x).normalize(); } else tmp.normalize(); tmp.multiplyScalar(w); // 真後ろから見て線が潰れる時は、水平な幅にする
