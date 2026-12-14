@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.58 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.59 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -739,7 +739,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.58</div>
+  <div class="small">prototype v0.59</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1359,6 +1359,16 @@ const CITY_END = CYBER_S !== null ? CYBER_S - 6 : L;                  // 街の�
 const FOOT = !!COURSE.foot;
 const SPDK = FOOT ? 0.58 : 1;
 const ZS = {};
+// v0.59 ユーザー指示 (階段を登りきると高所から跳んでショートカット): 道の右側に階段の塔を建てる。登って端から飛び降りると、
+// 障害だらけの本線を len 進むぶん一気に飛び越える (a=階段の始まり / p0=頂上の始まり / p1=飛び降りる端)
+const SHORTS = FOOT ? [{ a: 70, p0: 102, p1: 114, len: 54, H: 4.5 }, { a: 1660, p0: 1692, p1: 1704, len: 66, H: 4.5 }] : [];
+const SC_STEPS = 12;
+function stairY(c, s0){
+  if (s0 <= c.a) return 0;
+  if (s0 >= c.p0) return c.H;
+  const k = (s0 - c.a) / (c.p0 - c.a) * SC_STEPS, i = Math.floor(k);
+  return c.H * (i + THREE.MathUtils.smoothstep(k - i, 0.5, 1)) / SC_STEPS;
+}
 if (COURSE.zones) for (const k in COURSE.zones) ZS[k] = COURSE.zones[k].map(q => findS(q[0], q[1]));
 // 走路の高さ: 階段 (up) で屋上の高さへ上がり、下り (down) で地面へ戻る
 function ySurf(s0){
@@ -1423,7 +1433,7 @@ function racerFrame(r){
     return bf;
   }
   const f = frameAt(Math.max(0, r.s));
-  return { p: f.p, t: f.t, side: f.side, y: ySurf(r.s) }; // v0.45: パルクールは区間ごとの高さ
+  return { p: f.p, t: f.t, side: f.side, y: ySurf(r.s) + (r.laneY || 0) + (r.leapY || 0) }; // v0.45: パルクールは区間ごとの高さ
 }
 // v0.38: コースの範囲 (地面・海・遠景・鯨の位置決めに使う)
 const COURSE_BOX = (() => {
@@ -3077,6 +3087,7 @@ if (FOOT){
   const W = 17.4; // 走路の全幅 (横位置 -8.7〜8.7)
   for (let s0 = 40; s0 < L - 30; ){
     const z = zoneOf(s0);
+    { const sc = SHORTS.find(c => s0 > c.a - 12 && s0 < c.p1 + c.len + 2); if (sc){ s0 = sc.p1 + sc.len + 6; continue; } }
     if (z === 'up' || z === 'down' || inGap(s0) || inGap(s0 + 4)){ s0 += 6; continue; }
     const r = rnd();
     if (z === 'street'){
@@ -3105,6 +3116,16 @@ if (FOOT){
       else { const sg = side(s0); add('block', s0, sg > 0 ? 2 : -8.7, sg > 0 ? 8.7 : -2, B.wall(6.7)); }
       s0 += 26 + rnd() * 10;
     }
+  }
+  // ショートカットの塔と、迂回する本線 (道の左〜中央を障害で埋める)
+  for (const c of SHORTS){
+    edgeCol = 0x7fe9ff;
+    const d = (c.p0 - c.a) / SC_STEPS, cm = T('concrete', 0x6f7480);
+    for (let i = 0; i < SC_STEPS; i++){ const top = (i + 1) * c.H / SC_STEPS, g = G(); box(g, 4.9, top, d, cm, 0, top / 2, 0); place(g, c.a + (i + 0.5) * d, 5.75); }
+    { const g = G(); box(g, 4.9, c.H, c.p1 - c.p0, cm, 0, c.H / 2, 0); box(g, 4.9, 0.12, 0.3, hdr(new THREE.MeshBasicMaterial({ color: 0xffd34a }), 1.4), 0, c.H + 0.07, (c.p1 - c.p0) / 2 - 0.2); place(g, (c.p0 + c.p1) / 2, 5.75); }
+    { const g = G(); for (const x of [-2.6, 2.6]) box(g, 0.25, 3.4, 0.25, 0x9aa3b5, x, 1.7, 0); box(g, 5.5, 0.12, 0.12, hdr(new THREE.MeshBasicMaterial({ color: 0x7fe9ff }), 0.8), 0, 3.5, 0); place(g, c.a - 1, 5.75); } // 入口のゲート
+    const kinds = [() => B.guardrail(11.3), () => B.fence(11.3), () => B.block(11.3), () => B.fence(11.3)];
+    for (let i = 0; i < 4; i++){ const k = i % 2 ? 'low' : 'low'; add(k, c.a + 20 + i * 24, -8.7, 2.6, kinds[i]()); }
   }
   for (const g of gaps) OBST.push({ kind: 'gap', s: g[0], len: g[1] - g[0], lat0: -99, lat1: 99 });
   OBST.sort((a, b) => a.s - b.s);
@@ -3265,6 +3286,33 @@ const PKT = FOOT ? (() => {
     }
   } };
 })() : null;
+function planShortcuts(){
+  for (const r of RACERS){ r.scPlan = SHORTS.map(() => false); r.lane = null; r.leap = null; r.laneY = 0; r.leapY = 0; }
+  const riv = RACERS.slice(1);
+  SHORTS.forEach((c, k) => { const a = riv.slice().sort(() => Math.random() - 0.5); const n = 1 + (Math.random() < 0.5 ? 1 : 0); for (let i = 0; i < n && i < a.length; i++) a[i].scPlan[k] = true; });
+}
+function laneUpdate(r, dt){
+  if (!r.scPlan) planShortcuts();
+  if (r.leap){
+    const lp = r.leap, c = SHORTS[lp.k]; lp.t += dt; const u = Math.min(1, lp.t / lp.dur);
+    r.s = lp.s0 + c.len * u; r.pkPrev = r.s; r.leapY = c.H * (1 - u) + 3.0 * Math.sin(Math.PI * u); r.speed = Math.max(r.speed, 16);
+    if (u >= 1){ r.leap = null; r.leapY = 0; r.act = null; r.jumpY = 0; if (r === player){ pkTrick('gap', true); crashSound(0.2); } }
+    return;
+  }
+  r.leapY = 0;
+  SHORTS.forEach((c, k) => { if (r.cpu && r.scPlan[k] && r.s > c.a - 72 && r.s < c.p1) r.aiLine = 5.75; });
+  if (r.lane === null || r.lane === undefined){
+    r.laneY = 0;
+    SHORTS.forEach((c, k) => {
+      if (r.s >= c.a && r.s < c.a + 4 && r.lat > 3.4) r.lane = k;                       // 階段の入口で右の車線にいれば登る
+      else if (r.s >= c.a + 4 && r.s < c.p1 + 3 && r.lat > 2.9) r.lat = 2.9;            // 塔は壁。本線側へ押し戻す
+    });
+  }
+  if (r.lane !== null && r.lane !== undefined){
+    const c = SHORTS[r.lane]; r.lat = Math.max(3.6, Math.min(8.0, r.lat)); r.laneY = stairY(c, r.s);
+    if (r.s >= c.p1){ r.leap = { k: r.lane, t: 0, s0: r.s, dur: 1.1 }; r.lane = null; r.laneY = 0; r.act = { kind: 'jump', t: 0, clean: true }; if (r === player){ dashSound(); pkPop('SHORTCUT', '#7fe9ff'); } }
+  }
+}
 function updateParkour(dt){
   // プレイヤーの ACTION (押した瞬間だけ)
   if ((input.bst && !pkPrevBtn) || input.bstTap){ if (nextObst(player, 10) || player.act) doAction(player); else if (state === 'race') player.brakeHold = true; } // v0.58: 越える障害が無い時の ACTION は「押している間止まる」
@@ -3275,6 +3323,7 @@ function updateParkour(dt){
   pkUi();
   pkHud();
   for (const r of RACERS){
+    laneUpdate(r, dt);
     if (r.aiBoost) r.aiBoost = false; // 徒歩はブースト無し
     // ライバル: 障害の手前で自動で ACTION (9割成功)。背の高い障害は横へよける
     if (r.cpu){
@@ -3287,7 +3336,7 @@ function updateParkour(dt){
     if (r.act){
       const D = ACT_DEF[r.act.kind]; r.act.t += dt;
       // 屋上の切れ目の上にいる間は、跳んだ体を頂点付近に保つ (踏み切りさえ間に合えば渡り切れる)
-      if (r.act.kind === 'jump' && r.act.t > D.dur * 0.5 && OBST.some(o => o.kind === 'gap' && r.s > o.s - 0.5 && r.s < o.s + o.len + 0.5)) r.act.t = D.dur * 0.5;
+      if (r.act.kind === 'jump' && r.act.t > D.dur * 0.5 && (r.leap || OBST.some(o => o.kind === 'gap' && r.s > o.s - 0.5 && r.s < o.s + o.len + 0.5))) r.act.t = D.dur * 0.5;
       // v0.57 ユーザー指摘 (ぶつかった後 ACTION が効かなくなる): 切れ目の上の「頂点で保つ」処理が長引いて動作が終わらないことがあった。上限 1.6 秒で必ず終える
       r.act.age = (r.act.age || 0) + dt; if (r.act.age > 1.6){ r.act = null; r.jumpY = 0; continue; }
       const u = Math.min(1, r.act.t / D.dur);
@@ -3296,6 +3345,7 @@ function updateParkour(dt){
     }
     if (r.tiltT > 0){ r.tiltT -= dt; r.tilt = Math.sin(r.tiltT * 20) * 0.25 * r.tiltT * 2; } else r.tilt = 0;
     // 障害との判定
+    if (r.leap){ r.pkPrev = r.s; continue; }
     const prev = r.pkPrev === undefined ? r.s : r.pkPrev; r.pkPrev = r.s;
     for (const o of OBST){
       if (o.s > r.s + 1) break;
@@ -3453,6 +3503,7 @@ function resetRace(){
   habitResetWin();
   updateItemBtn();
   camLookS = 0; camLookB = 0; camRoutePrev = 'main'; stick.x = 0; stick.y = 0;
+  if (SHORTS.length) planShortcuts();
   player.portalPassed = false; warpFlashT = 0; $('warpFlash').style.opacity = 0;
 }
 function startCountdown(){
@@ -4360,7 +4411,7 @@ function animate(){
   if (FOOT) chasePos.set(px - ptan.x * CB, CH + pgy, pz - ptan.z * CB); // v0.47: 徒歩はレイ本人の真後ろ (下の注記)
   // v0.50 案4: 屋上の切れ目を跳んでいる間は、カメラが上がって切れ目を見下ろし、少しスローになる
   if (FOOT){
-    const over = state === 'race' && player.act && player.act.kind === 'jump' && OBST.some(o => o.kind === 'gap' && player.s > o.s - 1.5 && player.s < o.s + o.len + 0.5);
+    const over = state === 'race' && player.act && player.act.kind === 'jump' && (player.leap || OBST.some(o => o.kind === 'gap' && player.s > o.s - 1.5 && player.s < o.s + o.len + 0.5));
     pkAir += ((over ? 1 : 0) - pkAir) * Math.min(1, dt * (over ? 7 : 3.5));
     pkSlow += ((over ? 0.62 : 1) - pkSlow) * (over ? 0.3 : 0.15);
     if (pkAir > 0.001){ chasePos.y += pkAir * 3.6; chasePos.x -= ptan.x * pkAir * 1.4; chasePos.z -= ptan.z * pkAir * 1.4; sidePos.y += pkAir * 2.4; }
@@ -4800,7 +4851,7 @@ function animate(){
   renderFrame();
 }
 let prevBoosting = false, boostPunch = 0, pkClean = 0, pkAir = 0, pkSlow = 1;
-window.VL_DEBUG = { PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
