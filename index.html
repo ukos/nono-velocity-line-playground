@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.48 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.49 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -589,6 +589,25 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
 #talk .who { font-weight: 800; margin-right: 8px; }
 @media (orientation: landscape) and (max-height: 600px) { #talk { bottom: calc(18px + env(safe-area-inset-bottom)); } #bigSpd { bottom: calc(96px + env(safe-area-inset-bottom)); } #bigSpd #spdNum { font-size: 44px; } }
 #pkPop { position: fixed; left: 0; right: 0; top: 30%; z-index: 8; text-align: center; pointer-events: none; font-size: 38px; font-weight: 900; font-style: italic; letter-spacing: 0.08em; opacity: 0; text-shadow: 0 0 16px currentColor, 3px 3px 0 #000; }
+/* v0.49 技の名前とスコアの帯 / 連続回数のリング (SSX・Rooftops & Alleys を参考) */
+#pkTrick { position: fixed; left: 0; top: 34%; z-index: 8; pointer-events: none; opacity: 0; display: flex; align-items: baseline; gap: 10px;
+  padding: 6px 22px 6px 18px; transform: skewX(-14deg); background: linear-gradient(90deg, rgb(255 60 170 / .92), rgb(120 60 255 / .85) 70%, rgb(60 230 255 / 0)); border-left: 4px solid #fff; }
+#pkTrick .nm { font-size: 22px; font-weight: 900; font-style: italic; letter-spacing: .06em; color: #fff; text-shadow: 2px 2px 0 rgb(0 0 0 / .55); }
+#pkTrick .x { font-size: 15px; font-weight: 900; color: #fff59a; }
+#pkTrick .pt { font-size: 18px; font-weight: 900; color: #7cf4ff; text-shadow: 0 0 10px #45e3ff; }
+#pkTrick.show { animation: vlTrick 1.4s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+@keyframes vlTrick { 0% { transform: translateX(-110%) skewX(-14deg); opacity: 0; } 14% { transform: translateX(0) skewX(-14deg); opacity: 1; } 78% { transform: translateX(0) skewX(-14deg); opacity: 1; } 100% { transform: translateX(-30%) skewX(-14deg); opacity: 0; } }
+#pkCombo { position: fixed; right: calc(14px + env(safe-area-inset-right)); top: 40%; z-index: 7; width: 74px; text-align: center; pointer-events: none; display: none; opacity: 0; transition: opacity .25s; }
+body.foot #pkCombo { display: block; }
+#pkCombo.on { opacity: 1; }
+@media (orientation: landscape) and (max-height: 600px) { #pkCombo { top: calc(52px + env(safe-area-inset-top)); right: calc(116px + env(safe-area-inset-right)); } }
+#pkCombo svg { width: 74px; height: 74px; display: block; }
+#pkCombo .ring { fill: none; stroke: #ffb020; stroke-width: 5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 37px 37px; filter: drop-shadow(0 0 4px #ffb020); }
+#pkCombo .bg { fill: rgb(10 2 24 / .35); stroke: rgb(255 255 255 / .18); stroke-width: 5; }
+#pkCombo .mx { font: 900 italic 22px sans-serif; fill: #fff; }
+#pkCombo .sc { font-size: 12px; font-weight: 800; color: #ffd27a; text-shadow: 0 0 6px #000, 0 1px 2px #000; letter-spacing: .04em; }
+#pkCombo.pulse svg { animation: vlComboP .3s ease-out; }
+@keyframes vlComboP { 0% { transform: scale(1.3); } 100% { transform: scale(1); } }
 #pkPop.show { animation: vlPk 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
 @keyframes vlPk { 0% { transform: scale(1.6) skewX(-10deg); opacity: 0; } 20% { transform: scale(1) skewX(-10deg); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-20px) skewX(-10deg); opacity: 0; } }
 body.foot #hudBoost { display: none; }
@@ -691,6 +710,8 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
 <div id="courseCard"><div class="no">COURSE 1</div><div class="nm">NEON AVENUE</div><div class="sub"></div></div>
 <div id="warpFlash"></div>
 <div id="pkPop"></div>
+<div id="pkTrick"><span class="nm"></span><span class="x"></span><span class="pt"></span></div>
+<div id="pkCombo"><svg viewBox="0 0 74 74"><circle class="bg" cx="37" cy="37" r="31"/><circle class="ring" id="pkRing" cx="37" cy="37" r="31" stroke-dasharray="194.8" stroke-dashoffset="0"/><text class="mx" id="pkMult" x="37" y="45" text-anchor="middle">x1</text></svg><div class="sc" id="pkScore">0</div></div>
 <div id="hitFlash"></div>
 
 <div id="titleScreen" class="screen">
@@ -705,7 +726,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.48</div>
+  <div class="small">prototype v0.49</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3047,18 +3068,127 @@ function doAction(r){
   r.act = { kind, t: 0 };
   if (r === player){
     dashSound();
-    if (n && n.o.kind !== 'block' && n.d > 1.2 && n.d < 6){ player.speed += 3.5; boostPunch = 0.6; pkPop('NICE!', '#7cf4ff'); r.nice = (r.nice || 0) + 1; }
+    if (n && n.o.kind !== 'block' && n.d > 1.2 && n.d < 6){ player.speed += 3.5; boostPunch = 0.6; r.act.clean = true; r.nice = (r.nice || 0) + 1; }
   }
 }
 function stumble(r, hard){
   r.speed *= hard ? 0.2 : 0.4; r.tiltT = 0.5;
-  if (r === player){ crashSound(hard ? 0.9 : 0.5); hitFlashT = 0.35; pkPop(hard ? 'CRASH' : 'STUMBLE', '#ff6a4a'); }
+  if (r === player){ crashSound(hard ? 0.9 : 0.5); hitFlashT = 0.35; pkPop(hard ? 'CRASH' : 'STUMBLE', '#ff6a4a'); pkBreak(); }
 }
 let pkPrevBtn = false;
+/* v0.49 案1: 技の名前とスコア。障害を越えるたびに技名を出し、連続回数で倍率と最高速が上がる。
+   4 秒越えないか、つまずく・落ちると連続が切れる (点数は残る) */
+const PK = { combo: 0, comboT: 0, score: 0, best: 0, tricks: 0, ringT: 0 };
+const PK_NAME = { low: 'VAULT', high: 'SLIDE', gap: 'LEAP' };
+const PK_COMBO_T = 4;
+function pkMult(){ return Math.min(5, 1 + Math.floor(PK.combo / 2)); }
+function pkTrick(kind, clean){
+  PK.combo++; PK.comboT = PK_COMBO_T; PK.tricks++; PK.best = Math.max(PK.best, PK.combo);
+  const base = kind === 'gap' ? 500 : 200, pts = Math.round(base * (clean ? 1.5 : 1)) * pkMult();
+  PK.score += pts;
+  player.speed += 1.2 * SPDK; boostPunch = Math.max(boostPunch, clean ? 0.7 : 0.4);
+  const el = $('pkTrick');
+  el.querySelector('.nm').textContent = PK_NAME[kind] + (clean ? ' · CLEAN' : '');
+  el.querySelector('.x').textContent = PK.combo > 1 ? '×' + PK.combo : '';
+  el.querySelector('.pt').textContent = '+' + pts.toLocaleString();
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  const c = $('pkCombo'); c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse');
+  if (clean) beep(1320, 0.08, 0.10);
+}
+function pkBreak(quiet){
+  if (PK.combo >= 3 && !quiet) pkPop('COMBO BREAK', '#ff8a4a');
+  PK.combo = 0; PK.comboT = 0;
+}
+function pkUi(){
+  if (!FOOT) return;
+  const c = $('pkCombo'); c.classList.toggle('on', PK.score > 0);
+  $('pkMult').textContent = 'x' + pkMult();
+  $('pkRing').setAttribute('stroke-dashoffset', (194.8 * (1 - Math.max(0, PK.comboT) / PK_COMBO_T)).toFixed(1));
+  $('pkScore').textContent = PK.score.toLocaleString();
+}
+function pkReset(){ PK.combo = 0; PK.comboT = 0; PK.score = 0; PK.best = 0; PK.tricks = 0; $('pkTrick').classList.remove('show'); $('pkCombo').classList.remove('on'); }
+
+/* v0.49 案2: 次の障害の案内 (ミラーズエッジ / PANLINE の「ランナービジョン」を参考)。
+   レイの進路上で次に来る障害の手前の床に、取るべき動作の色の帯と矢印を光らせ、上に動作名の札を出す。
+   黄=乗り越え (ACTION) / 水色=滑り込み (ACTION) / 赤桃=切れ目 (ACTION で跳ぶ) / 赤=よける */
+const PKV = FOOT ? (() => {
+  const g = new THREE.Group(); scene.add(g);
+  const mk = (w, d, op) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); m.rotation.x = -Math.PI / 2; g.add(m); return m; };
+  const bar = mk(1, 0.32, 1);
+  const chev = [];
+  { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; const c = cv.getContext('2d');
+    c.strokeStyle = '#fff'; c.lineWidth = 9; c.lineJoin = 'round'; c.beginPath(); c.moveTo(10, 46); c.lineTo(32, 18); c.lineTo(54, 46); c.stroke();
+    const tx = new THREE.CanvasTexture(cv);
+    for (let i = 0; i < 3; i++){ const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: tx, color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); m.rotation.x = -Math.PI / 2; g.add(m); chev.push(m); } }
+  const tags = {};
+  for (const [k, txt, col] of [['low', 'VAULT', '#ffd23a'], ['high', 'SLIDE', '#3af2ff'], ['gap', 'JUMP', '#ff4f8a'], ['block', 'AVOID', '#ff5a3a']]){
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 72; const c = cv.getContext('2d');
+    c.save(); c.transform(1, 0, -0.25, 1, 18, 0); c.fillStyle = 'rgba(8,4,24,.72)'; c.fillRect(8, 10, 214, 52); c.fillStyle = col; c.fillRect(8, 10, 8, 52); c.restore();
+    c.font = 'italic 900 38px sans-serif'; c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = col; c.shadowBlur = 10; c.fillText(txt, 132, 37);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false, depthWrite: false, fog: false }));
+    sp.scale.set(2.3, 0.65, 1); sp.renderOrder = 20; sp.visible = false; scene.add(sp); tags[k] = sp;
+  }
+  const COL = { low: 0xffd23a, high: 0x3af2ff, gap: 0xff4f8a, block: 0xff5a3a };
+  let cur = null;
+  return { update(t){
+    let o = null;
+    if (state === 'race' || state === 'count'){
+      for (const q of OBST){ const d = q.s - player.s; if (d < 0.3) continue; if (d > 30) break;
+        if (q.kind === 'gap' || (player.lat > q.lat0 - 0.6 && player.lat < q.lat1 + 0.6)){ o = q; break; } }
+    }
+    for (const k in tags) tags[k].visible = false;
+    if (!o){ g.visible = false; cur = null; return; }
+    const d = o.s - player.s, a = Math.min(1, Math.max(0, (30 - d) / 16)) * (0.75 + 0.25 * Math.sin(t * 9));
+    const l0 = Math.max(-8.7, o.lat0), l1 = Math.min(8.7, o.lat1), lc = (l0 + l1) / 2, w = l1 - l0;
+    const s0 = o.s - 0.7, f = frameAt(s0), y = ySurf(s0) + 0.05;
+    g.visible = true; g.position.set(f.p.x + f.side.x * lc, y, f.p.z + f.side.z * lc); g.rotation.y = Math.atan2(f.t.x, f.t.z);
+    const col = COL[o.kind];
+    bar.scale.x = w; bar.material.color.setHex(col); bar.material.opacity = a;
+    chev.forEach((m, i) => { m.position.set(0, 0, -1.4 - i * 1.3); m.material.color.setHex(col); m.rotation.z = o.kind === 'block' ? Math.PI / 2 : 0;
+      m.material.opacity = a * (0.35 + 0.65 * ((Math.sin(t * 10 - i * 1.6) + 1) / 2)); m.visible = o.kind !== 'block'; });
+    const tg = tags[o.kind], f2 = frameAt(o.s);
+    const plat = o.kind === 'gap' ? player.lat : Math.max(l0, Math.min(l1, player.lat));
+    tg.visible = d < 24; tg.material.opacity = a;
+    tg.position.set(f2.p.x + f2.side.x * plat, ySurf(o.s) + 2.1, f2.p.z + f2.side.z * plat);
+  } };
+})() : null;
+
+/* v0.49 案3: 速さの演出。速いほど画面の外周に集中線とぼかし (シェーダーは既存のブースト用を流用)、
+   レイの手足の高さから光の帯 (水色・桃) を後ろへ引く。連続中は少し強く */
+let pkFx = 0;
+const PKT = FOOT ? (() => {
+  const N = 12, mats = [], meshes = [], hist = [];
+  for (const [hgt, col, off] of [[0.6, 0x45e3ff, -0.32], [1.15, 0xff4fd8, 0.32]]){
+    const pos = new Float32Array((N + 1) * 2 * 3), idx = [];
+    for (let i = 0; i < N; i++){ const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const al = new Float32Array((N + 1) * 2); for (let i = 0; i <= N; i++){ al[i * 2] = al[i * 2 + 1] = 1 - i / N; }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('a', new THREE.BufferAttribute(al, 1)); geo.setIndex(idx);
+    const mat = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Color(col) }, uO: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      vertexShader: 'attribute float a; varying float vA; void main(){ vA = a; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 uC; uniform float uO; varying float vA; void main(){ gl_FragColor = vec4(uC * 1.6 * vA * vA * uO, 1.0); }' });
+    const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); meshes.push({ m, pos, hgt, off });
+  }
+  return { update(dt){
+    const top = 38 * SPDK;
+    const want = state === 'race' ? Math.min(1, Math.max(0, (player.speed / top - 0.62) / 0.4)) * 0.75 + Math.min(4, PK.combo) * 0.06 : 0;
+    pkFx += (want - pkFx) * Math.min(1, dt * 4);
+    const fr = racerFrame(player), x = fr.p.x + fr.side.x * player.lat, z = fr.p.z + fr.side.z * player.lat, y = (fr.y || 0) + (player.jumpY || 0);
+    if (state === 'race' && player.speed > 2){ hist.unshift({ x, z, y, sx: fr.side.x, sz: fr.side.z }); if (hist.length > N + 1) hist.pop(); } else if (state !== 'race') hist.length = 0;
+    for (const { m, pos, hgt, off } of meshes){
+      const w = 0.07;
+      for (let i = 0; i <= N; i++){ const h = hist[Math.min(i, hist.length - 1)] || { x, z, y, sx: fr.side.x, sz: fr.side.z };
+        const hx = h.x + h.sx * off, hz = h.z + h.sz * off;
+        pos[i * 6] = hx; pos[i * 6 + 1] = h.y + hgt - w; pos[i * 6 + 2] = hz; pos[i * 6 + 3] = hx; pos[i * 6 + 4] = h.y + hgt + w; pos[i * 6 + 5] = hz; }
+      m.geometry.attributes.position.needsUpdate = true; m.material.uniforms.uO.value = pkFx; m.visible = pkFx > 0.02 && hist.length > 3;
+    }
+  } };
+})() : null;
 function updateParkour(dt){
   // プレイヤーの ACTION (押した瞬間だけ)
   if (input.bst && !pkPrevBtn) doAction(player);
   pkPrevBtn = input.bst;
+  if (PK.combo > 0){ PK.comboT -= dt; if (PK.comboT <= 0) pkBreak(true); }
+  pkUi();
   for (const r of RACERS){
     if (r.aiBoost) r.aiBoost = false; // 徒歩はブースト無し
     // ライバル: 障害の手前で自動で ACTION (9割成功)。背の高い障害は横へよける
@@ -3086,8 +3216,9 @@ function updateParkour(dt){
         if (r.s > o.s && r.s < o.s + o.len && (r.jumpY || 0) < 0.2){
           // 跳ばずに切れ目へ: 落ちて向こう側からやり直し
           r.s = o.s + o.len + 1.5; r.pkPrev = r.s; r.speed = 3; r.act = null; r.jumpY = 0;
-          if (r === player){ crashSound(1); hitFlashT = 0.6; pkPop('MISS', '#ff4f8a'); warpFlashT = 0.4; }
+          if (r === player){ crashSound(1); hitFlashT = 0.6; pkPop('MISS', '#ff4f8a'); warpFlashT = 0.4; pkBreak(); }
         }
+        if (r === player && prev <= o.s + o.len && r.s > o.s + o.len && r.lastClear !== o){ r.lastClear = o; pkTrick('gap', r.act && r.act.clean); }
         continue;
       }
       if (!(prev < o.s + o.len && r.s >= o.s)) continue;
@@ -3097,6 +3228,7 @@ function updateParkour(dt){
       // v0.46 ユーザー指摘 (障害物に当たり判定がない): 越えそこねたら障害物の手前で止まる (すり抜けない)。
       // 止まった後は ACTION で越え直すか、横へよける
       if (!ok){ r.s = Math.min(r.s, o.s - 0.4); r.pkPrev = r.s; if (r.lastHit !== o){ r.lastHit = o; r.decided = null; stumble(r, true); } }
+      else if (r === player && r.lastClear !== o){ r.lastClear = o; pkTrick(o.kind, r.act && r.act.clean); }
     }
   }
 }
@@ -3223,7 +3355,7 @@ function resetRace(){
     r.route = 'main'; r.bd = 0; r.blend = 0; r.useUp = false; r.aiBranchDone = false; r.aiSeed = Math.random() * 2 - 1; r.aiLine = 0; r.aiPace = 1; r.aiOk = true; r.aiTick = Math.random() * 0.3; r.item = 0; r.meter = 50; r.aiBoost = false; r.aiBoostT = 0; r.slowT = 0; // v0.33: アイテム/ブースト/被妨害の初期化
   });
   boostGauge = 60; raceTime = 0; boosting = false; boostCutoff = false;
-  RACERS.forEach(r => { r.dashT = 0; r.padPrev = null; r.act = null; r.jumpY = 0; r.squash = 1; r.tilt = 0; r.tiltT = 0; r.pkPrev = undefined; r.lastHit = null; r.decided = null; r.nice = 0; }); // v0.35 / v0.45
+  RACERS.forEach(r => { r.dashT = 0; r.padPrev = null; r.act = null; r.jumpY = 0; r.squash = 1; r.tilt = 0; r.tiltT = 0; r.pkPrev = undefined; r.lastHit = null; r.decided = null; r.nice = 0; r.lastClear = null; }); if (FOOT) pkReset(); // v0.35 / v0.45
   // v0.33: ピックアップ復活、判断ログ消去、癖ウィンドウ初期化、アイテムボタン隠し
   for (const p of PICKUPS){ p.alive = true; p.timer = 0; }
   AI_LOG.length = 0; AI_EVENTS.length = 0;
@@ -3272,10 +3404,11 @@ function finishRace(){
       `<div><div class="k">BEST</div><div class="v">${isFinite(best) && best ? fmtTime(best) : '--'}</div></div>` +
       `<div><div class="k">TOP SPEED</div><div class="v">${Math.round(raceStats.top * 3.6)} km/h</div></div>` +
       `<div><div class="k">追い抜き</div><div class="v">${raceStats.passes} 回</div></div>` +
-      `<div><div class="k">ダッシュ</div><div class="v">${dashHits - raceStats.dash0} 回</div></div>` +
+      (FOOT ? `<div><div class="k">TRICK</div><div class="v">${PK.score.toLocaleString()}</div></div><div><div class="k">MAX COMBO</div><div class="v">×${PK.best}</div></div>`
+            : `<div><div class="k">ダッシュ</div><div class="v">${dashHits - raceStats.dash0} 回</div></div>`) +
       `<div><div class="k">スリップ</div><div class="v">${raceStats.slip.toFixed(1)} 秒</div></div>`;
   }
-  $('talk').classList.remove('show'); $('slipTag').classList.remove('on');
+  $('talk').classList.remove('show'); $('slipTag').classList.remove('on'); $('pkCombo').classList.remove('on'); $('pkTrick').classList.remove('show');
   sfx('confirm');
 }
 function fmtTime(t){ const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(2).padStart(5, '0')}`; }
@@ -3899,7 +4032,7 @@ function animate(){
     raceTime += dt;
     // プレイヤー
     const dashing = player.dashT > 0; // v0.35: ダッシュパネル
-    const maxSpd = ((boosting || dashing) ? 55 : 38) * SPDK; // v0.45: 徒歩は約0.58倍
+    const maxSpd = ((boosting || dashing) ? 55 : 38) * SPDK * (FOOT ? 1 + Math.min(4, PK.combo) * 0.04 : 1); // v0.45: 徒歩は約0.58倍 / v0.49: 連続で最高速アップ
     // v0.24 ユーザー指示: 真横視点の間はスティックを画面の向きに合わせる。
     // 進行方向へ倒す=アクセル、逆方向=ブレーキ、上下=車線変更 (上が奥の車線、
     // 下が手前の車線)。キーボードも同じ読み替え (左右=加減速、上下=車線変更)。
@@ -4527,14 +4660,15 @@ function animate(){
   boostPunch = Math.max(0, boostPunch - dt * 3.2);
   if (POST.on){
     const u = POST.finish.uniforms;
-    u.uBoost.value = trailFade; u.uSpeed.value = state === 'race' ? THREE.MathUtils.clamp(player.speed / 55, 0, 1) : 0;
+    if (FOOT){ PKV.update(time); PKT.update(dt); }
+    u.uBoost.value = FOOT ? Math.max(trailFade, pkFx * 0.8) : trailFade; u.uSpeed.value = state === 'race' ? THREE.MathUtils.clamp(player.speed / 55, 0, 1) : 0;
     u.uTime.value = time; u.uAspect.value = innerWidth / innerHeight; u.uFlash.value = boostPunch * 0.22;
     if (state === 'race') POST.adapt(dt);
   }
   renderFrame();
 }
 let prevBoosting = false, boostPunch = 0;
-window.VL_DEBUG = { RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 addEventListener('resize', () => {
