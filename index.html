@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.75 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.76 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -740,7 +740,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.75</div>
+  <div class="small">prototype v0.76</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -999,6 +999,39 @@ function scrapeSound(){
   lastScrapeT = now;
   noiseBurst(0.11, 'bandpass', 2600, 1700, 0.16, 1.4);
   sndScrape++;
+}
+// v0.76 ユーザー指示 (足音 たったった / 滑る ずさー がほしい): パルクールの動作音。どれも手続き生成の短いノイズ+低音 (素材は追加しない)
+let sndFoot = 0, sndLand = 0, sndSlide = 0, sndJump = 0, footSide = 0;
+function footstepSound(skate){
+  if (!AC || AC.state !== 'running') return;
+  footSide ^= 1;
+  if (skate){ noiseBurst(0.07, 'bandpass', 1500 + footSide * 300, 700, 0.045, 0.8); sndFoot++; return; } // ローラー: 蹴り出しの しゃっ
+  noiseBurst(0.045, 'lowpass', 900 + footSide * 250, 260, 0.11, 0.7); // たっ (つま先の軽い着地)
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(130 + footSide * 18, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.05);
+  g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+  o.connect(g); g.connect(sfxOut); o.start(t); o.stop(t + 0.08);
+  sndFoot++;
+}
+function landSound(){
+  if (!AC || AC.state !== 'running') return;
+  noiseBurst(0.11, 'lowpass', 700, 200, 0.2, 0.8); // どんっ
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+  g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+  o.connect(g); g.connect(sfxOut); o.start(t); o.stop(t + 0.2);
+  sndLand++;
+}
+function slideSound(){
+  if (!AC || AC.state !== 'running') return;
+  noiseBurst(0.55, 'bandpass', 1900, 520, 0.2, 0.7); // ずささー (擦れて減速する音)
+  noiseBurst(0.12, 'lowpass', 500, 160, 0.14, 0.8); // 倒れ込みの どさっ
+  sndSlide++;
+}
+function jumpSound(){
+  if (!AC || AC.state !== 'running') return;
+  noiseBurst(0.12, 'highpass', 1200, 3200, 0.07, 0.8); // ひゅっ (踏み切りの風切り)
+  sndJump++;
 }
 let sndItem = 0, sndZap = 0;
 // v0.33: アイテム取得音 (2音の短い上昇音) と使用音 (帯域を落とすノイズ + 矩形波の落下)
@@ -3248,6 +3281,7 @@ function doAction(r){
   if (BLADE && r === player) beatJudge();
   r.act = { kind, t: 0 };
   if (r === player){
+    if (kind === 'slide') slideSound(); else jumpSound(); // v0.76 動作音 (滑る: ずささー / 跳ぶ・乗り越える: ひゅっ)
     dashSound();
     if (n && n.o.kind !== 'block' && n.d > 1.2 && n.d < 6){ player.speed += 3.5; boostPunch = 0.6; r.act.clean = true; r.nice = (r.nice || 0) + 1; }
   }
@@ -3520,8 +3554,14 @@ function beatHud(dt){ // v0.60 ACTION ボタンの周りの輪が拍に向かっ
   const glow = Math.max(beatFx, ph < 0.12 ? 1 - ph / 0.12 : 0) * (state === 'race' ? 1 : 0);
   btnAct.style.boxShadow = `0 0 0 ${(k * 16).toFixed(1)}px rgb(127 233 255 / ${(0.15 + 0.35 * (1 - k)).toFixed(2)}), 0 0 ${(6 + glow * 26).toFixed(0)}px rgb(127 233 255 / ${(0.3 + glow * 0.7).toFixed(2)})`;
 }
+let footAcc = 0, footPrevS = 0;
 function updateParkour(dt){
   beatHud(dt);
+  // v0.76 足音: 地面を走っている間、一定の距離ごとに たっ たっ (跳躍・スライド・レール・ループの上では鳴らさない)
+  if (state === 'race' && !player.act && !player.grind && !player.leap && !coAt(player.s) && player.speed > 2){
+    footAcc += Math.max(0, player.s - footPrevS); if (footAcc > (BLADE ? 2.6 : 1.1)){ footAcc = 0; footstepSound(BLADE); }
+  } else footAcc = 0;
+  footPrevS = player.s;
   // プレイヤーの ACTION (押した瞬間だけ)
   if ((input.bst && !pkPrevBtn) || input.bstTap){
     if (BLADE){ if (player.grind) beatJudge(); else doAction(player); player.holdT = 0; } // v0.60 ブレード: どこでも跳べる (グラインド中は拍で蹴る)
@@ -3552,7 +3592,7 @@ function updateParkour(dt){
       r.act.age = (r.act.age || 0) + dt; if (r.act.age > 1.6){ r.act = null; r.jumpY = 0; continue; }
       const u = Math.min(1, r.act.t / D.dur);
       r.jumpY = D.peak * Math.sin(Math.PI * u);
-      if (u >= 1){ r.act = null; r.jumpY = 0; }
+      if (u >= 1){ if (r === player && r.act.kind !== 'slide') landSound(); r.act = null; r.jumpY = 0; } // v0.76 着地音
     }
     if (r.tiltT > 0){ r.tiltT -= dt; r.tilt = Math.sin(r.tiltT * 20) * 0.25 * r.tiltT * 2; } else r.tilt = 0;
     // 障害との判定
@@ -5110,7 +5150,7 @@ function animate(){
   renderFrame();
 }
 let prevBoosting = false, boostPunch = 0, pkClean = 0, pkAir = 0, pkSlow = 1;
-window.VL_DEBUG = { THREE_V: THREE.Vector3, OBST, COASTERS, ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { doAction, get SND(){ return { foot: sndFoot, land: sndLand, slide: sndSlide, jump: sndJump, ac: AC && AC.state }; }, THREE_V: THREE.Vector3, OBST, COASTERS, ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 // v0.72 ユーザー指摘 (縦から横に変えた時に画面が追従せず半分しか映らない): 回転の直後は innerWidth/innerHeight が古いままのことがあるので、
