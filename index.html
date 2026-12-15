@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.77 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.78 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -799,7 +799,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.77</div>
+  <div class="small">prototype v0.78</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1488,7 +1488,9 @@ const SC_STEPS = 12;
 /* v0.69 ユーザー指示 (コース5にジェットコースターのようなスパイラルと縦の一回転): 本線の直線区間に重ねる立体レール。
    コースは「位置・向き・横」の組しか持たず上下逆さを表せないので、レールに乗っている間だけ位置と「上」をレールの形から決める。
    a = 入口の本線距離 / span = 本線換算の長さ (進行度と順位はこれで数える) / R = 半径 / turns = スパイラルの回転数 */
-const COASTERS = BLADE ? [{ kind: 'loop', a: 1080, span: 46, R: 8.5 }, { kind: 'spiral', a: 1900, span: 120, R: 4.2, turns: 2 }] : [];
+// v0.78 ユーザー指示 (コース5の残り3つ): hang = ハングオン (体を傾けて曲がる S 字のバンク) / downhill = 頂上へ登って一気に下る / tower = 塔の周りを回りながら登って降りる
+const COASTERS = BLADE ? [{ kind: 'hang', a: 600, span: 130, A: 5.5, waves: 2 }, { kind: 'loop', a: 1080, span: 46, R: 8.5 }, { kind: 'spiral', a: 1900, span: 120, R: 4.2, turns: 2 },
+  { kind: 'downhill', a: 2330, span: 150, H: 24 }, { kind: 'tower', a: 2705, span: 70, R: 9, turns: 2, H: 10 }] : [];
 for (const c of COASTERS){
   const N = 360, f0 = frameAt(c.a), F = f0.t.clone().setY(0).normalize(), S = new THREE.Vector3(-F.z, 0, F.x);
   const ease = u => u - Math.sin(Math.PI * 2 * u) / (Math.PI * 2); // 両端で回転が 0 になる (平らに入って平らに出る)
@@ -1497,14 +1499,24 @@ for (const c of COASTERS){
   for (let i = 0; i <= N; i++){
     const u = i / N, th = Math.PI * 2 * (c.kind === 'loop' ? 1 : c.turns) * ease(u);
     let fw, sd = 0, y, cf, cs = 0;
-    if (c.kind === 'loop'){ fw = c.span * u + c.R * Math.sin(th); y = c.R * (1 - Math.cos(th)); cf = c.span * u; sd = 4.6 * Math.sin(th); } // 輪を横へ傾ける: 後ろから見ても縦長の輪に見える (右側を登り、頂上で逆さ、左側を下る)
+    const smo = THREE.MathUtils.smoothstep;
+    if (c.kind === 'hang'){ const env = smo(u, 0, 0.12) * (1 - smo(u, 0.88, 1)); fw = c.span * u; sd = c.A * env * Math.sin(Math.PI * 2 * c.waves * u); y = 0.12; cf = fw; }
+    else if (c.kind === 'downhill'){ fw = c.span * u; sd = 0; y = 0.05 + c.H * (smo(u, 0.02, 0.4) - smo(u, 0.5, 0.96)); cf = fw; }
+    else if (c.kind === 'tower'){ const w = smo(u, 0, 0.14) * (1 - smo(u, 0.86, 1)), tt = Math.PI * 2 * c.turns * u;
+      const cx = c.R * (1 - Math.cos(tt)), cz = c.R * Math.sin(tt); fw = (1 - w) * c.span * u + w * cx; sd = w * cz; y = 0.05 + c.H * Math.sin(Math.PI * u) * w; cf = fw; }
+    else if (c.kind === 'loop'){ fw = c.span * u + c.R * Math.sin(th); y = c.R * (1 - Math.cos(th)); cf = c.span * u; sd = 4.6 * Math.sin(th); } // 輪を横へ傾ける: 後ろから見ても縦長の輪に見える (右側を登り、頂上で逆さ、左側を下る)
     else { fw = c.span * u; sd = -c.R * Math.sin(th); y = c.R * (1 - Math.cos(th)); cf = fw; }
     c.P.push(f0.p.clone().addScaledVector(F, fw).addScaledVector(S, sd).setY(y));
     cen.push(f0.p.clone().addScaledVector(F, cf).addScaledVector(S, cs).setY(c.R));
   }
+  const BANK = c.kind === 'hang' || c.kind === 'downhill' || c.kind === 'tower';
+  let kmax = 1e-6; const KV = [];
+  if (BANK) for (let i = 0; i <= N; i++){ const a = c.P[Math.max(0, i - 1)], b = c.P[i], d = c.P[Math.min(N, i + 1)], ds = Math.max(0.05, a.distanceTo(d) / 2);
+    const k = a.clone().add(d).sub(b.clone().multiplyScalar(2)).divideScalar(ds * ds).setY(0); KV.push(k); kmax = Math.max(kmax, k.length()); }
+  const KB = Math.tan(THREE.MathUtils.degToRad(c.kind === 'hang' ? 40 : 34)) / kmax; // 一番きつい所で 40度 (塔・下りは 34度) 傾ける
   for (let i = 0; i <= N; i++){
     const a = c.P[Math.max(0, i - 1)], b = c.P[Math.min(N, i + 1)], T = b.clone().sub(a).normalize();
-    const up = cen[i].clone().sub(c.P[i]); up.addScaledVector(T, -up.dot(T)); if (up.lengthSq() < 1e-6) up.set(0, 1, 0);
+    const up = BANK ? new THREE.Vector3(0, 1, 0).addScaledVector(KV[i], KB) : cen[i].clone().sub(c.P[i]); up.addScaledVector(T, -up.dot(T)); if (up.lengthSq() < 1e-6) up.set(0, 1, 0);
     c.T.push(T); c.U.push(up.normalize());
     if (i > 0) c.cum.push(c.cum[i - 1] + c.P[i].distanceTo(c.P[i - 1]));
   }
@@ -3051,11 +3063,11 @@ const BTRAIL = BLADE ? (() => {
       const r = player, sp = r.curSp, on = state === 'race' || state === 'finish';
       for (const m of meshes) m.visible = on && !!sp;
       if (!on || !sp) { hist[0].length = hist[1].length = 0; return; }
-      const { side } = frameAt(r.s);
-      const fy = sp.position.y - sp.scale.y / 2 + 0.06; // 絵の足元 (跳んだ時は足と一緒に上がる)
+      // v0.78 足元は画面の上下・左右で求める (ループ・らせん・バンクで画面が回っても絵の足から出る)
+      const side = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
       for (let k = 0; k < 2; k++){
         const off = k ? 0.16 : -0.16;
-        tmp.set(sp.position.x + side.x * off, fy, sp.position.z + side.z * off);
+        tmp.copy(sp.position).addScaledVector(cu, -sp.scale.y / 2 + 0.06).addScaledVector(side, off);
         const h = hist[k];
         if (!h.length || h[0].distanceToSquared(tmp) > 0.04) h.unshift(tmp.clone()); else h[0].copy(tmp);
         while (h.length > N) h.pop();
@@ -3493,7 +3505,7 @@ let pkPrevBtn = false;
 /* v0.49 案1: 技の名前とスコア。障害を越えるたびに技名を出し、連続回数で倍率と最高速が上がる。
    4 秒越えないか、つまずく・落ちると連続が切れる (点数は残る) */
 const PK = { combo: 0, comboT: 0, score: 0, best: 0, tricks: 0, ringT: 0 };
-const PK_NAME = { low: 'VAULT', high: 'SLIDE', gap: 'LEAP', rail: 'GRIND', roof: 'ROOF RIDE', loop: 'LOOP', spiral: 'SPIRAL' };
+const PK_NAME = { low: 'VAULT', high: 'SLIDE', gap: 'LEAP', rail: 'GRIND', roof: 'ROOF RIDE', hang: 'HANG ON', downhill: 'DOWNHILL', tower: 'TOWER RUN', loop: 'LOOP', spiral: 'SPIRAL' };
 const PK_COMBO_T = 4;
 function pkMult(){ return Math.min(5, 1 + Math.floor(PK.combo / 2)); }
 function pkTrick(kind, clean){
@@ -3523,7 +3535,7 @@ function pkUi(){
 const PK_ZONES = [['office', 'OFFICE', 'オフィス・フロア'], ['up', 'STAIRS', '非常階段をのぼれ'], ['roof', 'ROOFTOP', '屋上の切れ目を跳べ'], ['down', 'DESCENT', 'ビルを降りる'], ['alley', 'ALLEY', '路地を抜けろ']];
 let pkZonePrev = '';
 // v0.77 ブレード (コース5) の区間: [キー, 区間名, 日本語, 開始距離]
-const BLADE_ZONES = [['b1', 'NEON STRIP', 'ネオン通りを抜けろ', 0], ['b2', 'LOOP', '縦に一回転', 1000], ['b3', 'MIDTOWN', '街なかを駆けろ', 1200], ['b4', 'SPIRAL', 'らせんを登れ', 1820], ['b5', 'FINAL DASH', 'ゴールへ', 2120]];
+const BLADE_ZONES = [['b1', 'NEON STRIP', 'ネオン通りを抜けろ', 0], ['bh', 'HANG ON', '体を傾けて曲がれ', 560], ['b2', 'LOOP', '縦に一回転', 1000], ['b3', 'MIDTOWN', '街なかを駆けろ', 1200], ['b4', 'SPIRAL', 'らせんを登れ', 1820], ['bd', 'DOWNHILL', '頂上から一気に下れ', 2290], ['bt', 'TOWER', '塔を回れ', 2670], ['b5', 'FINAL DASH', 'ゴールへ', 2790]];
 function pkHud(){
   const rem = Math.max(0, L - player.s);
   $('pkGoal').classList.add('on');
@@ -3695,6 +3707,15 @@ for (const c of COASTERS){
     }
   }
 }
+// v0.78 塔: 回る道の中心に立つネオンの塔 (高さ 30m、光る輪つき)
+for (const c of COASTERS) if (c.kind === 'tower'){
+  const f0 = frameAt(c.a), Ct = f0.p.clone().addScaledVector(c.F, c.R);
+  const g = new THREE.Group(); g.position.set(Ct.x, 0, Ct.z);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.0, 30, 6), new THREE.MeshLambertMaterial({ color: 0x1a1640 })); body.position.y = 15; g.add(body);
+  for (let k = 0; k < 7; k++){ const ring = new THREE.Mesh(new THREE.TorusGeometry(2.9 - k * 0.1, 0.09, 6, 24), hdr(new THREE.MeshBasicMaterial({ color: k % 2 ? 0xff4fd8 : 0x45e3ff }), 2.2)); ring.rotation.x = Math.PI / 2; ring.position.y = 3 + k * 4; g.add(ring); }
+  const top = new THREE.Mesh(new THREE.ConeGeometry(2.4, 5, 6), hdr(new THREE.MeshBasicMaterial({ color: 0xffd23a }), 1.8)); top.position.y = 32.5; g.add(top);
+  scene.add(g); c.towerObj = g;
+}
 function planShortcuts(){
   for (const r of RACERS){ r.scPlan = SHORTS.map(() => false); r.lane = null; r.leap = null; r.laneY = 0; r.leapY = 0; r.grind = null; }
   PK.perfect = 0;
@@ -3781,7 +3802,7 @@ function updateParkour(dt){
   footPrevS = player.s;
   // プレイヤーの ACTION (押した瞬間だけ)
   if ((input.bst && !pkPrevBtn) || input.bstTap){
-    if (BLADE){ if (player.grind) beatJudge(); else doAction(player); player.holdT = 0; } // v0.60 ブレード: どこでも跳べる (グラインド中は拍で蹴る)
+    if (BLADE){ if (player.grind || coAt(player.s)) beatJudge(); else doAction(player); player.holdT = 0; } // v0.78 コースターの上でも拍で蹴れる // v0.60 ブレード: どこでも跳べる (グラインド中は拍で蹴る)
     else if (nextObst(player, 10) || player.act) doAction(player); else if (state === 'race') player.brakeHold = true; }
   if (BLADE){ player.holdT = input.bst ? (player.holdT || 0) + dt : 0; player.brakeHold = player.holdT > 0.45 && !player.act && !player.grind; } // 長押しで止まる // v0.58: 越える障害が無い時の ACTION は「押している間止まる」
   if (!input.bst && !input.bstTap) player.brakeHold = false;
@@ -4640,7 +4661,7 @@ function updateAiSystems(dt){
 }
 // v0.14: 走者の前進 (本線/上段の振り分け)。r.s は常に本線換算の進行度に保つ
 function advanceRacer(r, adv){
-  { const c = coAt(r.s); if (c){ adv *= c.span / c.Lc; r.lat *= 0.9; r.act = null; r.jumpY = 0; r.grind = null; r.laneY = 0;
+  { const c = coAt(r.s); if (c){ adv *= c.span / c.Lc; if (c.kind === 'downhill'){ const ty = coFrame(c, (r.s - c.a) / c.span * c.Lc).T.y; if (ty < -0.05) adv *= 1 + Math.min(0.9, -ty * 1.6); } // v0.78 下りは速くなる r.lat *= 0.9; r.act = null; r.jumpY = 0; r.grind = null; r.laneY = 0;
       if (r.s + adv >= c.a + c.span){ r.lat = 0; if (r === player){ pkTrick(c.kind, true); player.speed += 4 * SPDK; boostPunch = 1; } } } }
   if (r.route === 'up'){
     r.bd += adv;
@@ -5377,7 +5398,7 @@ function animate(){
 }
 let pkMono = 0;
 let prevBoosting = false, boostPunch = 0, pkClean = 0, pkAir = 0, pkSlow = 1;
-window.VL_DEBUG = { PKFX, BS, beatJudge, get mono(){ return pkMono; }, set mono(v){ pkMono = v; }, doAction, pkPassed, pkTrick, get LEN(){ return L; }, get SND(){ return { foot: sndFoot, land: sndLand, slide: sndSlide, jump: sndJump, ac: AC && AC.state }; }, THREE_V: THREE.Vector3, OBST, COASTERS, ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
+window.VL_DEBUG = { frameAt, COASTERS, coFrame, PKFX, BS, beatJudge, get mono(){ return pkMono; }, set mono(v){ pkMono = v; }, doAction, pkPassed, pkTrick, get LEN(){ return L; }, get SND(){ return { foot: sndFoot, land: sndLand, slide: sndSlide, jump: sndJump, ac: AC && AC.state }; }, THREE_V: THREE.Vector3, OBST, COASTERS, ZS, PK, pkTrick: (k, c) => pkTrick(k, c), RACERS, aiNet, aiTeacher, habitNet, habitTeacher, HABIT, PICKUPS, habitSummary: () => habitSummary, loadHabitSummary, aiLog: () => AI_LOG, aiEvents: () => AI_EVENTS, aiSummary, useItem, VEHICLES, stick, input, scene, renderer, FADE_OBJECTS, frameAt, branchFrameAt, PORTAL: () => PORTAL, WHALE: () => WHALE, BRANCH: { SA, SB, BLEN, BSPAN, bPts }, camera, boostFx, lightLines, get state(){ return state; }, get L(){ return L; }, get boost(){ return boostGauge; }, get boosting(){ return boosting; }, neonLines, POST, DASH_PADS, OBST, ySurf, doAction, COURSE, PORTAL_S, CYBER_S, SKY: () => SKY, raceStats, get slipOn(){ return slipOn; }, get dashHits(){ return dashHits; }, get camSide(){ return camSide; }, audio: () => ({ state: AC ? AC.state : null, bgm: !!bgmBus, timer: !!bgmTimer, slot: nextSlot, beeps: sndBeeps, crash: sndCrash, scrape: sndScrape, item: sndItem, zap: sndZap, boostGain: boostGainNode ? +boostGainNode.gain.value.toFixed(3) : -1, motorF: motorOsc ? Math.round(motorOsc[0].o.frequency.value) : -1 }) };
 resetRace();
 animate();
 // v0.72 ユーザー指摘 (縦から横に変えた時に画面が追従せず半分しか映らない): 回転の直後は innerWidth/innerHeight が古いままのことがあるので、
