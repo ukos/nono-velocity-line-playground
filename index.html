@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.80 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.81 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -803,7 +803,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.80</div>
+  <div class="small">prototype v0.81</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3161,7 +3161,7 @@ if (CANYON){
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(COURSE_BOX.w + 2400, COURSE_BOX.d + 2400), water);
   sea.rotation.x = -Math.PI / 2; sea.position.set(COURSE_BOX.cx, -0.3, COURSE_BOX.cz); scene.add(sea); CANYON_ENV.water = water;
   // 岩壁: 進行方向に 4m ごとの帯。上へ行くほど外へ反り、頂上は雪 (前半) か緑 (後半)
-  const rockCols = [0x8a6f5a, 0x7a6252, 0x9a8068, 0x6e5a4c];
+  const rockCols = [0x8a6f5a, 0x7a6252, 0x9a8068, 0x6e5a4c], wallTops = []; // 崖の上端 (木を生やす位置)
   for (const sg of [-1, 1]){
     const pos = [], col = [], idx = []; const c = new THREE.Color();
     let n = 0;
@@ -3172,6 +3172,7 @@ if (CANYON){
       for (let k = 0; k < prof.length; k++){
         const [o, hy] = prof[k], lat = (w + o) * sg;
         pos.push(f.p.x + f.side.x * lat + f.t.x * (s0 - Math.max(0, Math.min(L, s0))), hy * H, f.p.z + f.side.z * lat + f.t.z * (s0 - Math.max(0, Math.min(L, s0))));
+        if (k === prof.length - 1 && !snow && rnd() < 0.5) wallTops.push(new THREE.Vector3(pos[pos.length - 3], pos[pos.length - 2], pos[pos.length - 1]).addScaledVector(f.side, sg * 2.5));
         c.setHex(k === prof.length - 1 ? (snow ? 0xf2f4f8 : 0x5f8a44) : k === 0 ? 0x4a3f38 : rockCols[(k + Math.floor(s0 / 4)) % 4]); col.push(c.r, c.g, c.b);
       }
       if (n > 0){ const a = pos.length / 3 - 10, b = pos.length / 3 - 5;
@@ -3240,10 +3241,7 @@ if (CANYON){
       scene.add(g); }
   }
   // 峡谷の中の小さな針葉樹 (崖の上の縁に生やす)
-  for (let s0 = L * 0.08; s0 < L * 0.6; s0 += 9){
-    const f = frameAt(s0), w = canyonW(s0), sg = rnd() < 0.5 ? -1 : 1, g = new THREE.Group();
-    g.position.set(f.p.x + f.side.x * (w + 6) * sg, 30 + rnd() * 6, f.p.z + f.side.z * (w + 6) * sg); pine(g, 0, 0, 0, 1.2 + rnd() * 0.8); scene.add(g);
-  }
+  for (const q of wallTops){ const g = new THREE.Group(); g.position.copy(q); g.position.y -= 0.6; pine(g, 0, 0, 0, 1.2 + rnd() * 0.8); scene.add(g); }
 }
 let flyProxT = 0, flyCloseT = 0;
 function flyUpdate(r, dt, pitch){
