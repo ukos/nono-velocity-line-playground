@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.79 (2026-12-14) -->
+<!-- VELOCITY LINE prototype v0.80 (2026-12-14) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -579,6 +579,8 @@ body { font-family: var(--mako-font); color: var(--mako-ink); -webkit-user-selec
 /* ===== v0.36: 速度表示・ミニマップ・掛け合い字幕・コース名カード・記録カード ===== */
 #miniMap { position: absolute; top: calc(58px + env(safe-area-inset-top)); right: 10px; width: 96px; height: 96px; border-radius: 12px; background: rgb(10 2 24 / 0.55); border: 1px solid rgb(183 156 255 / 0.45); box-shadow: 0 0 10px rgb(124 58 237 / 0.35); }
 #bigSpd { position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(104px + env(safe-area-inset-bottom)); text-align: right; font-style: italic; font-weight: 900; line-height: 0.9; color: #eafcff; text-shadow: 0 0 12px rgb(69 227 255 / 0.85), 3px 3px 0 #000; }
+#altTag { display: none; font: 15px/1 vlanton, sans-serif; letter-spacing: .14em; color: #fff; text-shadow: 2px 2px 0 #000; margin-top: 4px; } #altTag b { font-weight: normal; color: #ffd23a; font-size: 20px; }
+body.canyon #altTag { display: block; }
 #bigSpd #spdNum { display: block; font-size: 54px; letter-spacing: -0.03em; }
 #bigSpd small { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: #b79cff; }
 #slipTag { display: block; font-size: 12px; letter-spacing: 0.22em; color: #7cf4ff; opacity: 0; transition: opacity 200ms; margin-bottom: 4px; text-shadow: 0 0 8px #45e3ff; }
@@ -750,7 +752,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
   <div id="progWrap"><div id="progBar"></div></div>
   <button id="bgmBtn" class="vl-btn">♪ BGM</button>
   <canvas id="miniMap" width="192" height="192"></canvas>
-  <div id="bigSpd"><span id="slipTag">SLIPSTREAM</span><span id="spdNum">0</span><small>km/h</small></div>
+  <div id="bigSpd"><span id="slipTag">SLIPSTREAM</span><span id="spdNum">0</span><small>km/h</small><div id="altTag">ALT <b id="altNum">0</b> m</div></div>
   <div id="talk"><div class="faces"><img class="helm" alt=""><img class="face" alt=""></div><span class="who"></span><span class="line"></span></div>
   <div id="hudBoost" class="mako-window mako-window--compact">
     <div class="mako-gauge vl-boost-gauge" id="boostGauge">
@@ -797,10 +799,11 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
       <button class="vl-crs" data-c="4"><b>4</b><span>ROOFTOP RUN</span></button>
       <button class="vl-crs" data-c="5"><b>5</b><span>NEON GLIDE</span></button>
       <button class="vl-crs" data-c="6"><b>6</b><span>WING RUSH</span></button>
+      <button class="vl-crs" data-c="7"><b>7</b><span>SKY CANYON</span></button>
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.79</div>
+  <div class="small">prototype v0.80</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -1383,6 +1386,11 @@ COURSES[5] = { id: 5, name: 'NEON GLIDE', sub: 'ネオン・グライド ／ 夜
 COURSES[6] = { id: 6, name: 'WING RUSH', sub: 'ウイング・ラッシュ ／ ビルの谷間を翼で抜けろ', theme: 'parkour', foot: true, fly: true,
   cp: COURSES[1].cp.slice(), branch: null, tunnelS: null, crosswalks: [], overpasses: COURSES[1].overpasses,
   sky: { top: 0x0a0a2e, mid: 0x3a1a5e, hor: 0xff7a59, glow: 0xffb04a, fog: 0x3a1c4a, bg: 0x2a143e } };
+// v0.80 ユーザー指示: コース7 は大自然の峡谷を飛ぶウイングスーツ (参考: 付録C)。雪山の頂 → 断崖 → 滝の峡谷 → ヘルメット視点 → 浮島と桜 → 湖面すれすれ
+COURSES[7] = { id: 7, name: 'SKY CANYON', sub: 'スカイ・キャニオン ／ 雪山から峡谷を翼で抜けろ', theme: 'canyon', foot: true, fly: true, canyon: true,
+  cp: [[0,80],[0,0],[0,-200],[40,-320],[140,-380],[300,-400],[420,-440],[470,-540],[470,-760],[430,-860],[330,-900],[150,-910],[60,-960],[30,-1080],[30,-1300],[80,-1400],[220,-1440],[460,-1440],[560,-1480],[600,-1580],[600,-1820]],
+  branch: null, tunnelS: null, crosswalks: [], overpasses: [],
+  sky: { top: 0x2f6fd0, mid: 0x86bdf0, hor: 0xffe6b8, glow: 0xfff2c8, fog: 0x9fc4e0, bg: 0x9fc4e0 } };
 const COURSE_ID = (() => {
   let c = parseInt(new URLSearchParams(location.search).get('course') || '', 10);
   if (!COURSES[c]){ try { c = parseInt(localStorage.getItem('vl_course') || '1', 10); } catch (e) { c = 1; } }
@@ -1486,7 +1494,7 @@ const CYBER_S = COURSE.cyber ? findS(...COURSE.cyber) : null;
 const PORTAL_S = CYBER_S !== null ? CYBER_S : L - 12;
 const CITY_END = CYBER_S !== null ? CYBER_S - 6 : L;                  // 街の物 (ビル・車・看板) を置く範囲の終わり
 // v0.45: 徒歩のコース (パルクール) かどうかと、速さの倍率 (バイクの約0.58倍)
-const FOOT = !!COURSE.foot, BLADE = !!COURSE.blade, FLY = !!COURSE.fly;
+const FOOT = !!COURSE.foot, BLADE = !!COURSE.blade, FLY = !!COURSE.fly, CANYON = !!COURSE.canyon;
 const SPDK = FLY ? 1.2 : BLADE ? 1.0 : FOOT ? 0.58 : 1; // v0.60 ブレードはバイク並みの速さ
 const ZS = {};
 // v0.59 ユーザー指示 (階段を登りきると高所から跳んでショートカット): 道の右側に階段の塔を建てる。登って端から飛び降りると、
@@ -1783,7 +1791,7 @@ if (!FOOT) { // v0.45: パルクールは区間ごとの床を別に作る
     cw.count = ci; scene.add(cw);
   }
   // v0.38: 地面はコースの範囲に合わせる。湾岸は海 (別に作る) なので地面を置かない。首都高は高架の下 (BASE_Y)
-  if (COURSE.theme !== 'bay'){
+  if (COURSE.theme !== 'bay' && !CANYON){
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(COURSE_BOX.w + 1400, COURSE_BOX.d + 1400), new THREE.MeshLambertMaterial({ color: COURSE.theme === 'shutoko' ? 0x0d0f1a : 0x111a2e }));
     ground.rotation.x = -Math.PI / 2; ground.position.set(COURSE_BOX.cx, BASE_Y - 0.08, COURSE_BOX.cz); scene.add(ground);
   }
@@ -2079,7 +2087,7 @@ const FADE_OBJECTS = []; // v0.9: 手前に来てプレイヤーを遮るオブ�
     const tx = cx - tunnelPt.x, tz = cz - tunnelPt.z;
     return tx * tx + tz * tz > 30 * 30;
   }
-  const CITY = COURSE.theme !== 'bay'; // v0.38: 湾岸はビル群を置かない
+  const CITY = COURSE.theme !== 'bay' && !CANYON; // v0.38: 湾岸はビル群を置かない
   for (let s = 24; s < Math.min(L - 24, CITY_END) && CITY; s += 12.5){
     const { p, t, side } = frameAt(s);
     if (t.z > -0.72) continue; // 北向き区間だけ
@@ -2231,7 +2239,7 @@ if (COURSE.tunnelS !== null) { // v0.38: トンネルはコース定義にある
   const reflMats = reflCols.map(c => new THREE.MeshBasicMaterial({ map: GLOW_TEX_EARLY, color: c, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false }));
   const sGeo = new THREE.BoxGeometry(6.4, 3.1, 0.35);
   const sEdgesGeo = new THREE.EdgesGeometry(sGeo); // v0.26: 看板も透過時は色付きフレームを残す
-  const NSIGN = COURSE.theme === 'bay' ? 0 : Math.floor((CITY_END - 170) / 195); // v0.38: コースの長さに合わせる (湾岸は無し)
+  const NSIGN = (COURSE.theme === 'bay' || CANYON) ? 0 : Math.floor((CITY_END - 170) / 195); // v0.38: コースの長さに合わせる (湾岸は無し)
   for (let i = 0; i < NSIGN; i++){
     const s = 140 + i * 195 + Math.random() * 60;
     const { p, side, t } = frameAt(Math.min(s, CITY_END - 30));
@@ -3062,11 +3070,11 @@ function pkWarn(){
 
 /* v0.77 ユーザー指示 (参考2 GODSPEED の足元の光の尾、コース5だけ): 左右のブレードから、通った跡に沿ってオレンジの光の尾を伸ばす。
    尾は実際に足が通った位置の記録をつないだもの (前には出ない)。長さは約 7m、後ろほど細く薄くなる */
-const BTRAIL = BLADE ? (() => {
+const BTRAIL = (BLADE || CANYON) ? (() => { // v0.80 コース7 は翼の両端から白い細い尾 (参考: 付録C-1)
   const N = 36, mats = [], meshes = [], hist = [[], []];
   const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     vertexShader: 'attribute float aA; varying float vA; varying float vE; attribute float aE; void main(){ vA = aA; vE = aE; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'varying float vA; varying float vE; void main(){ float core = 1.0 - smoothstep(0.0, 1.0, abs(vE)); vec3 c = mix(vec3(1.0, 0.32, 0.08), vec3(1.0, 0.92, 0.6), core * core); gl_FragColor = vec4(c * vA * (0.6 + 1.4 * core), 1.0); }' });
+    fragmentShader: (CANYON ? '#define CANYON_TRAIL true\n' : '#define CANYON_TRAIL false\n') + 'varying float vA; varying float vE; void main(){ float core = 1.0 - smoothstep(0.0, 1.0, abs(vE)); vec3 c = CANYON_TRAIL ? vec3(0.95, 0.98, 1.0) : mix(vec3(1.0, 0.32, 0.08), vec3(1.0, 0.92, 0.6), core * core); gl_FragColor = vec4(c * vA * (0.6 + 1.4 * core), 1.0); }' });
   for (let k = 0; k < 2; k++){
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 2 * 3), 3));
@@ -3085,15 +3093,18 @@ const BTRAIL = BLADE ? (() => {
       const side = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
       for (let k = 0; k < 2; k++){
         const off = k ? 0.16 : -0.16;
-        tmp.copy(sp.position).addScaledVector(cu, -sp.scale.y / 2 + 0.06).addScaledVector(side, off);
+        if (CANYON){ // 翼の端: 絵の幅の 46%。絵の傾き (バンク) に合わせて回す
+          const rot = sp.material.rotation || 0, wx = (k ? 1 : -1) * sp.scale.x * 0.46, wy = sp.scale.y * 0.08;
+          tmp.copy(sp.position).addScaledVector(side, wx * Math.cos(rot) - wy * Math.sin(rot)).addScaledVector(cu, wx * Math.sin(rot) + wy * Math.cos(rot));
+        } else tmp.copy(sp.position).addScaledVector(cu, -sp.scale.y / 2 + 0.06).addScaledVector(side, off);
         const h = hist[k];
         if (!h.length || h[0].distanceToSquared(tmp) > 0.04) h.unshift(tmp.clone()); else h[0].copy(tmp);
         while (h.length > N) h.pop();
         // 長さ 7m で打ち切る
-        let len = 0, n = 1; for (; n < h.length; n++){ len += h[n].distanceTo(h[n - 1]); if (len > 7) break; }
+        let len = 0, n = 1; for (; n < h.length; n++){ len += h[n].distanceTo(h[n - 1]); if (len > (CANYON ? 14 : 7)) break; }
         const g = meshes[k].geometry, P = g.attributes.position.array, A = g.attributes.aA.array;
         for (let i = 0; i < N; i++){
-          const q = h[Math.min(i, n - 1)] || tmp, u = i / Math.max(1, n - 1), w = 0.1 * (1 - Math.min(1, u) * 0.7);
+          const q = h[Math.min(i, n - 1)] || tmp, u = i / Math.max(1, n - 1), w = (CANYON ? 0.035 : 0.1) * (1 - Math.min(1, u) * 0.7);
           P.set([q.x - side.x * w, q.y, q.z - side.z * w], i * 6); P.set([q.x + side.x * w, q.y, q.z + side.z * w], i * 6 + 3);
           const al = i < n ? Math.pow(1 - u, 1.4) * 1.15 : 0; A[i * 2] = A[i * 2 + 1] = al;
         }
@@ -3129,7 +3140,112 @@ if (FLY){
         if (Math.hypot(a[0] + dx * k - p.x, a[1] + dz * k - p.z) < 2.2 && s0 - last > 20){ UNDERS.push({ s: s0, h: op.h, hit: {} }); last = s0; } } }
   }
 }
-let flyProxT = 0;
+
+/* v0.80 コース7 SKY CANYON の舞台: 湖と川 (水面)、両側の岩壁 (幅が区間で変わる)、雪山の峰、滝、岩のアーチ、浮島と桜、湖の小島と針葉樹 */
+function canyonW(s0){ // 峡谷の半分の幅 (m)。狭い所ほど崖すれすれになる
+  if (!CANYON) return 99;
+  const u = s0 / L, sm = THREE.MathUtils.smoothstep;
+  let w = 22 - 13.8 * sm(u, 0.05, 0.09);                 // 頂の広場 → 断崖 (8.2)
+  w += 4.5 * sm(u, 0.29, 0.33) - 4.5 * sm(u, 0.44, 0.47); // 滝の峡谷は少し広い
+  w += 40 * sm(u, 0.59, 0.64);                            // 浮島から先は開ける
+  return w + Math.sin(s0 * 0.045) * 0.9 * (w < 15 ? 1 : 0);
+}
+const CANYON_ENV = { falls: [] };
+if (CANYON){
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  AMB.color.setHex(0xffffff); AMB.intensity = 0.95; sun.color.setHex(0xfff0d8); sun.intensity = 2.0; sun.position.set(-60, 90, 40); scene.fog.near = 140; scene.fog.far = 1100;
+  // 水面: 川と湖 (日の光の照り返し)
+  const water = new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 } },
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'varying vec3 vW; uniform float uT; void main(){ float d = length(vW.xz - cameraPosition.xz); vec3 deep = vec3(0.03, 0.17, 0.26), shal = vec3(0.07, 0.36, 0.42), far = vec3(0.30, 0.42, 0.52); float w = sin(vW.x * 0.35 + uT * 1.3) * sin(vW.z * 0.29 - uT * 1.1); vec3 c = mix(deep, shal, 0.5 + 0.5 * w); float g = smoothstep(0.9, 1.0, w) * 0.18; c += vec3(g); c = mix(c, far, smoothstep(60.0, 600.0, d)); gl_FragColor = vec4(c, 1.0); }' });
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(COURSE_BOX.w + 2400, COURSE_BOX.d + 2400), water);
+  sea.rotation.x = -Math.PI / 2; sea.position.set(COURSE_BOX.cx, -0.3, COURSE_BOX.cz); scene.add(sea); CANYON_ENV.water = water;
+  // 岩壁: 進行方向に 4m ごとの帯。上へ行くほど外へ反り、頂上は雪 (前半) か緑 (後半)
+  const rockCols = [0x8a6f5a, 0x7a6252, 0x9a8068, 0x6e5a4c];
+  for (const sg of [-1, 1]){
+    const pos = [], col = [], idx = []; const c = new THREE.Color();
+    let n = 0;
+    for (let s0 = -30; s0 <= L + 30; s0 += 4){
+      const f = frameAt(Math.max(0, Math.min(L, s0))), w = canyonW(Math.max(0, s0)); if (w > 30) { n = 0; continue; }
+      const H = 34 + 18 * Math.sin(s0 * 0.013 + sg) + 10 * rnd(), snow = s0 < L * 0.3;
+      const prof = [[0, -1], [0.6 + rnd() * 1.2, 0.18], [0.2 + rnd() * 1.6, 0.45], [1.4 + rnd() * 2.2, 0.75], [3 + rnd() * 3, 1.0]];
+      for (let k = 0; k < prof.length; k++){
+        const [o, hy] = prof[k], lat = (w + o) * sg;
+        pos.push(f.p.x + f.side.x * lat + f.t.x * (s0 - Math.max(0, Math.min(L, s0))), hy * H, f.p.z + f.side.z * lat + f.t.z * (s0 - Math.max(0, Math.min(L, s0))));
+        c.setHex(k === prof.length - 1 ? (snow ? 0xf2f4f8 : 0x5f8a44) : k === 0 ? 0x4a3f38 : rockCols[(k + Math.floor(s0 / 4)) % 4]); col.push(c.r, c.g, c.b);
+      }
+      if (n > 0){ const a = pos.length / 3 - 10, b = pos.length / 3 - 5;
+        for (let k = 0; k < 4; k++){ if (sg > 0) idx.push(a + k, b + k, a + k + 1, a + k + 1, b + k, b + k + 1); else idx.push(a + k, a + k + 1, b + k, a + k + 1, b + k + 1, b + k); } }
+      n++;
+    }
+    let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+    g = g.toNonIndexed(); g.computeVertexNormals();
+    scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide })));
+  }
+  // 遠景の雪山 (コースを囲む)
+  const peakM = new THREE.MeshLambertMaterial({ color: 0x6f7f96, flatShading: true }), snowM = new THREE.MeshLambertMaterial({ color: 0xf4f6fa, flatShading: true });
+  for (let i = 0; i < 46; i++){
+    const a = (i / 46) * Math.PI * 2, R = Math.max(COURSE_BOX.w, COURSE_BOX.d) * 0.62 + 220 + rnd() * 260, h = 160 + rnd() * 230, r0 = h * (0.55 + rnd() * 0.3);
+    const g = new THREE.Group(); g.position.set(COURSE_BOX.cx + Math.cos(a) * R, -2, COURSE_BOX.cz + Math.sin(a) * R);
+    const body = new THREE.Mesh(new THREE.ConeGeometry(r0, h, 6 + Math.floor(rnd() * 3)), peakM); body.position.y = h / 2; body.rotation.y = rnd() * 3; g.add(body);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(r0 * 0.36, h * 0.36, body.geometry.parameters.radialSegments), snowM); cap.position.y = h * 0.82 + 0.5; cap.rotation.y = body.rotation.y; g.add(cap);
+    scene.add(g);
+  }
+  // 頂の雪山 (スタート地点の背後)
+  { const f = frameAt(0), g = new THREE.Group(); g.position.set(f.p.x - f.t.x * 40, -2, f.p.z - f.t.z * 40);
+    const m = new THREE.Mesh(new THREE.ConeGeometry(60, 46, 7), peakM); m.position.y = 23; g.add(m);
+    const c2 = new THREE.Mesh(new THREE.ConeGeometry(34, 26, 7), snowM); c2.position.y = 33.5; g.add(c2); scene.add(g); }
+  // 滝: 峡谷の壁に流れる水 (縦に流れる模様) と滝つぼの霧
+  { const cv = document.createElement('canvas'); cv.width = 32; cv.height = 128; const cx = cv.getContext('2d');
+    for (let y = 0; y < 128; y += 2) for (let x = 0; x < 32; x += 2){ const v = 200 + Math.floor(Math.random() * 55); cx.fillStyle = `rgba(${v - 40},${v},255,${0.55 + Math.random() * 0.45})`; cx.fillRect(x, y, 2, 2 + Math.floor(Math.random() * 6)); }
+    const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1, 3);
+    const fm = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false }); CANYON_ENV.fallTex = tex;
+    const mistT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+    for (let s0 = L * 0.31; s0 < L * 0.45; s0 += 36){
+      const sg = (Math.floor(s0 / 36) % 2) ? 1 : -1, f = frameAt(s0), w = canyonW(s0), H = 40;
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(7, H), fm); pl.position.set(f.p.x + f.side.x * (w + 0.3) * sg, H / 2, f.p.z + f.side.z * (w + 0.3) * sg);
+      pl.lookAt(f.p.x, H / 2, f.p.z); scene.add(pl);
+      const mist = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistT, transparent: true, opacity: 0.7, depthWrite: false })); mist.scale.set(14, 7, 1);
+      mist.position.set(f.p.x + f.side.x * (w - 2.5) * sg, 2, f.p.z + f.side.z * (w - 2.5) * sg); scene.add(mist);
+    }
+  }
+  // 岩のアーチ: 峡谷をまたぐ天然の橋。真下をくぐると技、当たると大減速 (コース6の高架と同じ扱い)
+  for (const u of [0.18, 0.37, 0.52]){
+    const s0 = Math.round(L * u), f = frameAt(s0), w = canyonW(s0), h = 13;
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(w + 1.5, 2.6, 6, 14, Math.PI), new THREE.MeshLambertMaterial({ color: 0x8a6f5a, flatShading: true }));
+    arch.scale.y = (h + 1) / (w + 1.5); arch.position.set(f.p.x, 0, f.p.z); arch.rotation.y = Math.atan2(f.side.x, f.side.z) - Math.PI / 2; scene.add(arch);
+    UNDERS.push({ s: s0, h: h + 1, hit: {} });
+  }
+  // 浮島と桜の大木 (浮島区間)、湖の小島と針葉樹 (湖区間)
+  const islM = new THREE.MeshLambertMaterial({ color: 0x7a5e48, flatShading: true }), grassM = new THREE.MeshLambertMaterial({ color: 0x5f9a44, flatShading: true });
+  const pinkM = [0xffb6d0, 0xff9cc2, 0xffc8dc].map(c => new THREE.MeshLambertMaterial({ color: c, flatShading: true, emissive: 0x401020 }));
+  const pineM = new THREE.MeshLambertMaterial({ color: 0x2f6a3a, flatShading: true }), trunkM = new THREE.MeshLambertMaterial({ color: 0x5a3a2a });
+  const sakura = (g, y, sc) => { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.5 * sc, 0.8 * sc, 4 * sc, 6), trunkM); t.position.y = y + 2 * sc; g.add(t);
+    for (let k = 0; k < 6; k++){ const b = new THREE.Mesh(new THREE.IcosahedronGeometry((2.2 + rnd() * 1.6) * sc, 0), pinkM[k % 3]); b.position.set((rnd() - 0.5) * 5 * sc, y + (4.5 + rnd() * 2.5) * sc, (rnd() - 0.5) * 5 * sc); g.add(b); } };
+  const pine = (g, x, y, z, sc) => { const c = new THREE.Mesh(new THREE.ConeGeometry(1.6 * sc, 5.5 * sc, 6), pineM); c.position.set(x, y + 3 * sc, z); g.add(c); };
+  for (let s0 = L * 0.6; s0 < L * 0.8; s0 += 26 + rnd() * 18){
+    const f = frameAt(s0), sg = rnd() < 0.5 ? -1 : 1, lat = sg * (9 + rnd() * 26), y = 10 + rnd() * 26, r0 = 5 + rnd() * 7;
+    const g = new THREE.Group(); g.position.set(f.p.x + f.side.x * lat, y, f.p.z + f.side.z * lat);
+    const rock = new THREE.Mesh(new THREE.ConeGeometry(r0, r0 * 1.8, 7), islM); rock.rotation.x = Math.PI; rock.position.y = -r0 * 0.9; g.add(rock);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0 * 0.95, 0.8, 7), grassM); g.add(top);
+    if (rnd() < 0.6) sakura(g, 0.4, 0.6 + rnd() * 0.5); else { pine(g, 0, 0.4, 0, 0.8); pine(g, r0 * 0.4, 0.4, r0 * 0.3, 0.6); }
+    scene.add(g);
+  }
+  for (let s0 = L * 0.8; s0 < L - 20; s0 += 16 + rnd() * 14){
+    for (const sg of [-1, 1]){ if (rnd() < 0.35) continue;
+      const f = frameAt(s0), lat = sg * (8 + rnd() * 30), r0 = 3 + rnd() * 6, g = new THREE.Group();
+      g.position.set(f.p.x + f.side.x * lat, -0.2, f.p.z + f.side.z * lat);
+      const isl = new THREE.Mesh(new THREE.CylinderGeometry(r0 * 0.8, r0, 1.2, 7), grassM); g.add(isl);
+      const n = 1 + Math.floor(rnd() * 4); for (let k = 0; k < n; k++) pine(g, (rnd() - 0.5) * r0, 0.6, (rnd() - 0.5) * r0, 0.7 + rnd() * 0.6);
+      scene.add(g); }
+  }
+  // 峡谷の中の小さな針葉樹 (崖の上の縁に生やす)
+  for (let s0 = L * 0.08; s0 < L * 0.6; s0 += 9){
+    const f = frameAt(s0), w = canyonW(s0), sg = rnd() < 0.5 ? -1 : 1, g = new THREE.Group();
+    g.position.set(f.p.x + f.side.x * (w + 6) * sg, 30 + rnd() * 6, f.p.z + f.side.z * (w + 6) * sg); pine(g, 0, 0, 0, 1.2 + rnd() * 0.8); scene.add(g);
+  }
+}
+let flyProxT = 0, flyCloseT = 0;
 function flyUpdate(r, dt, pitch){
   if (state !== 'race') return;
   if (pitch === null){ // ライバル: 次の輪の高さを狙う (性格で少しずらす)。高架の手前では下をくぐる
@@ -3149,6 +3265,10 @@ function flyUpdate(r, dt, pitch){
     const prox = r.alt < 3.2;
     if (prox){ player.speed += 9 * dt; flyProxT += dt; if (flyProxT > 1.2){ flyProxT = 0; pkTrick('prox', true); } } else flyProxT = 0;
     if (r.roll > 0){ r.roll = Math.max(0, r.roll - dt * 1.8); if (r.roll === 0) player.speed += 3; }
+    if (CANYON){ // v0.80 崖すれすれ: 岩壁まで 2.8m 未満で加速、続けると CLOSE CALL
+      const gap = canyonW(r.s) - Math.abs(r.lat);
+      if (gap < 2.8){ player.speed += 8 * dt; flyCloseT += dt; if (flyCloseT > 0.9){ flyCloseT = 0; pkTrick('close', true); } } else flyCloseT = Math.max(0, flyCloseT - dt);
+    }
   }
   // 輪と高架
   for (const q of RINGS){ if (q.hit[r.key] || r.s < q.s || r.s > q.s + 6) continue; q.hit[r.key] = true;
@@ -3156,7 +3276,7 @@ function flyUpdate(r, dt, pitch){
       if (r === player){ pkTrick('ring', true); boostPunch = 1; itemGetSound && itemGetSound(); PKFX.burst(r); } } }
   for (const q of UNDERS){ if (q.hit[r.key] || Math.abs(r.s - q.s) > 2.5) continue; q.hit[r.key] = true;
     if (r.alt > q.h - 1.6 && r.alt < q.h + 1.8){ r.speed *= 0.45; r.alt = q.h + 2.4; if (r === player){ crashSound(1); hitFlashT = 0.5; pkPop('CRASH', '#ff4f8a'); pkBreak(); } }
-    else if (r.alt < q.h - 1.6 && r === player) pkTrick('under', true); }
+    else if (r.alt < q.h - 1.6 && r === player) pkTrick(CANYON ? 'arch' : 'under', true); }
 }
 // v0.77 追い抜きの大帯 (GODSPEED の PASSED ○○ を参考)。点数は演出用に +300
 let sndPass = 0;
@@ -3272,7 +3392,7 @@ function pkPop(text, col){
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
 }
 if (FOOT){
-  document.body.classList.add('foot'); if (BLADE) document.body.classList.add('blade');
+  document.body.classList.add('foot'); if (BLADE) document.body.classList.add('blade'); if (CANYON) document.body.classList.add('canyon');
   document.getElementById('btnBoost').textContent = 'ACTION';
   const M = c => new THREE.MeshLambertMaterial({ color: c });
   const zoneOf = s0 => {
@@ -3282,8 +3402,8 @@ if (FOOT){
     return 'street';
   };
   // 地面
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(COURSE_BOX.w + 1400, COURSE_BOX.d + 1400), M(0x10162a));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(COURSE_BOX.cx, -0.08, COURSE_BOX.cz); scene.add(ground);
+  if (!CANYON){ const ground = new THREE.Mesh(new THREE.PlaneGeometry(COURSE_BOX.w + 1400, COURSE_BOX.d + 1400), M(0x10162a));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(COURSE_BOX.cx, -0.08, COURSE_BOX.cz); scene.add(ground); }
   // 床 (区間ごとの材質)。屋上の切れ目 (gap) には床を張らない
   const gaps = [];
   { const r0 = ZS.roof[0] + 40, r1 = ZS.roof[1] - 20;
@@ -3300,7 +3420,7 @@ if (FOOT){
     floorRuns.push(cur); }
   const frameS = s0 => s0 < 0 ? (() => { const f = frameAt(0); return { p: f.p.clone().addScaledVector(f.t, s0), t: f.t, side: f.side }; })() : frameAt(s0);
   for (const run of floorRuns){
-    if (run.z === 'gap') continue;
+    if (run.z === 'gap' || CANYON) continue;
     const n = Math.max(1, Math.round((run.b - run.a) / 2) + 1);
     const at = i => { const s0 = run.a + (run.b - run.a) * i / (n - 1 || 1); const f = frameS(s0); return { x: f.p.x, z: f.p.z, sx: f.side.x, sz: f.side.z, yy: ySurf(s0) + 0.01 }; };
     scene.add(new THREE.Mesh(ribbonGeo(at, n - 1, 9.4), FLOOR[run.z]));
@@ -3318,7 +3438,7 @@ if (FOOT){
     const cols = ['rgba(255,79,216,0.8)', 'rgba(69,227,255,0.8)', 'rgba(255,190,90,0.7)'];
     const mats = cols.map(c => new THREE.MeshBasicMaterial({ map: mkTex(c), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, fog: true }));
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let s0 = 6; s0 < L - 6; s0 += 7){
+    for (let s0 = 6; s0 < L - 6 && !CANYON; s0 += 7){
       const z = zoneOf(s0); if ((z !== 'street' && z !== 'alley') || inGap(s0)) continue;
       const f = frameAt(s0), lat = (rnd() - 0.5) * 14, sz = 1.6 + rnd() * 3.2, tall = rnd() < 0.45;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(tall ? sz * 0.55 : sz, tall ? sz * 2.6 : sz * 0.8), mats[Math.floor(rnd() * 3)]);
@@ -3408,7 +3528,7 @@ if (FOOT){
   }
   // 道・路地の街灯 (発光する灯具のみ)
   { const headM = hdr(new THREE.MeshBasicMaterial({ color: 0xffd9a0 }), 2.4), poleM = M(0x3a4152);
-    for (let s0 = 10; s0 < L - 5; s0 += 28){ const z = zoneOf(s0); if (z !== 'street') continue; const f = frameAt(s0), sg = (Math.floor(s0 / 28) % 2) ? 1 : -1;
+    for (let s0 = 10; s0 < L - 5 && !CANYON; s0 += 28){ const z = zoneOf(s0); if (z !== 'street') continue; const f = frameAt(s0), sg = (Math.floor(s0 / 28) % 2) ? 1 : -1;
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 5.6, 6), poleM); pole.position.set(f.p.x + f.side.x * 10.4 * sg, 2.8, f.p.z + f.side.z * 10.4 * sg); scene.add(pole);
       const hd = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), headM); hd.position.set(f.p.x + f.side.x * 9.6 * sg, 5.55, f.p.z + f.side.z * 9.6 * sg); scene.add(hd);
       const pool = new THREE.Mesh(new THREE.CircleGeometry(3.1, 20), new THREE.MeshBasicMaterial({ color: 0xffc37a, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false })); pool.rotation.x = -Math.PI / 2; pool.position.set(hd.position.x, 0.03, hd.position.z); scene.add(pool); }
@@ -3579,7 +3699,7 @@ let pkPrevBtn = false;
 /* v0.49 案1: 技の名前とスコア。障害を越えるたびに技名を出し、連続回数で倍率と最高速が上がる。
    4 秒越えないか、つまずく・落ちると連続が切れる (点数は残る) */
 const PK = { combo: 0, comboT: 0, score: 0, best: 0, tricks: 0, ringT: 0 };
-const PK_NAME = { roll: 'BARREL ROLL', ring: 'RING', under: 'UNDERPASS', prox: 'PROXIMITY', low: 'VAULT', high: 'SLIDE', gap: 'LEAP', rail: 'GRIND', roof: 'ROOF RIDE', hang: 'HANG ON', downhill: 'DOWNHILL', tower: 'TOWER RUN', loop: 'LOOP', spiral: 'SPIRAL' };
+const PK_NAME = { arch: 'UNDER THE ARCH', close: 'CLOSE CALL', roll: 'BARREL ROLL', ring: 'RING', under: 'UNDERPASS', prox: 'PROXIMITY', low: 'VAULT', high: 'SLIDE', gap: 'LEAP', rail: 'GRIND', roof: 'ROOF RIDE', hang: 'HANG ON', downhill: 'DOWNHILL', tower: 'TOWER RUN', loop: 'LOOP', spiral: 'SPIRAL' };
 const PK_COMBO_T = 4;
 function pkMult(){ return Math.min(5, 1 + Math.floor(PK.combo / 2)); }
 function pkTrick(kind, clean){
@@ -3609,6 +3729,7 @@ function pkUi(){
 const PK_ZONES = [['office', 'OFFICE', 'オフィス・フロア'], ['up', 'STAIRS', '非常階段をのぼれ'], ['roof', 'ROOFTOP', '屋上の切れ目を跳べ'], ['down', 'DESCENT', 'ビルを降りる'], ['alley', 'ALLEY', '路地を抜けろ']];
 let pkZonePrev = '';
 // v0.79 コース6 の区間
+const CANYON_ZONES = [['c1', 'SUMMIT', '雪山の頂から飛び出せ', 0], ['c2', 'CLIFF EDGE', '断崖すれすれを抜けろ', 0.07], ['c3', 'WATERFALL', '滝の峡谷を抜けろ', 0.30], ['c4', 'HELMET CAM', '岩壁の横を頭の視点で', 0.45], ['c5', 'FLOAT ISLES', '浮島と桜の間を飛べ', 0.60], ['c6', 'LAKE SKIM', '湖面すれすれでゴールへ', 0.80]].map(z => [z[0], z[1], z[2], Math.round(z[3] * L)]);
 const FLY_ZONES = [['f1', 'LAUNCH', '屋上から飛び出せ', 0], ['f2', 'CANYON', 'ビルの谷間をすり抜けろ', 300], ['f3', 'UNDERPASS', '高架の下をくぐれ', 900], ['f4', 'SKYLINE', '輪をくぐって加速', 1500], ['f5', 'FINAL DIVE', 'ゴールへ急降下', 2400]];
 // v0.77 ブレード (コース5) の区間: [キー, 区間名, 日本語, 開始距離]
 const BLADE_ZONES = [['b1', 'NEON STRIP', 'ネオン通りを抜けろ', 0], ['bh', 'HANG ON', '体を傾けて曲がれ', 560], ['b2', 'LOOP', '縦に一回転', 1000], ['b3', 'MIDTOWN', '街なかを駆けろ', 1200], ['b4', 'SPIRAL', 'らせんを登れ', 1820], ['bd', 'DOWNHILL', '頂上から一気に下れ', 2290], ['bt', 'TOWER', '塔を回れ', 2670], ['b5', 'FINAL DASH', 'ゴールへ', 2790]];
@@ -3618,7 +3739,7 @@ function pkHud(){
   $('pkGoalM').textContent = Math.round(rem);
   $('pkGoalBar').style.width = (100 * Math.min(1, Math.max(0, player.s / L))).toFixed(1) + '%';
   let z = '';
-  const ZL = FLY ? FLY_ZONES : BLADE ? BLADE_ZONES : PK_ZONES;
+  const ZL = CANYON ? CANYON_ZONES : FLY ? FLY_ZONES : BLADE ? BLADE_ZONES : PK_ZONES;
   if (BLADE || FLY){ for (const d of ZL) if (player.s >= d[3]) z = d[0]; }
   else for (const [k] of PK_ZONES) if (ZS[k] && player.s >= ZS[k][0] && player.s <= ZS[k][1]) z = k;
   if (z && z !== pkZonePrev){
@@ -4947,7 +5068,8 @@ function animate(){
     // HUD
     const rank = 1 + RACERS.filter(r => r !== player && (r.fin && !player.fin || r.s > player.s)).length;
     $('posNum').textContent = rank;
-    $('spdNum').textContent = Math.round(player.speed * (BLADE ? 1.6 : FOOT ? 1.25 : 3.6)); // v0.45: 走る速さの表示
+    $('spdNum').textContent = Math.round(player.speed * (BLADE ? 1.6 : FOOT ? 1.25 : 3.6));
+    if (CANYON){ const a = $('altNum'); if (a) a.textContent = Math.round(player.alt || 0); } // v0.80 高度 // v0.45: 走る速さの表示
     $('boostFill').style.width = boostGauge + '%';
     $('boostPct').textContent = Math.floor(boostGauge) + '%';
     $('boostGauge').classList.toggle('full', boostGauge >= 99.5);
@@ -5007,6 +5129,7 @@ function animate(){
   // 錨が北向き前提の固定オフセット (後方=+z / 注視=-z) だったため、横向きから戻る
   // 途中 (まだ西や斜めを向いている間) は狙いが北へ先行し、レイが画面外へ出た。
   // 錨は camLookS 地点の接線基準にする (北向き直線では従来と同一の位置になる)
+  let helmK = 0;
   const CB = FOOT ? 6.4 : 8.6, CH = FOOT ? 3.5 : 4.6; // v0.45: 徒歩は人の大きさに合わせてカメラを寄せる
   const chasePos = new THREE.Vector3(cp.x - ct.x * CB, CH + pgy, cp.z - ct.z * CB);
   // v0.28 追加検証で判明: デッキ後半 (下降〜並走〜合流) は本線より曲率がきつく、
@@ -5024,7 +5147,8 @@ function animate(){
   // v0.28 ユーザー指示 (北向きで必ず中心になることを優先): 横向きでもレイを画面中心に
   // 揃え、北向きとの中心位置のギャップをなくす (従来は前方 +4 の先読みで横向きだけ中心からずれていた)
   const sidePos = FOOT ? new THREE.Vector3(px, 3.4 + pgy, pz + 8.2) : new THREE.Vector3(px, 13.0 + pgy, pz + 24);
-  if (FOOT) chasePos.set(px - ptan.x * CB, CH + pgy, pz - ptan.z * CB); // v0.47: 徒歩はレイ本人の真後ろ (下の注記)
+  if (CANYON){ const sm = THREE.MathUtils.smoothstep, u = player.s / L; helmK = sm(u, 0.45, 0.47) * (1 - sm(u, 0.58, 0.60)); } // v0.80 ヘルメット視点の区間
+  if (FOOT) chasePos.set(px - ptan.x * CB * (1 - helmK * 0.62), CH * (1 - helmK * 0.5) + pgy, pz - ptan.z * CB * (1 - helmK * 0.62)); // v0.47: 徒歩はレイ本人の真後ろ (下の注記)
   // v0.50 案4: 屋上の切れ目を跳んでいる間は、カメラが上がって切れ目を見下ろし、少しスローになる
   if (FOOT){
     const over = state === 'race' && player.act && player.act.kind === 'jump' && (player.leap || OBST.some(o => o.kind === 'gap' && player.s > o.s - 1.5 && player.s < o.s + o.len + 0.5));
@@ -5446,6 +5570,19 @@ function animate(){
       if (dusk >= dawn){ SKY.sun.position.set(-700, 30 - 40 * (1 - dusk), -260); SKY.sun.material.opacity = dusk; }
       else { SKY.sun.position.set(330, -20 + 70 * dawn, -760); SKY.sun.material.opacity = dawn; }
       if (THEME.seaMat){ THEME.seaMat.uniforms.uT.value = time; THEME.seaMat.uniforms.uHor.value.copy(U.hor.value); THEME.seaMat.uniforms.uGlint.value.copy(U.glow.value); }
+    } else if (CANYON){
+      // v0.80 コース7: 朝の青空 → 湖に着く頃は金色の夕方
+      const base = COURSE.sky, f = THREE.MathUtils.smoothstep(prog, 0.55, 1.0);
+      U.top.value.setHex(base.top).lerp(_skyC.top.setHex(0x3a4aa0), f);
+      U.mid.value.setHex(base.mid).lerp(_skyC.mid.setHex(0xe0a0a0), f);
+      U.hor.value.setHex(base.hor).lerp(_skyC.hor.setHex(0xffb070), f);
+      U.glow.value.setHex(base.glow).lerp(_skyC.glow.setHex(0xffd890), f);
+      scene.fog.color.setHex(base.fog).lerp(_skyC.fog.setHex(0xd8a890), f);
+      scene.background.copy(scene.fog.color);
+      SKY.stars.material.opacity = 0; SKY.moon.visible = SKY.mGlow.visible = false;
+      if (CANYON_ENV.water) CANYON_ENV.water.uniforms.uT.value = time;
+      if (CANYON_ENV.fallTex) CANYON_ENV.fallTex.offset.y = (time * 1.6) % 1;
+      if (GOALPILLAR){ const gm = GOALPILLAR.material; gm.opacity = 0.55 + 0.2 * Math.sin(time * 2.4); GOALPILLAR.rotation.y += dt * 0.6; }
     } else if (COURSE.theme === 'parkour'){
       // v0.50 案5: 紫の夕闇 → 屋上のあと橙の夕焼けへ。路地に入る頃には空が燃える
       const base = COURSE.sky, f = THREE.MathUtils.smoothstep(prog, 0.28, 0.9);
