@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.86 (2026-12-25) -->
+<!-- VELOCITY LINE prototype v0.87 (2026-12-25) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -803,7 +803,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.86</div>
+  <div class="small">prototype v0.87</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -3303,17 +3303,19 @@ function trafficLat(lat0, s){
   if (lat0 > 5) return m - YIELD_R * w(s, SA + BSPAN * 0.62, SA + BSPAN * 0.70) * (1 - w(s, SB - 8, SB + 25));
   return m;
 }
+/* v0.87 同じ向きの車は追い抜かない: 前の車に近づいたら速さを合わせ、近すぎるときは少し遅くして車間を空ける。
+   v0.84 のショートカット出入口で寄せる車線は、寄せた先の車線も同じ車線とみなす */
 function trafficSpeed(v){
-  if (!COURSE.branch || v.dir < 0 || v.s < SA - 170 || v.s > SA + 90) return v.speed;
-  const lane = q => YIELD_TO[q.lat0] || q.lat0;
+  const branch = COURSE.branch && v.dir > 0 && v.s >= SA - 170 && v.s <= SA + 90;
+  const lane = q => (branch && YIELD_TO[q.lat0]) || q.lat0, span = VEH_END - 70;
   let k = 1;
   for (const o of VEHICLES){
-    if (o === v || o.dir < 0 || Math.abs(lane(o) - lane(v)) > 2.6) continue;
-    const d = o.s - v.s; if (d < 0 || d > 40) continue;
-    const gap = d - (o.len + v.len) * 0.5;
-    if (gap < 3) k = Math.min(k, 0.35); else if (gap < 12) k = Math.min(k, Math.max(0.35, Math.min(1, o.speed / v.speed * (0.8 + 0.2 * (gap - 3) / 9))));
+    if (o === v || o.dir !== v.dir || Math.abs(lane(o) - lane(v)) > (branch ? 2.6 : 1)) continue;
+    const d = (((o.s - v.s) * v.dir) % span + span) % span; if (d > 40) continue; // コースの端で折り返した先も前とみなす
+    const gap = d - (o.len + v.len) * 0.5, r = (o.cur === undefined ? o.speed : o.cur) / v.speed;
+    if (gap < 3) k = Math.min(k, r * 0.6); else if (gap < 14) k = Math.min(k, r * (0.85 + 0.15 * (gap - 3) / 11));
   }
-  return v.speed * k;
+  return (v.cur = v.speed * k);
 }
 function addVehicle(type, s, lat, speed, dir){
   dir = dir || 1;
@@ -4148,7 +4150,7 @@ if (FOOT){
         P.push([cylG(0.045, 0.038, 0.10, -1.12, top + 0.05, -0.20, 14), 0xd2552f], [cylG(0.038, 0.038, 0.004, -1.12, top + 0.101, -0.20, 14), 0x1a0d06]); { const h = new THREE.TorusGeometry(0.03, 0.008, 6, 12); h.translate(-1.17, top + 0.052, -0.20); P.push([h, 0xd2552f]); }
         P.push([cylG(0.10, 0.07, 0.14, 1.36, top + 0.07, 0.42, 12), 0xc9ced8]); for (let i = 0; i < 11; i++){ const a = i * 2.4, t = 0.35 + (i % 3) * 0.22, g = new THREE.ConeGeometry(0.035, 0.30, 4); g.scale(1, 1, 0.3); g.translate(0, 0.15, 0); g.rotateX(t); g.rotateY(a); g.translate(1.36, top + 0.12, 0.42); P.push([g, i % 2 ? 0x2f7d46 : 0x3f9a58]); } // 鉢植え
         P.push([rod([-1.38, top, 0.36], [-1.42, top + 0.26, 0.20], 0.012), LT], [rod([-1.42, top + 0.26, 0.20], [-1.18, top + 0.36, 0.06], 0.012), LT], [cylG(0.075, 0.08, 0.02, -1.38, top + 0.01, 0.36, 14), ST]); { const g = new THREE.CylinderGeometry(0.03, 0.075, 0.09, 14); g.rotateZ(-0.35); g.translate(-1.15, top + 0.34, 0.05); P.push([g, 0xd2552f]); const b = new THREE.CylinderGeometry(0.06, 0.06, 0.01, 12); b.rotateZ(-0.35); b.translate(-1.135, top + 0.297, 0.05); L.push([b, [2.2, 1.7, 1.0]]); }
-        const cx = -0.35, cz = -0.98, F = 0x2f5f86; // 椅子
+        const cx = -0.35, cz = -0.52, F = 0x2f5f86; // 椅子 (天板の下へ寄せる)
         P.push([rbox(0.52, 0.08, 0.50, cx, 0.44, cz, 0.03), F, FAB], [rod([cx, 0.10, cz], [cx, 0.41, cz], 0.028, 8), LT], [rod([cx, 0.44, cz - 0.24], [cx, 0.66, cz - 0.30], 0.02), ST]); { const b = rbox(0.48, 0.44, 0.07, 0, 0, 0, 0.03), p = b.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + p.getX(i) ** 2 * 0.7); b.rotateX(-0.14); b.translate(cx, 0.80, cz - 0.32); P.push([b, F, FAB]); }
         for (let i = 0; i < 5; i++){ const a = i * 1.2566 + 0.3, x = cx + Math.cos(a) * 0.27, z = cz + Math.sin(a) * 0.27; P.push([rod([cx, 0.11, cz], [x, 0.07, z], 0.02), ST], [cylG(0.03, 0.03, 0.05, x, 0.028, z, 8), 0x0c0d10]); }
         return { P, L, sh: [4.4, 3.0, -0.2], indoor: true, line: [bx(3.2, 0.055, 1.5, 0, top - 0.028, 0), bx(0.07, top - 0.06, 0.55, -1.46, top / 2 - 0.03, 0), bx(0.46, 0.62, 1.0, 1.10, 0.34, 0.05)] }; },
@@ -4166,11 +4168,11 @@ if (FOOT){
         lid(-0.58, 0); lid(0.58, 0.115); { const g = rod([-1.2, 0.90, 0.74], [1.2, 0.90, 0.74], 0.022, 8); P.push([g, 0x6d7480, GALV]); }
         const bag = (x, y, z, r, c, sx, sy) => { const g = new THREE.IcosahedronGeometry(r, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++){ const a = p.getX(i) / r, b = p.getY(i) / r, d = p.getZ(i) / r, w = 1 + 0.10 * Math.sin(a * 9 + d * 7) * Math.cos(b * 8 + a * 3) + 0.05 * Math.sin(d * 17 + b * 11), up = Math.max(0, b); p.setXYZ(i, a * r * w * sx * (1 - 0.45 * up * up), Math.max(-r * 0.72, b * r * w * sy + up * up * up * r * 0.25), d * r * w * (1 - 0.45 * up * up)); } g.translate(x, y, z); P.push([g, c, BAG]); const n = new THREE.ConeGeometry(r * 0.2, r * 0.32, 7); n.rotateX(Math.PI); n.translate(x, y + r * (sy + 0.32), z); P.push([n, c, BAG]); };
         bag(0.42, 0.84, -0.52, 0.17, 0x1b1d26, 1.35, 0.7); bag(0.86, 0.83, -0.50, 0.15, 0x2a2d3a, 1.2, 0.7);  // ふたの下からはみ出す袋
-        bag(-0.92, 0.25, -0.98, 0.34, 0x1b1d26, 1.05, 0.9); bag(-0.36, 0.20, -0.95, 0.27, 0x2a2d3a, 1.1, 0.9);
-        const card = (w, h, d, x, y, z, ry) => { P.push([move(bx(w, h, d, 0, 0, 0), ry, x, y, z), 0xa07a4c, PLAIN], [move(bx(w + 0.004, h * 0.12, 0.05, 0, h * 0.45, 0), ry, x, y, z), 0xc9b489]); }; card(0.52, 0.34, 0.40, 0.95, 0.17, -0.98, 0.3); card(0.36, 0.24, 0.30, 0.91, 0.46, -0.96, -0.2);
+        bag(-1.54, 0.25, -0.36, 0.32, 0x1b1d26, 1.0, 0.9); bag(-1.47, 0.20, 0.20, 0.25, 0x2a2d3a, 1.0, 0.9);
+        const card = (w, h, d, x, y, z, ry) => { P.push([move(bx(w, h, d, 0, 0, 0), ry, x, y, z), 0xa07a4c, PLAIN], [move(bx(w + 0.004, h * 0.12, 0.05, 0, h * 0.45, 0), ry, x, y, z), 0xc9b489]); }; card(0.52, 0.34, 0.40, 1.60, 0.17, -0.38, 1.35); card(0.36, 0.24, 0.30, 1.58, 0.46, -0.36, 1.75);
         for (let i = 0; i < 9; i++){ const g = ext([[0, 0], [0, 0.11], [0.0101, 0.11], [0.0101, 0]], 0.10, 0), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setX(k, p.getX(k) + (p.getY(k) - 0.055) * 0.9); g.rotateX(-0.23); g.translate(-0.83 + i * 0.205 + (i > 3 ? 0.02 : 0), 0.36, -0.648); P.push([g, 0xe0a92e]); } // 斜めの注意の縞
         P.push([(() => { const g = bx(0.30, 0.20, 0.012, 0, 0, 0); g.rotateX(-0.23); g.translate(-0.28, 0.585, -0.685); return g; })(), 0xd8dce4], [(() => { const g = bx(0.24, 0.035, 0.012, 0, 0.04, -0.004); g.rotateX(-0.23); g.translate(-0.28, 0.585, -0.685); return g; })(), 0xb3261e]);
-        return { P, L, sh: [4.0, 3.2, -0.15], line: [(() => { const g = bx(2.42, 0.07, 1.50, 0, 0, 0); g.rotateX(-0.077); g.translate(0, 0.86, -0.01); return g; })()], hull: [ext([[-0.58, 0.14], [-0.745, 0.79], [0.745, 0.905], [0.63, 0.14]], 2.39, 0)] }; },
+        return { P, L, sh: [4.6, 2.4, 0], line: [(() => { const g = bx(2.42, 0.07, 1.50, 0, 0, 0); g.rotateX(-0.077); g.translate(0, 0.86, -0.01); return g; })()], hull: [ext([[-0.58, 0.14], [-0.745, 0.79], [0.745, 0.905], [0.63, 0.14]], 2.39, 0)] }; },
       /* 屋上の給水塔: 帯板とびょうで締めた鋼の胴・浅い円すいの屋根・筋交いの脚・はしご・配管・赤い灯。胴の半径 1.6、高さ 1.7〜5.1 は従来と同じ */
       tank(){ const P = [], L = [], R = 1.6, y0 = 1.7, y1 = 5.1, S = 0x93a2b2, D = 0x4d5566;
         P.push([cylG(R, R, y1 - y0, 0, (y0 + y1) / 2, 0, 36), S, GALV]);
