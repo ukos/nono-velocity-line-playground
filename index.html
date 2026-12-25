@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>VELOCITY LINE — Chase the Wind</title>
-<!-- VELOCITY LINE prototype v0.84 (2026-12-25) -->
+<!-- VELOCITY LINE prototype v0.85 (2026-12-25) -->
 <meta name="description" content="縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEtklEQVR4nO1VTWxUVRT+zn33vXnt0OlrO1OwIKWABEgN4SciaiCogY0hKiQu1I1ujJKoCVEikZ8AGmPiv0FcSCIJC10IBvkxmIjlx5WxCZQShSKUju10mDczb/763r3Hxfw405q4IrrgrF7uOd/5zjn33e8QyRhup4nbmv0Owf+CQAIgAkAAVQ8ZYKB8yNU6uOqqGU35qGHL2ZiZxRSArrqNOqRurICqrXPVW0s6KWzyiGoFimoEMYO54qK/6+A6SK0y1XjOlUTMkyZTMw0wUXmG5UBqHMgULDMzE4iImDXq7qDSOLMmaFRuhetq5UmZAQKXsbULAxMzK+VnAZhWJNAsa6MgIgJBEGvNgBBCKUX1aNTl4golMxGBiMGsmVnpJqtt/qx1mzYs+nXgxDenBohkjAhaKygNBACDTDABE6HmVqWU1iwECSG0ZkGsmQEQkdZMBDCU1hxoEqYzbUZP5xLbap5mdZnh1On+g7kClQnIDjVHI13tbR12k3Htxu9mSL704nNv7/00nXUhAugJoAiEgACwAR+wCBGGT5AtYefu2W0qG6EgPJ77LZEdAvJAEdRBhqiMyDSlFnnDbHvvg73Hvz+2fOmyYrH0xJMPe54+c+5M5/SO5cuWXLhweeWKlWNx17ZDkfbma39cu3XLLRS8lnDs1Zdf2Pba+4vvtwcGrQXOg93dd1mmeeTbk27GLRPodNplHXTGpkvJzz6z6Wxf/+LeeXPmzF31wH3Xh4d273pj7rzusdHk4cNHn3p6vdY65WY2blxvWc2bn393+54tr+/c8uiGlbt2bL05Ek+7mVgsun3HnlwuTVTpAFIa+Vxu+OafgXIOHTqaSnqJZGI8Wfhs/5fz5i4cHBzOZPngwQPZbMnLBY7jfPzJvv379r/z1h7DbLl4pf/q1RtbXtl6/ueB9vb2S4M3T/1w7vCRk76vyDArlyyFVBNq7erH16xd98WBj7Zt29139kRv79KrQ5dmzuwZHRt1nGixkEq72VtJN5VKK586Z0S/+vrDnW9+btkymYxHIp3DwzdisWg0Fvup7/jpH09lcnmtNZGMEShkTCPQwkVLhuND7FNzKJz3PUvattHqtHRqn8JNEae1zXVTppSZfE5anM26JIRpCq2El8sHulCYSNu2KaXhFVMJ97oQkpkrfxEByveclp7u7tn9F3+Z6dw7q6M3HHICzqUKwx2dts+lpDuq2C9NFNKZVFdXV7FYGE8mFiy4Jz4Sl9LK5b1kYlwaYWYmYk1B+VlLAgClfDV/xrpVKx4p5IOH5mweiSeujJ29HO/LFEY1laIFxxCyNdIKkJAcBCXP86xQiMjIeUWtKRSyM9msEIYWpbJCUPVpkpBRU7T0tK1es+yx84PfjSfSML2R1EXQBBkshAEmFfgAwFXVNEwoHwCEAe2DJFhDSGHIRh0DM4hk1BIR22rKFse1CmAE0EoYNiCqAkHVhVGRCubKEViDatI/RanAzJpIxgDFWpOQgsprAAyuWzL1MEyR6/qdMckrmFVZTaUwwKAqiKtSyo3iPGnlUWMFBOi6RVJxVRYTg6sloBGDxiy1MFEXUDPR2BmjvA/qxjeV4x+N/z2kjvP22h2C/57gL0fmRtweYRtuAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -803,7 +803,7 @@ body.foot .ctl.boost { border-color: #45e3ff; color: #7cf4ff; box-shadow: 0 0 10
     </div>
     <button class="vl-btn" id="bgmToggleBtn">♪ BGM：オン</button>
   </div>
-  <div class="small">prototype v0.84</div>
+  <div class="small">prototype v0.85</div>
 </div>
 
 <div id="resultScreen" class="screen hidden">
@@ -2930,7 +2930,7 @@ const CAR2 = (() => {
       T.push([rot(new THREE.CylinderGeometry(0.06, 0.06, w + 0.03, 10)), CH]); }
   }
   const G = {};
-  const done = o => ({ paint: crease(join(o.paint.map(g => [g])), 32), glass: crease(o.glass, 28), trim: join(o.T), lamps: join(o.lamps), extra: o.extra ? join(o.extra) : null });
+  const done = o => ({ paint: crease(join(o.paint.map(g => [g])), 32), glass: crease(o.glass, 28), trim: join(o.T), lamps: join(o.lamps), extra: o.extra ? join(o.extra) : null, sil: o.sil ? join([[o.paint[0]], [o.sil]]) : o.paint[0] });
   const arcTo = (lamps, W) => (hw, h, y, z, cx, c, dir, bow, tilt = 0.10) => { // 車体の丸みに沿う帯
     const n = 7, P = [], I = []; for (let i = 0; i <= n; i++){ const x = cx + (i / n * 2 - 1) * hw, zz = z - dir * bow * Math.pow(x / W, 2); P.push(x, y - h / 2, zz, x, y + h / 2, zz - dir * h * tilt); if (i < n){ const a = i * 2; dir > 0 ? I.push(a, a + 2, a + 1, a + 1, a + 2, a + 3) : I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); lamps.push([g, c]); };
@@ -3002,7 +3002,7 @@ const CAR2 = (() => {
         L(0.13, 0.03, q * -0.27, y + 0.065); L(0.03, 0.15, q * -0.27, y); L(0.03, 0.15, q * -0.12, y); L(0.03, 0.15, q * -0.02, y); L(0.13, 0.03, q * -0.07, y + 0.065); L(0.10, 0.025, q * -0.07, y - 0.005); L(0.03, 0.175, q * 0.12, y, 0.6); L(0.03, 0.175, q * 0.12, y, -0.6); L(0.03, 0.15, q * 0.26, y); }
       for (const sd of [-1, 1]) for (let i = 0; i < 17; i++) for (const k of [0, 1]) if ((i + k) % 2 === 0){ const z = -1.05 + i * 0.125, y = 0.90 - k * 0.075; T.push([box(0.012, 0.075, 0.125, sd * (bodyX(y, z) + 0.002), y, z), K]); } // 市松の帯
     }
-    return done({ paint, glass, T, lamps });
+    return done({ paint, glass, T, lamps, sil: lean(ext(TOP, HW * 2 - 0.205, 0)) });
   }
   /* トラックとトレーラー: 丸みのある運転台・波板の荷台・むき出しの車台 */
   function truckGeo(type){
@@ -3105,9 +3105,12 @@ const CAR2 = (() => {
     S = S || { glass: finish({ color: 0x05070b, specular: 0x222222, shininess: 90 }, 0.22, 0.85), extra: finish({ color: 0x8f939c, vertexColors: true, specular: 0x1c1c1c, shininess: 30 }, 0.05, 0.38), trim: new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x222222, shininess: 24 }), lamps: new THREE.MeshBasicMaterial({ vertexColors: true }) };
     const zf = tr ? 5.45 : 2.6, k = type + color, pm = paints[k] || (paints[k] = finish({ color, specular: 0x3a3a3a, shininess: 60 }, 0.24, 0.75, p ? [...p.WZ, p.WR, p.ARCH] : [zf, zf, 0.52, 0.62]));
     for (const [a, b] of [[g.paint, pm], [g.glass, S.glass], [g.extra, S.extra], [g.trim, S.trim], [g.lamps, S.lamps]]) if (a){ const q = new THREE.Mesh(a, b); o.add(q); if (a === g.trim) o.userData.trim = q; }
+    o.userData.hull = () => { // 外形線 (パルクールとブレードの障害物用): 車体と屋根の外側を 3.5cm 膨らませた形
+      if (!g.hull){ const h = g.hull = crease(join([[g.sil], [g.glass]].concat(g.extra ? [[g.extra]] : [])), 179), p = h.attributes.position, n = h.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * 0.035, p.getY(i) + n.getY(i) * 0.035, p.getZ(i) + n.getZ(i) * 0.035); }
+      return g.hull; };
     return o;
   };
-  return Object.fromEntries(['sedan', 'taxi', 'compact', 'van', 'truck', 'trailer'].map(t => [t, make(t)]));
+  return Object.assign({ kit: { join, crease, box, ext, ENV } }, Object.fromEntries(['sedan', 'taxi', 'compact', 'van', 'truck', 'trailer'].map(t => [t, make(t)])));
 })();
 function buildCar(type, color){
   if (CAR2[type]) return CAR2[type](color); // 新しい形がある車種だけ切り替える
@@ -3915,7 +3918,14 @@ if (FOOT){
   // v0.50 ユーザー指摘 (暗いコースで障害が見えにくい): 障害物の輪郭に、種類ごとの色の蛍光ラインを走らせる。
   // 色は案内と同じ (黄=乗り越え / 水色=滑り込み / 赤橙=よける) で、白に寄せて明るくし、ブルームでにじませる
   const EDGE_COL = { low: 0xfff0a8, high: 0xa8f6ff, block: 0xffa88a }; let edgeCol = EDGE_COL.low; const _edgeM = {};
+  // v0.85 クルマは線を一番外側の輪郭だけにする: 少し膨らませた裏面を同じ色で描く (太さは画面上で一定)
+  const _hullM = {};
+  const hullMat = col => _hullM[col] || (_hullM[col] = (() => { const m = hdr(new THREE.MeshBasicMaterial({ color: col, side: THREE.BackSide, fog: false }), 1.55), px = { value: new THREE.Vector2(0.004, 0.008) };
+    m.onBeforeCompile = sh => { sh.uniforms.uPx = px; sh.vertexShader = 'uniform vec2 uPx;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec4 hN = projectionMatrix * vec4(normalMatrix * normal, 0.0); gl_Position.xy += normalize(hN.xy + 1e-5) * uPx * gl_Position.w;'); };
+    m.userData.fit = () => px.value.set(3.0 / innerWidth, 3.0 / innerHeight); return m; })());
   const glowEdges = (g, col) => { const key = col; const m = _edgeM[key] || (_edgeM[key] = hdr(new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.95, fog: false }), 1.7));
+    if (g.userData.hull){ const h = new THREE.Mesh(g.userData.hull(), hullMat(col)); h.onBeforeRender = h.material.userData.fit; g.add(h); if (!g.userData.lines) return; }
+    if (g.userData.lines){ g.add(new THREE.LineSegments(g.userData.lines, m)); return; } // 形を作り直した物は、主な面の縁だけに線を引く
     const add2 = []; g.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type !== 'PlaneGeometry' && o.geometry.type !== 'SphereGeometry') add2.push(o); });
     for (const o of add2){ const ls = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), m); o.add(ls); } };
   const place = (obj, s0, lat, yAdd) => { glowEdges(obj, edgeCol); const f = frameAt(s0); obj.position.set(f.p.x + f.side.x * lat, ySurf(s0) + (yAdd || 0), f.p.z + f.side.z * lat); obj.rotation.y = Math.atan2(f.t.x, f.t.z); scene.add(obj); return obj; };
@@ -3962,6 +3972,255 @@ if (FOOT){
   // v0.50 ユーザー指摘 (障害物が高すぎて乗り越えが突き抜ける): 乗り越える種類は高さを抑える (縦方向だけ縮める)
   const LOW_K = { desk: 0.62, partition: 0.6, fence: 0.55, bin: 0.65, dumpster: 0.65, ac: 0.75, block: 0.85 };
   for (const k in LOW_K){ const f = B[k]; B[k] = (...a) => { const g = f(...a); g.scale.y = LOW_K[k]; return g; }; }
+  /* ============ 障害物の作り直し ============
+     大きさ (当たり判定の横の範囲と、乗り越える高さ) は従来と同じ。部品は1つの形にまとめ、質感 (木・塗った鉄・さび・布など) は
+     頂点に持たせた種類の番号から描く。1個につき、本体・灯り・足元の影・輪郭線の描画だけで済ませる */
+  const OB2 = (() => {
+    const { join, crease, box: bx, ext, ENV } = CAR2.kit, V3 = THREE.Vector3;
+    const WOOD = 1, STEEL = 2, GALV = 3, FAB = 4, PLAIN = 0, CONC = 5, BAG = 6, PLANK = 8;
+    const col = h => new THREE.Color(h).toArray();
+    const cylG = (r0, r1, h, x, y, z, n = 14) => { const g = new THREE.CylinderGeometry(r0, r1, h, n); g.translate(x, y, z); return g; };
+    const rod = (a, b, r, n = 6) => { const A = new V3(...a), D = new V3(...b).sub(A), g = new THREE.CylinderGeometry(r, r, D.length(), n); g.translate(0, D.length() / 2, 0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), D.normalize())); g.translate(A.x, A.y, A.z); return g; };
+    const rbox = (w, h, d, x, y, z, b = 0.02) => { const g = ext([[-d / 2 + b, -h / 2 + b], [-d / 2 + b, h / 2 - b], [d / 2 - b, h / 2 - b], [d / 2 - b, -h / 2 + b]], w, b); g.translate(x, y, z); return g; }; // 角を落とした箱
+    const move = (g, ry, x, y, z) => { g.rotateY(ry); g.translate(x, y, z); return g; };
+    // parts = [形, 色, 質感の番号]。折り目のゆるい所だけ法線をならして1つにまとめる
+    function pack(parts, deg = 35){
+      const g = crease(join(parts.map(([a, c]) => [a, c === undefined ? 0xffffff : c])), deg), k = [];
+      for (const [a, , m] of parts){ const n = a.index ? a.index.count : a.attributes.position.count; for (let i = 0; i < n; i++) k.push(m || 0); }
+      g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 1)); return g;
+    }
+    const mats = {};
+    const mat = indoor => mats[indoor] || (mats[indoor] = (() => {
+      const m = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x2a2a2a, shininess: 36 });
+      m.onBeforeCompile = sh => {
+        Object.assign(sh.uniforms, ENV);
+        sh.vertexShader = 'attribute float aK; varying float vK; varying vec3 cW, cN, cL, cM, cA; varying float cD;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+          vK = aK; cW = (modelMatrix * vec4(position, 1.0)).xyz; cN = mat3(modelMatrix) * objectNormal; cL = position; cM = objectNormal;
+          cA = normalize(vec3(modelMatrix[2].x, 0.0, modelMatrix[2].z)); cD = dot(modelMatrix[3].xyz, cA);`);
+        sh.fragmentShader = `uniform vec3 eTop, eHor, eGnd, eGlow, eNeon; varying float vK; varying vec3 cW, cN, cL, cM, cA; varying float cD; float oRef;
+          float oh(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+          float on(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(mix(oh(i), oh(i + vec3(1,0,0)), f.x), mix(oh(i + vec3(0,1,0)), oh(i + vec3(1,1,0)), f.x), f.y), mix(mix(oh(i + vec3(0,0,1)), oh(i + vec3(1,0,1)), f.x), mix(oh(i + vec3(0,1,1)), oh(i + vec3(1,1,1)), f.x), f.y), f.z); }
+          bool isK(float k){ return abs(vK - k) < 0.5; }\n` + sh.fragmentShader
+          .replace('#include <color_fragment>', `#include <color_fragment>
+          { vec3 p = cL; vec3 c = diffuseColor.rgb; oRef = 0.5; float g = on(p * 2.3) * 0.6 + on(p * 7.0) * 0.4;
+            if (isK(1.0)){ float ring = on(vec3(p.x * 1.1, p.y * 9.0, p.z * 13.0)) + 0.35 * on(vec3(p.x * 5.0, p.y * 40.0, p.z * 60.0)); c *= 0.62 + 0.55 * ring; oRef = 0.55; }                      // 木目は横へ走る
+            else if (isK(2.0)){ float low = 1.0 - smoothstep(0.10, 0.55, p.y), ru = smoothstep(0.60 - 0.22 * low, 0.74 - 0.18 * low, g + 0.12 * on(p * 22.0));                              // 塗った鉄: 下ほどさびる
+              float st = on(vec3(p.x * 14.0, p.y * 0.7, p.z * 14.0)); c *= 0.72 + 0.34 * g + 0.16 * st; c = mix(c, vec3(0.115, 0.042, 0.016) * (0.6 + 0.9 * on(p * 18.0)), ru * 0.85); oRef = mix(0.95, 0.08, ru); }
+            else if (isK(3.0)){ float st = on(vec3(p.x * 9.0, p.y * 0.55, p.z * 9.0)); c *= 0.66 + 0.30 * g + 0.30 * st; c = mix(c, c * vec3(0.55, 0.42, 0.34), smoothstep(0.62, 0.85, st) * 0.6); oRef = 0.9; } // 亜鉛めっき: 雨だれ
+            else if (isK(4.0)){ c *= 0.75 + 0.25 * sin(p.x * 260.0) * sin(p.y * 260.0 + p.z * 260.0) + 0.2 * g; oRef = 0.10; }
+            else if (isK(5.0)){ float st = on(vec3(p.x * 6.0, p.y * 0.5, p.z * 6.0)); c *= 0.62 + 0.36 * g + 0.10 * on(p * 26.0) + 0.16 * st; c *= 1.0 - 0.35 * smoothstep(0.66, 0.86, st) * step(abs(cM.y), 0.6); c *= 1.0 - 0.5 * step(0.90, on(p * 13.0)); oRef = 0.12; }   // コンクリート: むら・雨だれ・気泡
+            else if (isK(8.0)){ float ring = on(vec3(p.x * 13.0, p.y * 1.1, p.z * 13.0)) + 0.35 * on(vec3(p.x * 60.0, p.y * 5.0, p.z * 60.0)); c *= 0.55 + 0.62 * ring; oRef = 0.15; } // 縦張りの板
+            else if (isK(6.0)){ c *= 0.6 + 0.8 * g; oRef = 1.25; }
+            else c *= 0.86 + 0.22 * g;
+            c *= 0.55 + 0.45 * smoothstep(0.0, 0.40, p.y);   // 足元は暗く
+            diffuseColor.rgb = c; }`)
+          .replace('#include <opaque_fragment>', `
+          { vec3 n = normalize(cN), v = normalize(cW - cameraPosition), r = reflect(v, n); float fz = pow(1.0 - clamp(dot(-v, n), 0.0, 1.0), 3.0);
+            vec3 sd = vec3(cA.z, 0.0, -cA.x); float ra = dot(r, cA), rs = dot(r, sd); vec3 en;
+            ${indoor ? `
+            en = mix(vec3(0.020, 0.026, 0.055), vec3(0.16, 0.19, 0.27), smoothstep(-0.2, 0.5, r.y));
+            if (r.y > 0.05){ float t = (6.3 - cL.y) / r.y, q = mod(cD + cL.z + ra * t, 7.0) - 3.5, x = cL.x + rs * t; x = abs(mod(x + 2.5, 5.0) - 2.5); en += vec3(0.85, 0.92, 1.0) * exp(-q * q * 2.2 - x * x * 0.55) * 1.5; } // 天井灯
+            float up = max(0.0, n.y); outgoingLight += diffuseColor.rgb * (0.20 + 0.75 * up);` : `
+            en = mix(eGnd, eHor, smoothstep(-0.10, 0.06, r.y)); en = mix(en, eTop, smoothstep(0.10, 0.7, r.y));
+            float al = cD + cL.z + ra / max(abs(rs), 0.12) * 14.0, wn = sin(al * 0.55) * sin(al * 0.21 + 1.7);
+            en += mix(vec3(1.0, 0.62, 0.30), mix(eGlow, vec3(0.35, 0.65, 1.0), step(0.0, sin(al * 0.13))), 0.55) * smoothstep(0.02, 0.10, r.y) * (1.0 - smoothstep(0.22, 0.50, r.y)) * smoothstep(0.05, 0.6, wn) * 0.55;
+            // 街明かりの回り込み: 横からの窓の光と、上からの空の明るさ
+            outgoingLight += diffuseColor.rgb * (vec3(0.95, 0.66, 0.40) * 0.55 * pow(abs(dot(n, sd)), 1.5) + vec3(0.45, 0.52, 0.95) * 0.42 * max(0.0, n.y) + vec3(0.30, 0.34, 0.62) * 0.42);`}
+            outgoingLight = mix(outgoingLight, en, clamp(mix(0.07, 0.55, fz) * oRef, 0.0, 1.0)); outgoingLight = min(outgoingLight, vec3(0.80)); }
+          #include <opaque_fragment>`);
+      };
+      m.customProgramCacheKey = () => 'ob2' + !!indoor; return m; })());
+    const lampM = new THREE.MeshBasicMaterial({ vertexColors: true });
+    const shT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.55, 'rgba(0,0,0,0.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+    const shM = new THREE.MeshBasicMaterial({ map: shT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    const DEF = {
+      /* 事務机: 天板・脚・袖の引き出し・画面2枚 (走者のほうを向く)・椅子・小物。天板の高さ 0.71 は従来の見た目と同じ */
+      desk(){ const P = [], L = [], ST = 0x2b303c, LT = 0x9aa3b5, top = 0.74;
+        P.push([rbox(3.2, 0.055, 1.5, 0, top - 0.028, 0, 0.014), 0x9a6c42, WOOD], [rbox(3.1, 0.05, 0.06, 0, top - 0.09, -0.66, 0.01), ST], [rbox(3.1, 0.05, 0.06, 0, top - 0.09, 0.66, 0.01), ST]);
+        for (const x of [-1.46, 1.46]) P.push([rbox(0.07, 0.045, 1.36, x, 0.03, 0, 0.012), ST], [rbox(0.06, top - 0.1, 0.09, x, top / 2 - 0.03, 0.22, 0.012), ST], [rbox(0.06, top - 0.1, 0.09, x, top / 2 - 0.03, -0.22, 0.012), ST]);
+        P.push([rbox(2.0, 0.34, 0.03, -0.42, 0.47, 0.60, 0.008), 0x59637a], [rbox(2.7, 0.05, 0.16, 0, 0.60, 0.42, 0.01), ST]); // 目隠し板・配線受け
+        P.push([rbox(0.46, 0.56, 1.0, 1.10, 0.36, 0.05, 0.015), 0xa9b0bf]); // 袖の引き出し
+        for (let i = 0; i < 3; i++) P.push([rbox(0.42, i === 2 ? 0.22 : 0.14, 0.03, 1.10, [0.575, 0.42, 0.215][i], -0.465, 0.008), 0xbcc3d0], [bx(0.16, 0.018, 0.03, 1.10, [0.61, 0.455, 0.29][i], -0.49), ST]);
+        const mon = (w, h, x, z, ry, code) => { const M4 = g => move(g, ry, x, 0, z), cy = top + 0.13 + h / 2;
+          P.push([M4(rbox(w, h, 0.045, 0, cy, 0, 0.012)), 0x14161d], [M4(rbox(w * 0.55, h * 0.5, 0.05, 0, cy, 0.035, 0.015)), 0x1c1f28], [M4(rbox(0.07, 0.24, 0.03, 0, top + 0.12, 0.05, 0.008)), LT], [M4(rbox(0.30, 0.018, 0.22, 0, top + 0.01, 0.03, 0.006)), LT]);
+          L.push([M4(bx(w - 0.05, h - 0.05, 0.004, 0, cy, -0.0235)), code ? [0.016, 0.030, 0.062] : [0.045, 0.16, 0.34]]);
+          const q = (a, b, u, v, c) => L.push([M4(bx(a, b, 0.004, u, cy + v, -0.027)), c]);
+          if (code){ let sd = 5; const rd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 9; i++){ let u = w / 2 - 0.09 - (i % 4 ? 0.05 * (i % 3) : 0); for (let k = 0; k < 2 + rd() * 2; k++){ const a = 0.06 + rd() * 0.16; if (u - a < -w / 2 + 0.05) break; q(a, 0.016, u - a / 2, h / 2 - 0.065 - i * 0.037, [[0.25, 0.85, 1.2], [1.1, 0.45, 0.95], [0.5, 1.1, 0.55], [0.75, 0.8, 0.95]][Math.floor(rd() * 4)]); u -= a + 0.025; } } }
+          else { for (let i = 0; i < 7; i++) q(0.045, 0.05 + 0.03 * ((i * 5) % 7), 0.2 - i * 0.065, -h / 2 + 0.09 + 0.015 * ((i * 5) % 7), [0.3, 0.95, 1.25]); q(w * 0.8, 0.03, 0, h / 2 - 0.06, [0.5, 0.8, 1.1]); q(0.16, 0.12, 0.15, 0.06, [1.15, 0.5, 0.2]); } };
+        mon(0.92, 0.40, -0.42, 0.34, 0.10, true); mon(0.70, 0.40, 0.45, 0.30, -0.24, false);
+        P.push([rbox(0.62, 0.022, 0.20, -0.40, top + 0.012, -0.22, 0.006), 0x23262f]); for (let r = 0; r < 4; r++) for (let k = 0; k < 11; k++) P.push([bx(0.042, 0.012, 0.034, -0.66 + k * 0.052, top + 0.027, -0.29 + r * 0.046), k === 0 && r === 3 ? 0xd2552f : 0x6b7386]);
+        P.push([rbox(0.07, 0.03, 0.11, 0.05, top + 0.015, -0.22, 0.01), 0x23262f], [rbox(0.24, 0.03, 0.34, 0.98, top + 0.015, -0.05, 0.004), 0xd9dbe0], [move(rbox(0.22, 0.012, 0.31, 0, 0, 0, 0.003), 0.22, 0.99, top + 0.037, -0.06), 0xe8e6da]);
+        P.push([cylG(0.045, 0.038, 0.10, -1.12, top + 0.05, -0.20, 14), 0xd2552f], [cylG(0.038, 0.038, 0.004, -1.12, top + 0.101, -0.20, 14), 0x1a0d06]); { const h = new THREE.TorusGeometry(0.03, 0.008, 6, 12); h.translate(-1.17, top + 0.052, -0.20); P.push([h, 0xd2552f]); }
+        P.push([cylG(0.10, 0.07, 0.14, 1.36, top + 0.07, 0.42, 12), 0xc9ced8]); for (let i = 0; i < 11; i++){ const a = i * 2.4, t = 0.35 + (i % 3) * 0.22, g = new THREE.ConeGeometry(0.035, 0.30, 4); g.scale(1, 1, 0.3); g.translate(0, 0.15, 0); g.rotateX(t); g.rotateY(a); g.translate(1.36, top + 0.12, 0.42); P.push([g, i % 2 ? 0x2f7d46 : 0x3f9a58]); } // 鉢植え
+        P.push([rod([-1.38, top, 0.36], [-1.42, top + 0.26, 0.20], 0.012), LT], [rod([-1.42, top + 0.26, 0.20], [-1.18, top + 0.36, 0.06], 0.012), LT], [cylG(0.075, 0.08, 0.02, -1.38, top + 0.01, 0.36, 14), ST]); { const g = new THREE.CylinderGeometry(0.03, 0.075, 0.09, 14); g.rotateZ(-0.35); g.translate(-1.15, top + 0.34, 0.05); P.push([g, 0xd2552f]); const b = new THREE.CylinderGeometry(0.06, 0.06, 0.01, 12); b.rotateZ(-0.35); b.translate(-1.135, top + 0.297, 0.05); L.push([b, [2.2, 1.7, 1.0]]); }
+        const cx = -0.35, cz = -0.98, F = 0x2f5f86; // 椅子
+        P.push([rbox(0.52, 0.08, 0.50, cx, 0.44, cz, 0.03), F, FAB], [rod([cx, 0.10, cz], [cx, 0.41, cz], 0.028, 8), LT], [rod([cx, 0.44, cz - 0.24], [cx, 0.66, cz - 0.30], 0.02), ST]); { const b = rbox(0.48, 0.44, 0.07, 0, 0, 0, 0.03), p = b.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + p.getX(i) ** 2 * 0.7); b.rotateX(-0.14); b.translate(cx, 0.80, cz - 0.32); P.push([b, F, FAB]); }
+        for (let i = 0; i < 5; i++){ const a = i * 1.2566 + 0.3, x = cx + Math.cos(a) * 0.27, z = cz + Math.sin(a) * 0.27; P.push([rod([cx, 0.11, cz], [x, 0.07, z], 0.02), ST], [cylG(0.03, 0.03, 0.05, x, 0.028, z, 8), 0x0c0d10]); }
+        return { P, L, sh: [4.4, 3.0, -0.2], indoor: true, line: [bx(3.2, 0.055, 1.5, 0, top - 0.028, 0), bx(0.07, top - 0.06, 0.55, -1.46, top / 2 - 0.03, 0), bx(0.46, 0.62, 1.0, 1.10, 0.34, 0.05)] }; },
+      /* 大型ゴミ箱: 前が斜めの鉄の箱・縦の補強・ふた2枚 (片方は袋で浮いている)・横の差し込み口・車輪。上端 0.975 は従来と同じ */
+      dumpster(){ const P = [], L = [], C = 0x2f6ea6, D = 0x1d4467, K = 0x15171d;
+        const prof = [[-0.56, 0.16], [-0.70, 0.76], [0.70, 0.88], [0.62, 0.16]];
+        P.push([ext(prof, 2.26, 0.02), C, STEEL]);
+        for (const x of [-1.12, -0.56, 0, 0.56, 1.12]){ const f = (z0, y0, z1, y1) => { const a = Math.atan2(z1 - z0, y1 - y0), g = rbox(0.09, Math.hypot(z1 - z0, y1 - y0), 0.06, 0, 0, 0, 0.012); g.rotateX(a); g.translate(x, (y0 + y1) / 2, (z0 + z1) / 2); P.push([g, D, STEEL]); }; f(-0.585, 0.17, -0.725, 0.74); f(0.645, 0.17, 0.725, 0.84); }
+        P.push([rbox(2.40, 0.08, 0.08, 0, 0.75, -0.72, 0.015), D, STEEL], [rbox(2.40, 0.08, 0.08, 0, 0.86, 0.72, 0.015), D, STEEL], [rbox(2.36, 0.07, 1.16, 0, 0.17, 0.03, 0.015), D, STEEL]);
+        for (const s of [-1, 1]){ const g = rbox(0.07, 0.07, 1.46, 0, 0, 0, 0.012); g.rotateX(-0.077); g.translate(s * 1.17, 0.81, 0); P.push([g, D, STEEL], [rbox(0.16, 0.20, 0.84, s * 1.21, 0.52, 0.02, 0.02), D, STEEL], [rbox(0.10, 0.13, 0.85, s * 1.215, 0.52, 0.02, 0.005), 0x05060a]);
+          for (const z of [-0.42, 0.46]){ const w = cylG(0.085, 0.085, 0.07, 0, 0, 0, 12); w.rotateZ(Math.PI / 2); w.translate(s * 0.95, 0.087, z); P.push([w, 0x08090b], [rbox(0.12, 0.05, 0.12, s * 0.95, 0.15, z, 0.01), 0x6d7480, GALV]); } }
+        const lid = (x, open) => { const G2 = []; G2.push([rbox(1.12, 0.035, 1.46, 0, 0, -0.73, 0.012), 0x23262e], [rbox(1.12, 0.07, 0.04, 0, -0.02, -1.45, 0.012), 0x23262e]); for (let i = -2; i <= 2; i++) G2.push([rbox(0.06, 0.03, 1.26, i * 0.21, 0.025, -0.73, 0.01), 0x30343e]); G2.push([rbox(0.30, 0.04, 0.05, 0, 0.0, -1.47, 0.012), 0x6d7480]);
+          for (const [g, c] of G2){ g.rotateX(-0.077 + open); g.translate(x, 0.90, 0.72); P.push([g, c]); } };
+        { const g = rbox(2.2, 0.03, 1.36, 0, 0, 0, 0.005); g.rotateX(-0.085); g.translate(0, 0.845, 0); P.push([g, 0x07080c]); } // ふたの隙間から見える中の暗がり
+        lid(-0.58, 0); lid(0.58, 0.115); { const g = rod([-1.2, 0.90, 0.74], [1.2, 0.90, 0.74], 0.022, 8); P.push([g, 0x6d7480, GALV]); }
+        const bag = (x, y, z, r, c, sx, sy) => { const g = new THREE.IcosahedronGeometry(r, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++){ const a = p.getX(i) / r, b = p.getY(i) / r, d = p.getZ(i) / r, w = 1 + 0.10 * Math.sin(a * 9 + d * 7) * Math.cos(b * 8 + a * 3) + 0.05 * Math.sin(d * 17 + b * 11), up = Math.max(0, b); p.setXYZ(i, a * r * w * sx * (1 - 0.45 * up * up), Math.max(-r * 0.72, b * r * w * sy + up * up * up * r * 0.25), d * r * w * (1 - 0.45 * up * up)); } g.translate(x, y, z); P.push([g, c, BAG]); const n = new THREE.ConeGeometry(r * 0.2, r * 0.32, 7); n.rotateX(Math.PI); n.translate(x, y + r * (sy + 0.32), z); P.push([n, c, BAG]); };
+        bag(0.42, 0.84, -0.52, 0.17, 0x1b1d26, 1.35, 0.7); bag(0.86, 0.83, -0.50, 0.15, 0x2a2d3a, 1.2, 0.7);  // ふたの下からはみ出す袋
+        bag(-0.92, 0.25, -0.98, 0.34, 0x1b1d26, 1.05, 0.9); bag(-0.36, 0.20, -0.95, 0.27, 0x2a2d3a, 1.1, 0.9);
+        const card = (w, h, d, x, y, z, ry) => { P.push([move(bx(w, h, d, 0, 0, 0), ry, x, y, z), 0xa07a4c, PLAIN], [move(bx(w + 0.004, h * 0.12, 0.05, 0, h * 0.45, 0), ry, x, y, z), 0xc9b489]); }; card(0.52, 0.34, 0.40, 0.95, 0.17, -0.98, 0.3); card(0.36, 0.24, 0.30, 0.91, 0.46, -0.96, -0.2);
+        for (let i = 0; i < 9; i++){ const g = ext([[0, 0], [0, 0.11], [0.0101, 0.11], [0.0101, 0]], 0.10, 0), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setX(k, p.getX(k) + (p.getY(k) - 0.055) * 0.9); g.rotateX(-0.23); g.translate(-0.83 + i * 0.205 + (i > 3 ? 0.02 : 0), 0.36, -0.648); P.push([g, 0xe0a92e]); } // 斜めの注意の縞
+        P.push([(() => { const g = bx(0.30, 0.20, 0.012, 0, 0, 0); g.rotateX(-0.23); g.translate(-0.28, 0.585, -0.685); return g; })(), 0xd8dce4], [(() => { const g = bx(0.24, 0.035, 0.012, 0, 0.04, -0.004); g.rotateX(-0.23); g.translate(-0.28, 0.585, -0.685); return g; })(), 0xb3261e]);
+        return { P, L, sh: [4.0, 3.2, -0.15], line: [(() => { const g = bx(2.42, 0.07, 1.50, 0, 0, 0); g.rotateX(-0.077); g.translate(0, 0.86, -0.01); return g; })()], hull: [ext([[-0.58, 0.14], [-0.745, 0.79], [0.745, 0.905], [0.63, 0.14]], 2.39, 0)] }; },
+      /* 屋上の給水塔: 帯板とびょうで締めた鋼の胴・浅い円すいの屋根・筋交いの脚・はしご・配管・赤い灯。胴の半径 1.6、高さ 1.7〜5.1 は従来と同じ */
+      tank(){ const P = [], L = [], R = 1.6, y0 = 1.7, y1 = 5.1, S = 0x93a2b2, D = 0x4d5566;
+        P.push([cylG(R, R, y1 - y0, 0, (y0 + y1) / 2, 0, 36), S, GALV]);
+        for (const y of [y0 + 0.06, y0 + 1.13, y0 + 2.26, y1 - 0.06]){ P.push([cylG(R + 0.035, R + 0.035, 0.13, 0, y, 0, 36), 0x76859a, GALV]); for (let i = 0; i < 36; i++){ const a = i / 36 * 6.2832, g = new THREE.OctahedronGeometry(0.028); g.translate(Math.cos(a) * (R + 0.04), y, Math.sin(a) * (R + 0.04)); P.push([g, 0xb4c0cf]); } }
+        for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++){ const a = (i + (k % 2) * 0.5) / 6 * 6.2832, g = bx(0.02, 1.02, 0.05, R + 0.003, y0 + 0.6 + k * 1.13, 0); g.rotateY(a); P.push([g, 0x67748a, GALV]); }
+        P.push([cylG(0.30, R + 0.14, 0.52, 0, y1 + 0.26, 0, 36), 0x6f7f95, GALV], [cylG(R + 0.14, R + 0.14, 0.05, 0, y1 + 0.01, 0, 36), D], [cylG(0.22, 0.26, 0.16, 0, y1 + 0.58, 0, 16), D], [cylG(0.30, 0.22, 0.05, 0, y1 + 0.68, 0, 16), D]);
+        for (let i = 0; i < 12; i++){ const a = i / 12 * 6.2832; P.push([rod([Math.cos(a) * 0.3, y1 + 0.53, Math.sin(a) * 0.3], [Math.cos(a) * (R + 0.13), y1 + 0.03, Math.sin(a) * (R + 0.13)], 0.022, 4), 0x596a80]); }
+        const legs = [0, 1, 2, 3].map(a => [Math.cos(a * 1.5708 + 0.7854), Math.sin(a * 1.5708 + 0.7854)]), rt = 1.22, rb = 1.46; // 脚: 下が少し開く
+        legs.forEach(([c, s], i) => { const [c2, s2] = legs[(i + 1) % 4]; P.push([rod([c * rb, 0, s * rb], [c * rt, y0, s * rt], 0.075, 8), D, STEEL], [bx(0.40, 0.05, 0.40, c * rb, 0.025, s * rb), D, STEEL], [bx(0.56, 0.12, 0.56, c * rb, 0.0, s * rb), 0x777c88]);
+          const p = (r, y) => [c * r, y, s * r], q = (r, y) => [c2 * r, y, s2 * r]; P.push([rod(p(1.44, 0.18), q(1.24, 1.55), 0.026), 0x76859a, GALV], [rod(q(1.44, 0.18), p(1.24, 1.55), 0.026), 0x76859a, GALV], [rod(p(rt, 1.60), q(rt, 1.60), 0.06, 6), D, STEEL]); });
+        P.push([cylG(R - 0.1, R - 0.1, 0.10, 0, y0 - 0.04, 0, 24), D]);
+        P.push([cylG(0.13, 0.13, 1.5, 0, 0.85, 0, 12), 0x76859a, GALV], [cylG(0.20, 0.20, 0.06, 0, 1.22, 0, 12), D], [cylG(0.20, 0.20, 0.06, 0, 0.55, 0, 12), D], [rod([0, 0.30, 0], [0, 0.30, -1.9], 0.09, 10), 0x76859a, GALV]); { const w = new THREE.TorusGeometry(0.17, 0.022, 6, 16); w.rotateX(Math.PI / 2); w.translate(0, 0.62, -1.35); P.push([w, 0xb3261e], [rod([0, 0.3, -1.35], [0, 0.62, -1.35], 0.02), D]); for (const a of [0, 1.05, 2.09]) P.push([rod([Math.cos(a) * 0.17, 0.62, -1.35 + Math.sin(a) * 0.17], [-Math.cos(a) * 0.17, 0.62, -1.35 - Math.sin(a) * 0.17], 0.012, 4), 0xb3261e]); }
+        { const la = -Math.PI / 2 - 0.5, c = Math.cos(la), s = Math.sin(la), r = R + 0.20, tx = -s * 0.21, tz = c * 0.21; for (const k of [-1, 1]) P.push([rod([c * r + tx * k, 0.0, s * r + tz * k], [c * r + tx * k, y1 + 0.45, s * r + tz * k], 0.024), 0xc7cfda]); for (let y = 0.3; y < y1 + 0.3; y += 0.30) P.push([rod([c * r - tx, y, s * r - tz], [c * r + tx, y, s * r + tz], 0.015, 5), 0xc7cfda]); // はしごと背もたれの輪
+          for (const y of [2.5, 3.3, 4.1, 4.9]){ const g = new THREE.TorusGeometry(0.36, 0.014, 5, 14, Math.PI); g.rotateX(Math.PI / 2); g.rotateY(-la - Math.PI / 2 + Math.PI); g.translate(c * r, y, s * r); P.push([g, 0xc7cfda]); } }
+        for (const m of [0]) for (let i = -9; i <= 9; i++){ const a = -Math.PI / 2 + 0.52 + i * 0.045, g = bx(0.012, 0.42, 0.074, R + 0.012, y0 + 1.70, 0); g.rotateY(-a); P.push([g, Math.abs(i) > 7 || i % 6 === 0 ? 0xe9edf2 : 0xc2531f]); } // 胴の表示板
+        L.push([(() => { const g = new THREE.SphereGeometry(0.10, 10, 8); g.translate(0, y1 + 0.80, 0); return g; })(), [2.6, 0.10, 0.06]], [cylG(0.045, 0.045, 0.012, -0.5, 1.58, -1.1, 10), [2.2, 1.7, 1.0]]);
+        return { P, L, sh: [5.2, 5.2, 0], hull: [cylG(R + 0.04, R + 0.04, y1 - y0, 0, (y0 + y1) / 2, 0, 36), cylG(0.3, R + 0.14, 0.52, 0, y1 + 0.26, 0, 36)], line: [cylG(R + 0.16, R + 0.16, 0.02, 0, y1, 0, 24), cylG(R + 0.05, R + 0.05, 0.02, 0, y0, 0, 24), ...legs.map(([c, s]) => bx(0.14, y0, 0.14, c * 1.34, y0 / 2, s * 1.34))] }; },
+      /* 間仕切り: 布張りの板をアルミの枠でつなぐ。付箋・紙・小さな棚。高さ 0.88 */
+      partition(w){ const P = [], L = [], n = Math.round(w / 1.45), d = w / n, H = 0.88, AL = 0xaab2c2;
+        for (let i = 0; i < n; i++){ const x = -w / 2 + d * (i + 0.5), C = [0x4f6f9a, 0x4f6f9a, 0x3f8290, 0x5a6480][(i * 7 + 2) % 4];
+          P.push([rbox(d - 0.07, H - 0.17, 0.07, x, 0.09 + (H - 0.17) / 2, 0, 0.012), C, FAB], [rbox(d - 0.05, 0.05, 0.085, x, 0.075, 0, 0.01), AL], [rbox(d, 0.055, 0.12, x, H - 0.03, 0, 0.012), AL]);
+          let sd = i * 37 + 11; const rd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+          if (i % 3 !== 1) for (let k = 0; k < 3 + (i % 3); k++){ const g = bx(0.085, 0.085, 0.006, 0, 0, 0); g.rotateZ((rd() - 0.5) * 0.3); g.translate(x + 0.42 - k * 0.13 - rd() * 0.03, 0.60 + (rd() - 0.5) * 0.16, -0.042); P.push([g, [0xf2d24a, 0xf08a5d, 0x8fd16a, 0x6cc4e8, 0xe98ac0][Math.floor(rd() * 5)]]); }
+          if (i % 3 === 1){ P.push([bx(0.21, 0.29, 0.006, x - 0.2, 0.53, -0.042), 0xe4e6ea], [bx(0.15, 0.10, 0.008, x - 0.2, 0.58, -0.044), 0x5f8fc9]); for (let k = 0; k < 4; k++) P.push([bx(0.15 - (k % 2) * 0.04, 0.010, 0.008, x - 0.2, 0.50 - k * 0.028, -0.044), 0x8b909a]); P.push([rbox(0.34, 0.02, 0.13, x + 0.28, 0.40, -0.09, 0.005), AL]); for (let k = 0; k < 4; k++) P.push([rbox(0.045, 0.19, 0.11, x + 0.16 + k * 0.062, 0.505, -0.09, 0.006), [0xb8402f, 0x2f6ea6, 0xe0a92e, 0x3c4250][k]]); } }
+        for (let i = 0; i <= n; i++){ const x = -w / 2 + d * i; P.push([rbox(0.05, H - 0.03, 0.10, x, (H - 0.03) / 2, 0, 0.012), AL], [rbox(0.07, 0.03, 0.46, x, 0.02, 0, 0.01), 0x3a4050]); }
+        return { P, L, sh: [w + 1, 1.7, 0], indoor: true, line: [bx(w, 0.055, 0.12, 0, H - 0.03, 0)], hull: [bx(w, H - 0.03, 0.10, 0, H / 2 + 0.01, 0)] }; },
+      /* 金網の柵: めっきの支柱・上下の横棒・針金・網・コンクリートの足・黄色い札。高さ 0.93 */
+      fence(w){ const P = [], L = [], net = [], n = Math.round(w / 2.4), d = w / n, H = 0.93;
+        for (let i = 0; i <= n; i++){ const x = -w / 2 + d * i; P.push([cylG(0.045, 0.045, H, x, H / 2, 0, 10), 0xaeb8c6, GALV], [(() => { const g = new THREE.SphereGeometry(0.058, 8, 6); g.translate(x, H, 0); return g; })(), 0xaeb8c6, GALV], [cylG(0.13, 0.16, 0.10, x, 0.05, 0, 10), 0x7a7f8a, CONC], [cylG(0.056, 0.056, 0.05, x, H - 0.09, 0, 10), 0x5d6675], [cylG(0.056, 0.056, 0.05, x, 0.16, 0, 10), 0x5d6675]); if (i === 0 || i === n) P.push([rod([x, H - 0.12, 0], [x, 0.05, 0.62], 0.028), 0xaeb8c6, GALV]); }
+        for (const y of [0.14, H - 0.05]) P.push([rod([-w / 2, y, 0], [w / 2, y, 0], 0.032, 8), 0xaeb8c6, GALV]); P.push([rod([-w / 2, 0.52, 0], [w / 2, 0.52, 0], 0.008, 4), 0xaeb8c6]);
+        for (let i = 0; i < n; i++){ const x = -w / 2 + d * (i + 0.5); net.push([d - 0.09, H - 0.21, x, 0.14 + (H - 0.19) / 2]); if (i % 3 === 1){ P.push([rbox(0.46, 0.34, 0.018, x, 0.54, -0.035, 0.006), 0xe8b52c]); const s = (ax, ay, bx1, by, t) => { const l = Math.hypot(bx1 - ax, by - ay), g = bx(l, t, 0.006, 0, 0, 0); g.rotateZ(Math.atan2(by - ay, bx1 - ax)); g.translate(x + (ax + bx1) / 2, 0.54 + (ay + by) / 2, -0.047); P.push([g, 0x15161a]); }; s(-0.11, -0.09, 0, 0.11, 0.022); s(0.11, -0.09, 0, 0.11, 0.022); s(-0.12, -0.09, 0.12, -0.09, 0.022); s(0, -0.01, 0, 0.055, 0.024); s(0, -0.05, 0, -0.03, 0.024); } }
+        return { P, L, net, sh: [w + 1, 1.3, 0], line: [bx(w, 0.07, 0.07, 0, H - 0.05, 0), ...Array.from({ length: n + 1 }, (_, i) => bx(0.09, H - 0.1, 0.09, -w / 2 + d * i, (H - 0.1) / 2, 0))] }; },
+      /* 丸いゴミ箱 3通り: ふた閉じの緑・袋があふれた青・中身の見える網。高さ 0.70 */
+      bin(v){ const P = [], L = [], C = [0x2f7d4a, 0x2f6ea6, 0x7d8796][v], D = [0x1f5a34, 0x1d4467, 0x4d5566][v];
+        if (v < 2){ P.push([cylG(0.40, 0.34, 0.54, 0, 0.31, 0, 20), C]); for (let i = 0; i < 14; i++){ const a = i / 14 * 6.2832; P.push([rod([Math.cos(a) * 0.352, 0.07, Math.sin(a) * 0.352], [Math.cos(a) * 0.402, 0.53, Math.sin(a) * 0.402], 0.016, 5), D]); } P.push([cylG(0.435, 0.435, 0.05, 0, 0.57, 0, 20), D], [cylG(0.36, 0.36, 0.05, 0, 0.03, 0, 18), 0x15171d]); }
+        else { for (let i = 0; i < 22; i++){ const a = i / 22 * 6.2832, b = a + 0.5; P.push([rod([Math.cos(a) * 0.33, 0.05, Math.sin(a) * 0.33], [Math.cos(b) * 0.41, 0.62, Math.sin(b) * 0.41], 0.011, 4), C, GALV], [rod([Math.cos(b) * 0.33, 0.05, Math.sin(b) * 0.33], [Math.cos(a) * 0.41, 0.62, Math.sin(a) * 0.41], 0.011, 4), C, GALV]); } for (const [y, r] of [[0.05, 0.335], [0.34, 0.375], [0.63, 0.42]]){ const t = new THREE.TorusGeometry(r, 0.02, 6, 24); t.rotateX(Math.PI / 2); t.translate(0, y, 0); P.push([t, 0xaeb8c6, GALV]); } P.push([cylG(0.37, 0.30, 0.50, 0, 0.32, 0, 14), 0x20232e, BAG]); }
+        for (const s of [-1, 1]) if (v < 2) P.push([rbox(0.05, 0.06, 0.18, s * 0.44, 0.50, 0, 0.012), D]);
+        if (v === 0){ P.push([cylG(0.24, 0.445, 0.09, 0, 0.64, 0, 20), D], [rbox(0.22, 0.03, 0.07, 0, 0.695, 0, 0.01), 0x15171d]); for (let i = 0; i < 3; i++){ const a = i * 2.094, g = bx(0.10, 0.026, 0.008, 0, 0.052, 0); g.rotateZ(a); g.translate(0, 0.33, -0.375); P.push([g, 0xe8edf2]); const h = new THREE.ConeGeometry(0.03, 0.04, 3); h.rotateZ(-Math.PI / 2); h.translate(0.062, 0.052, 0); h.scale(1, 1, 0.2); h.rotateZ(a); h.translate(0, 0.33, -0.377); P.push([h, 0xe8edf2]); } }
+        else { const g = new THREE.IcosahedronGeometry(0.34, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++){ const a = p.getX(i), b = p.getY(i), c = p.getZ(i), q = 1 + 0.09 * Math.sin(a * 26 + c * 19) * Math.cos(b * 22 + a * 9); p.setXYZ(i, a * q, b * q * 0.42, c * q); } g.translate(0, 0.585, 0); P.push([g, v === 1 ? 0x2a2d3a : 0x1b1d26, BAG]); P.push([(() => { const k = new THREE.TorusGeometry(0.415, 0.02, 5, 22); k.rotateX(Math.PI / 2); k.translate(0, 0.60, 0); return k; })(), v === 1 ? 0x2a2d3a : 0x1b1d26, BAG]);
+          if (v === 1) P.push([cylG(0.045, 0.036, 0.15, 0.10, 0.70, -0.12, 10), 0xe4e0d4], [cylG(0.048, 0.048, 0.012, 0.10, 0.775, -0.12, 10), 0xb8402f], [rbox(0.20, 0.05, 0.16, -0.12, 0.72, 0.02, 0.01), 0xa07a4c]); else P.push([rod([-0.1, 0.68, -0.05], [0.12, 0.76, 0.04], 0.035, 8), 0x3f9a58], [rbox(0.16, 0.13, 0.10, 0.02, 0.72, 0.14, 0.01), 0xc2531f]); }
+        { const k = cylG(0.033, 0.033, 0.12, 0, 0, 0, 10); k.rotateX(Math.PI / 2 - 0.2); k.translate(0.52 - v * 0.12, 0.034, -0.36); P.push([k, [0xb8402f, 0xaeb8c6, 0x2f6ea6][v]]); const b = new THREE.IcosahedronGeometry(0.055, 0); b.translate(-0.46, 0.04, -0.30); P.push([b, 0xd9d6cc]); } // 足元の空き缶と紙くず
+        return { P, L, sh: [1.7, 1.7, 0], line: [cylG(0.44, 0.44, 0.03, 0, v ? 0.61 : 0.585, 0, 20)], hull: [cylG(0.44, 0.35, 0.62, 0, 0.31, 0, 20)] }; },
+      /* コンクリートのブロック: 角を落とした台形・注意の縞・吊り金具・反射板。1個 1.5、高さ 0.765 */
+      block(w){ const P = [], L = [], hull = [], H = 0.765; let i = 0;
+        for (let x = -w / 2 + 0.75; x < w / 2; x += 1.6, i++){ const pr = [[-0.45, 0.02], [-0.45, 0.24], [-0.30, H - 0.05], [-0.25, H], [0.25, H], [0.30, H - 0.05], [0.45, 0.24], [0.45, 0.02]], g = ext(pr, 1.5, 0.018); g.rotateY((((i * 37) % 7) - 3) * 0.008); g.translate(x, 0, 0); P.push([g, [0x9a9ca4, 0x8d9098, 0xa4a49f][i % 3], CONC]);
+          const a = Math.atan2(0.15, H - 0.29), at = y => -0.45 + (y - 0.24) / (H - 0.29) * 0.15; const pl = (ww, h, y, xx, c, sk) => { const q = ext([[0, -h / 2], [0, h / 2], [0.012, h / 2], [0.012, -h / 2]], ww, 0); if (sk){ const p = q.attributes.position; for (let k = 0; k < p.count; k++) p.setX(k, p.getX(k) + p.getY(k) * sk); } q.rotateX(a); q.translate(x + xx, y, at(y) - 0.034 - (sk ? 0.007 : 0)); P.push([q, c]); };
+          pl(1.46, 0.19, 0.545, 0, 0x17181c); for (let k = 0; k < 6; k++) pl(0.125, 0.19, 0.545, -0.60 + k * 0.24, 0xe8b52c, 0.8);
+          pl(0.10, 0.06, 0.35, 0.60, 0xe2571f); pl(0.10, 0.06, 0.35, -0.60, 0xe2571f);
+          for (const s of [-0.42, 0.42]){ const t = new THREE.TorusGeometry(0.05, 0.013, 6, 12, Math.PI); t.translate(x + s, H - 0.005, 0); P.push([t, 0x8a5a3a, STEEL]); } for (const s of [-0.45, 0.45]) P.push([rbox(0.24, 0.10, 0.92, x + s, 0.055, 0, 0.01), 0x0b0c10]);
+          if (i % 4 === 2) for (const [q, r] of [[0.50, 0.07], [0.62, 0.045], [0.38, 0.035]]){ const k = new THREE.DodecahedronGeometry(r, 0); k.translate(x + q, r * 0.7, -0.56 - r); P.push([k, 0x8d9098, CONC]); }
+          hull.push(ext(pr, 1.5, 0).translate(x, 0, 0)); }
+        return { P, L, sh: [w + 1.2, 2.2, 0], line: [], hull }; },
+      /* コンクリートの壁: 型枠の目地と穴・笠木・控え壁・落書き・はがれた貼り紙・警告灯。高さ 3.4 */
+      wall(w){ const P = [], L = [], H = 3.4, n = 4, d = w / n; P.push([rbox(w, H, 0.6, 0, H / 2, 0, 0.03), 0x8a8c95, CONC], [rbox(w + 0.16, 0.14, 0.78, 0, H + 0.02, 0, 0.03), 0x9da0a8, CONC], [rbox(w + 0.10, 0.22, 0.86, 0, 0.11, 0, 0.04), 0x7a7c85, CONC]);
+        for (const f of [-1, 1]){ for (let i = 1; i < n; i++) P.push([bx(0.022, H - 0.3, 0.012, -w / 2 + d * i, H / 2 + 0.08, f * 0.299), 0x43454d]); for (const y of [1.25, 2.35]) P.push([bx(w - 0.06, 0.018, 0.012, 0, y, f * 0.299), 0x43454d]);
+          for (let i = 0; i < n; i++) for (const y of [0.62, 1.8, 2.85]) for (const s of [-0.25, 0.25]){ const g = cylG(0.035, 0.035, 0.014, 0, 0, 0, 10); g.rotateX(Math.PI / 2); g.translate(-w / 2 + d * (i + 0.5) + s * d, y, f * 0.298); P.push([g, 0x33353c]); } }
+        for (const s of [-1, 1]) P.push([ext([[-0.62, 0.02], [-0.32, 2.3], [0.32, 2.3], [0.62, 0.02]], 0.26, 0.03).translate(s * (w / 2 - 0.18), 0, 0), 0x7f818a, CONC]);
+        // 落書き: 画面の右は -x なので、左から読めるよう x を逆にして描く
+        const seg = (ax, ay, bx1, by, t, c, z) => { const l = Math.hypot(bx1 - ax, by - ay) + t * 0.7, g = rbox(l, t, 0.01, 0, 0, 0, 0.003); g.rotateZ(Math.atan2(by - ay, -(bx1 - ax))); g.translate(-(ax + bx1) / 2, (ay + by) / 2, z); P.push([g, c]); };
+        const GL = { R: [[0, 0, 0, 1], [0, 1, 0.5, 0.95], [0.5, 0.95, 0.52, 0.6], [0.52, 0.6, 0, 0.5], [0.15, 0.5, 0.6, 0]], U: [[0, 1, 0, 0.2], [0, 0.2, 0.28, 0], [0.28, 0, 0.55, 0.2], [0.55, 0.2, 0.55, 1]], N: [[0, 0, 0, 1], [0, 1, 0.55, 0], [0.55, 0, 0.55, 1]], '!': [[0.1, 1, 0.1, 0.35], [0.1, 0.06, 0.1, 0.05]] };
+        for (const [ox, oy, t, c, z] of [[0.07, -0.07, 0.25, 0x14203a, -0.303], [0, 0, 0.21, 0xff4fae, -0.309], [-0.02, 0.03, 0.06, 0xffd0ec, -0.315]]){ let u = -1.62; for (const ch of 'RUN!'){ for (const [a, b, e, f] of GL[ch]) seg(u + ox + a * 0.86 + b * 0.10, 1.02 + oy + b * 1.12, u + ox + e * 0.86 + f * 0.10, 1.02 + oy + f * 1.12, t, c, z); u += ch === '!' ? 0.4 : 0.92; } }
+        for (const [x, y, r, c] of [[1.95, 1.62, 0.20, 0x2fc4d6], [2.18, 1.28, 0.11, 0xe8b52c], [-2.02, 2.30, 0.13, 0x2fc4d6], [-1.80, 0.70, 0.09, 0xe8b52c]]){ const g = cylG(r, r, 0.01, 0, 0, 0, 14); g.rotateX(Math.PI / 2); g.translate(-x, y, -0.302); P.push([g, c]); for (const k of [-0.5, 0.35]) P.push([bx(0.022, r * 1.5, 0.008, -x + k * r, y - r * 1.3, -0.302), c]); }
+        for (const [x, y, r, c] of [[2.62, 2.0, 0.05, 0xd8d3c4], [2.55, 1.45, -0.06, 0xc9b489]]) { const g = bx(0.42, 0.56, 0.008, 0, 0, 0); g.rotateZ(r); g.translate(x, y, -0.303); P.push([g, c]); const h = bx(0.32, 0.20, 0.010, 0, 0.12, 0); h.rotateZ(r); h.translate(x, y, -0.304); P.push([h, 0xb8402f]); }
+        for (let i = 0; i < 9; i++) P.push([rod([-w / 2 + 0.5 + i * 0.7, H, (i % 2) * 0.24 - 0.12], [-w / 2 + 0.5 + i * 0.7 + ((i * 5) % 3 - 1) * 0.04, H + 0.28 + (i % 3) * 0.09, (i % 2) * 0.24 - 0.12], 0.016, 5), 0x8a5a3a, STEEL]);
+        L.push([bx(w, 0.05, 0.02, 0, H - 0.09, -0.312), [1.4, 0.78, 0.07]], [bx(w, 0.05, 0.02, 0, H - 0.09, 0.312), [1.4, 0.78, 0.07]]);
+        for (const s of [-1, 1]){ P.push([cylG(0.10, 0.12, 0.08, s * (w / 2 - 0.15), H + 0.13, 0, 12), 0x23262e]); const g = new THREE.SphereGeometry(0.10, 10, 8); g.translate(s * (w / 2 - 0.15), H + 0.22, 0); L.push([g, [2.4, 0.55, 0.08]]); }
+        return { P, L, sh: [w + 1.6, 2.4, 0], line: [], hull: [bx(w + 0.16, H + 0.09, 0.78, 0, (H + 0.09) / 2, 0)] }; },
+      /* 屋上の小屋: 縦張りの板壁・波板の寄せ棟屋根・扉・明かりの漏れる窓・軒下の灯・雨どい・配電盤・アンテナ */
+      shed(){ const P = [], L = [], X = 1.8, Z = 1.5, H = 2.6; P.push([bx(X * 2 - 0.06, H, Z * 2 - 0.06, 0, H / 2, 0), 0x2c231b]);
+        const plank = (along, len, f) => { const n = Math.round(len / 0.24), d = len / n; for (let i = 0; i < n; i++){ const u = -len / 2 + d * (i + 0.5), c = [0x8a6a4a, 0x7c5e42, 0x966f4c, 0x73583f][(i * 5 + (f > 0 ? 1 : 0)) % 4]; P.push([along === 'x' ? rbox(d - 0.018, H - 0.10, 0.05, u, H / 2 + 0.03, f * (Z - 0.02), 0.008) : rbox(0.05, H - 0.10, d - 0.018, f * (X - 0.02), H / 2 + 0.03, u, 0.008), c, PLANK]); } }; for (const f of [-1, 1]){ plank('x', X * 2, f); plank('z', Z * 2, f); }
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) P.push([rbox(0.14, H, 0.14, sx * X, H / 2, sz * Z, 0.015), 0x5a4430, PLANK]); P.push([rbox(X * 2 + 0.2, 0.16, Z * 2 + 0.2, 0, 0.08, 0, 0.02), 0x7a7c85, CONC]);
+        // 寄せ棟の波板屋根
+        const E = [[-X - 0.32, H, -Z - 0.32], [X + 0.32, H, -Z - 0.32], [X + 0.32, H, Z + 0.32], [-X - 0.32, H, Z + 0.32]], R0 = [-0.45, H + 1.0, 0], R1 = [0.45, H + 1.0, 0], tri = (...q) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q.flat(), 3)); return g; }, RC = 0x54606e;
+        P.push([tri(E[0], R0, R1, E[0], R1, E[1]), RC, GALV], [tri(E[2], R1, R0, E[2], R0, E[3]), RC, GALV], [tri(E[1], R1, E[2]), RC, GALV], [tri(E[3], R0, E[0]), RC, GALV], [bx(X * 2 + 0.60, 0.05, Z * 2 + 0.60, 0, H - 0.02, 0), 0x2b2f38]);
+        const lp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t); for (const [a, b, c, d2] of [[E[0], E[1], R0, R1], [E[3], E[2], R0, R1]]) for (let i = 1; i < 16; i++) P.push([rod(lp(a, b, i / 16), lp(c, d2, i / 16), 0.022, 4), 0x647283, GALV]); for (const [a, b, c] of [[E[1], E[2], R1], [E[3], E[0], R0]]) for (let i = 1; i < 12; i++) P.push([rod(lp(a, b, i / 12), lp(lp(a, b, i / 12), c, 0.97), 0.022, 4), 0x647283, GALV]);
+        P.push([rod(R0, R1, 0.06, 8), 0x3f4855]); for (const [a, b] of [[E[0], R0], [E[3], R0], [E[1], R1], [E[2], R1]]) P.push([rod(a, b, 0.045, 6), 0x3f4855]);
+        for (let i = 0; i < 4; i++){ const a = E[i], b = E[(i + 1) % 4]; P.push([rod([a[0], H - 0.03, a[2]], [b[0], H - 0.03, b[2]], 0.05, 6), 0x7d8796, GALV]); } P.push([rod([X + 0.10, 0.1, -Z - 0.10], [X + 0.10, H - 0.05, -Z - 0.10], 0.04, 8), 0x7d8796, GALV]);
+        // 走者側 (-z) に扉と灯、両横に明かりの漏れる窓
+        P.push([rbox(1.06, 2.02, 0.06, -0.55, 1.10, -Z - 0.02, 0.01), 0x3b2d20, PLANK], [rbox(0.90, 1.88, 0.06, -0.55, 1.08, -Z - 0.05, 0.01), 0x3d6b72, PLAIN]); for (const y of [0.45, 1.08, 1.72]) P.push([rbox(0.90, 0.10, 0.04, -0.55, y, -Z - 0.085, 0.01), 0x2c5057]); P.push([cylG(0.03, 0.03, 0.10, -0.90, 1.05, -Z - 0.12, 8), 0xd0b060], [rbox(1.0, 0.10, 0.34, -0.55, 0.05, -Z - 0.24, 0.02), 0x7a7c85, CONC]);
+        const win = (face, u, ww, hh) => { const q = (a, b, c, du, dy, o, col, isL) => { const g = bx(a, b, c, 0, 0, 0); if (face){ g.rotateY(Math.PI / 2); g.translate(face * (X + o), 1.55 + dy, u + du); } else g.translate(u + du, 1.55 + dy, -Z - o); (isL ? L : P).push([g, col]); }; q(ww + 0.14, hh + 0.14, 0.06, 0, 0, 0.02, 0x3b2d20); q(ww, hh, 0.02, 0, 0, 0.055, [0.80, 0.52, 0.20], true); q(0.04, hh, 0.03, 0, 0, 0.065, 0x3b2d20); q(ww, 0.04, 0.03, 0, 0, 0.065, 0x3b2d20); q(ww + 0.24, 0.05, 0.14, 0, -hh / 2 - 0.08, 0.07, 0x5a4430); };
+        win(0, 0.95, 0.85, 0.70); win(1, 0, 1.0, 0.70); win(-1, 0, 1.0, 0.70);
+        P.push([rbox(0.30, 0.42, 0.14, 1.55, 1.25, -Z - 0.09, 0.02), 0x8a94a2, GALV], [rod([1.55, 1.46, -Z - 0.09], [1.55, H - 0.06, -Z - 0.09], 0.02), 0x3a4050]); { const g = new THREE.ConeGeometry(0.15, 0.12, 14, 1, true); g.translate(-0.55, 2.32, -Z - 0.24); P.push([g, 0x2f6f5a], [rod([-0.55, 2.40, -Z], [-0.55, 2.36, -Z - 0.24], 0.018), 0x3a4050]); const b = new THREE.SphereGeometry(0.06, 8, 6); b.translate(-0.55, 2.27, -Z - 0.24); L.push([b, [2.4, 1.75, 0.95]]); }
+        P.push([rod([0.9, H + 0.45, 0.5], [0.9, H + 1.9, 0.5], 0.022), 0xaeb8c6]); for (let i = 0; i < 5; i++) P.push([rod([0.9 - 0.34 + i * 0.03, H + 1.75, 0.2 + i * 0.15], [0.9 + 0.34 - i * 0.03, H + 1.75, 0.2 + i * 0.15], 0.010, 4), 0xaeb8c6]); P.push([rod([0.9, H + 1.75, 0.15], [0.9, H + 1.75, 0.85], 0.012, 4), 0xaeb8c6]);
+        return { P, L, sh: [5.4, 4.8, 0], line: [], grow: 0.075, hull: [bx(X * 2 + 0.08, H, Z * 2 + 0.08, 0, H / 2, 0), tri(E[0], R0, R1, E[0], R1, E[1], E[2], R1, R0, E[2], R0, E[3], E[1], R1, E[2], E[3], R0, E[0], E[0], E[1], E[2], E[0], E[2], E[3])] }; },
+      /* ガードレール: W形に曲げた鋼板・H形の支柱・ボルト・継ぎ目・反射板。赤く光る上の線は従来のまま */
+      guardrail(w){ const P = [], L = [], pr = [[-0.02, 0.585], [-0.09, 0.625], [-0.09, 0.675], [-0.035, 0.735], [-0.035, 0.765], [-0.09, 0.825], [-0.09, 0.875], [-0.02, 0.915], [0.0, 0.915], [-0.062, 0.87], [-0.062, 0.83], [-0.008, 0.77], [-0.008, 0.73], [-0.062, 0.67], [-0.062, 0.63], [0.0, 0.585]];
+        P.push([ext(pr, w, 0), 0xc2cad6, GALV]); const n = Math.round(w / 2), d = w / n;
+        for (let i = 0; i <= n; i++){ const x = -w / 2 + d * i + (i === 0 ? 0.1 : i === n ? -0.1 : 0); for (const z of [0.05, 0.19]) P.push([bx(0.14, 0.90, 0.016, x, 0.45, z), 0x7d8796, GALV]); P.push([bx(0.02, 0.90, 0.13, x, 0.45, 0.12), 0x7d8796, GALV], [bx(0.16, 0.28, 0.08, x, 0.75, 0.0), 0x4d5566], [cylG(0.17, 0.20, 0.05, x, 0.025, 0.12, 10), 0x777c88, CONC]);
+          for (const y of [0.65, 0.85]) for (const s of [-0.12, 0.12]){ const g = cylG(0.018, 0.018, 0.02, 0, 0, 0, 6); g.rotateX(Math.PI / 2); g.translate(x + s, y, -0.095); P.push([g, 0x4d5566]); } if (i < n){ P.push([bx(0.012, 0.32, 0.01, x + d / 2, 0.75, -0.088), 0x5d6675]); const r = cylG(0.045, 0.045, 0.02, 0, 0, 0, 12); r.rotateX(Math.PI / 2); r.translate(x + d / 2, 0.75, -0.05); L.push([r, i % 2 ? [1.3, 0.62, 0.08] : [1.0, 1.0, 1.05]]); } }
+        for (const s of [-1, 1]){ const g = new THREE.CylinderGeometry(0.17, 0.17, 0.33, 14, 1, false, 0, Math.PI); g.rotateY(s > 0 ? 0 : Math.PI); g.scale(0.8, 1, 0.8); g.translate(s * (w / 2), 0.75, 0.05); P.push([g, 0xc2cad6, GALV]); }
+        L.push([bx(w, 0.045, 0.06, 0, 0.935, -0.03), [1.6, 0.07, 0.05]]);
+        return { P, L, sh: [w + 1, 1.5, 0.05], line: [bx(w, 0.33, 0.10, 0, 0.75, -0.045)] }; },
+      /* 屋上の室外機: 羽根2つと丸い網・薄い放熱板・配管・防振台。高さ 0.825 */
+      ac(){ const P = [], L = [], H = 0.825; P.push([rbox(2.0, H - 0.14, 1.1, 0, 0.13 + (H - 0.14) / 2, 0, 0.03), 0xc6ccd6, GALV], [rbox(2.06, 0.05, 1.18, 0, H - 0.02, 0, 0.015), 0xaab2c0, GALV]); for (const x of [-0.8, 0.8]) P.push([rbox(0.16, 0.12, 1.2, x, 0.06, 0, 0.02), 0x33373f]);
+        for (const f of [-1, 1]) for (const x of [-0.44, 0.44]){ const z = f * 0.555; { const g = cylG(0.30, 0.30, 0.02, 0, 0, 0, 24); g.rotateX(Math.PI / 2); g.translate(x, 0.46, z); P.push([g, 0x0c0e13]); } for (let i = 0; i < 5; i++){ const g = bx(0.24, 0.11, 0.012, 0.14, 0, 0); g.rotateX(0.5); g.rotateZ(i * 1.2566 + x); g.translate(x, 0.46, z + f * 0.02); P.push([g, 0x59616f]); } { const g = cylG(0.06, 0.06, 0.05, 0, 0, 0, 12); g.rotateX(Math.PI / 2); g.translate(x, 0.46, z + f * 0.03); P.push([g, 0x30353f]); }
+          for (const r of [0.10, 0.17, 0.24, 0.305]){ const g = new THREE.TorusGeometry(r, r > 0.3 ? 0.02 : 0.007, 5, 24); g.translate(x, 0.46, z + f * 0.045); P.push([g, 0xdfe4ea]); } for (let i = 0; i < 4; i++){ const a = i * 0.7854; P.push([rod([x - Math.cos(a) * 0.3, 0.46 - Math.sin(a) * 0.3, z + f * 0.045], [x + Math.cos(a) * 0.3, 0.46 + Math.sin(a) * 0.3, z + f * 0.045], 0.007, 4), 0xdfe4ea]); } }
+        for (const s of [-1, 1]) for (let i = 0; i < 16; i++) P.push([bx(0.02, 0.52, 0.018, s * 1.005, 0.45, -0.46 + i * 0.061), 0x6d7787]);
+        for (let i = 0; i < 3; i++) P.push([rbox(1.5, 0.012, 0.10, 0, H + 0.004, -0.3 + i * 0.3, 0.004), 0x7d8796]); P.push([rod([0.9, 0.25, 0.4], [1.28, 0.25, 0.4], 0.045, 8), 0xd9d6cc], [rod([1.28, 0.27, 0.4], [1.28, 0.03, 0.4], 0.045, 8), 0xd9d6cc], [rod([0.9, 0.36, 0.3], [1.36, 0.36, 0.3], 0.025, 6), 0x9a6c42], [rod([1.36, 0.37, 0.3], [1.36, 0.02, 0.3], 0.025, 6), 0x9a6c42], [rbox(0.20, 0.12, 0.012, 0, 0.68, -0.562, 0.004), 0xe8b52c]);
+        L.push([bx(0.05, 0.025, 0.01, 0.0, 0.58, -0.563), [0.2, 1.7, 0.6]]);
+        return { P, L, sh: [3.2, 2.4, 0], line: [bx(2.06, 0.05, 1.18, 0, H - 0.02, 0)], hull: [bx(2.02, H - 0.13, 1.14, 0, 0.13 + (H - 0.13) / 2, 0)] }; },
+      /* 頭の上の配管: 太い管をつなぎ板・吊り帯・断熱材・弁で組む。くぐる高さ (下端 1.03) は従来と同じ */
+      pipe(w){ const P = [], L = [], Y = 1.25, R = 0.215, tube = (x0, x1, r, y, z, c, k, n = 16) => P.push([rod([x0, y, z], [x1, y, z], r, n), c, k]); tube(-w / 2, w / 2, R - 0.02, Y, 0, 0x9c7a56, STEEL); const n = Math.round(w / 2.9), d = w / n;
+        for (let i = 0; i <= n; i++){ const x = -w / 2 + d * i; for (const s of [-0.035, 0.035]) tube(x + s - 0.022, x + s + 0.022, R + 0.075, Y + 0.075, 0, 0x6b5a48, STEEL, 18); }
+        for (let i = 0; i < n; i++){ const x = -w / 2 + d * (i + 0.5); if (i % 3 === 0){ tube(x - d * 0.33, x + d * 0.33, R, Y, 0, 0xb9b4a6, FAB); for (const k of [-0.32, -0.1, 0.12, 0.32]) tube(x + d * k - 0.02, x + d * k + 0.02, R + 0.006, Y, 0, 0xaeb8c6, GALV); }
+          if (i % 3 === 1){ P.push([cylG(0.12, 0.15, 0.22, x, Y + 0.26, 0, 12), 0x3a6b8a], [cylG(0.022, 0.022, 0.26, x, Y + 0.44, 0, 8), 0xaeb8c6]); const t = new THREE.TorusGeometry(0.21, 0.024, 6, 18); t.rotateX(Math.PI / 2); t.translate(x, Y + 0.54, 0); P.push([t, 0xc2321f]); for (const a of [0, 1.05, 2.09]) P.push([rod([x + Math.cos(a) * 0.21, Y + 0.54, Math.sin(a) * 0.21], [x - Math.cos(a) * 0.21, Y + 0.54, -Math.sin(a) * 0.21], 0.013, 4), 0xc2321f]); }
+          if (i % 3 === 2) for (let k = -3; k <= 3; k++) tube(x + k * 0.13 - 0.034, x + k * 0.13 + 0.034, R + 0.002, Y, 0, k % 2 ? 0x17181c : 0xe8b52c, PLAIN); }
+        tube(-w / 2, w / 2, 0.07, Y + 0.12, 0.34, 0x8a94a2, GALV, 10); tube(-w / 2, w / 2, 0.045, Y + 0.34, 0.30, 0xa85a3a, STEEL, 8);
+        for (const s of [-1, 1]){ const x = s * (w / 2); for (const z of [-0.13, 0.13]) P.push([bx(0.24, 1.7, 0.03, x, 0.85, z), 0x6d7480, STEEL]); P.push([bx(0.03, 1.7, 0.26, x, 0.85, 0), 0x6d7480, STEEL], [rbox(0.5, 0.05, 0.5, x, 0.025, 0, 0.01), 0x6d7480, STEEL], [rbox(0.34, 0.07, 0.8, x, 1.72, 0.1, 0.01), 0x6d7480, STEEL]); }
+        L.push([bx(w * 0.3, 0.05, 0.02, 0, Y - 0.02, -R - 0.018), [1.35, 0.66, 0.06]]);
+        return { P, L, sh: [w + 1, 1.2, 0], line: [], hull: [rod([-w / 2, Y, 0], [w / 2, Y, 0], R + 0.02, 18)] }; },
+      /* 天井から下がる案内板: アルミの梁に、光る緑の板 (矢印と線だけ。文字は入れない) と行き先の板を並べる。くぐる高さ (下端 1.0) は従来と同じ */
+      sign(w){ const P = [], L = [], n = Math.round(w / 2.9), d = w / n, AL = 0xaab2c2, GR = [0.03, 0.40, 0.19], WH = [1.05, 1.15, 1.05]; P.push([rbox(w, 0.10, 0.16, 0, 1.87, 0, 0.015), AL], [rbox(w, 0.05, 0.13, 0, 1.03, 0, 0.012), 0x2a2e38]);
+        for (let i = 0; i < n; i++){ const x = -w / 2 + d * (i + 0.5), lit = i % 2 === 0; P.push([rbox(d - 0.06, 0.74, 0.11, x, 1.44, 0, 0.02), 0x1c2029]); const q = (a, b, u, y, c, z = -0.062) => L.push([bx(a, b, 0.006, x - u, y, z), c]), dg = (len, t, u, y, r) => { const g = bx(len, t, 0.006, 0, 0, 0); g.rotateZ(r); g.translate(x - u, y, -0.066); L.push([g, WH]); };
+          if (lit){ q(d - 0.18, 0.62, 0, 1.44, GR); const u = -d * 0.28; dg(0.52, 0.075, u, 1.44, 0); dg(0.28, 0.075, u + 0.17, 1.52, 0.785); dg(0.28, 0.075, u + 0.17, 1.36, -0.785); q(0.95, 0.075, d * 0.14, 1.55, WH, -0.066); q(0.62, 0.055, d * 0.14 - 0.165, 1.35, [0.6, 0.9, 0.7], -0.066); }
+          else { q(d - 0.18, 0.62, 0, 1.44, [0.022, 0.030, 0.055]); for (let k = 0; k < 3; k++){ q(0.13, 0.13, -d * 0.36, 1.62 - k * 0.18, [[0.9, 0.32, 0.12], [0.2, 0.62, 1.0], [0.95, 0.72, 0.15]][k], -0.066); q([1.3, 0.95, 1.15][k], 0.05, -d * 0.36 + 0.16 + [1.3, 0.95, 1.15][k] / 2, 1.62 - k * 0.18, [0.62, 0.70, 0.85], -0.066); } } 
+          for (const s of [-1, 1]) P.push([rod([x + s * d * 0.32, 1.90, 0], [x + s * d * 0.32, 4.4, 0], 0.014, 5), AL], [cylG(0.035, 0.035, 0.06, x + s * d * 0.32, 1.94, 0, 8), 0x5d6675]);
+          for (let k = 0; k < 14; k++) if (k % 2) P.push([bx(d / 14, 0.052, 0.134, x - d / 2 + d / 14 * (k + 0.5), 1.03, 0), 0xe8b52c]); }
+        return { P, L, sh: null, indoor: true, line: [bx(w, 0.05, 0.14, 0, 1.03, 0)], hull: [bx(w, 0.90, 0.16, 0, 1.465, 0)] }; },
+      /* ショートカットの塔: 段の先が光る階段・手すり・柱の間が奥まった踊り場・跳び出し口の矢印・入口の門。段の位置と高さは従来と同じ */
+      tower(H, run, plat, N2){ const P = [], L = [], z0 = -(run + plat) / 2, d = run / N2, W2 = 2.45, C1 = 0x858a96, C2 = 0x5b606d, LED = [0.42, 1.15, 1.45];
+        for (let i = 0; i < N2; i++){ const top = (i + 1) * H / N2, z = z0 + (i + 0.5) * d; P.push([rbox(4.9, 0.13, d + 0.05, 0, top - 0.065, z - 0.02, 0.02), C1, CONC], [bx(4.66, top - 0.12, d, 0, (top - 0.12) / 2, z), C2, CONC], [bx(4.7, 0.03, 0.10, 0, top + 0.004, z - d / 2 + 0.05), 0x2a2e38]); L.push([bx(4.6, 0.045, 0.012, 0, top - 0.05, z - d / 2 - 0.062), LED]);
+          for (const s of [-1, 1]){ if (i % 2 === 1) P.push([bx(0.10, top - 0.13, 0.34, s * (W2 - 0.07), (top - 0.13) / 2, z), C1, CONC]); if (i > 2 && i % 2 === 0) P.push([bx(0.04, Math.min(0.5, top * 0.3), d * 0.9, s * 2.335, top * 0.45, z), 0x30343e]); P.push([cylG(0.028, 0.028, 0.98, s * (W2 - 0.08), top + 0.49, z, 8), 0xaeb8c6, GALV]); } }
+        const A = z0 + d / 2, B = z0 + run - d / 2, ya = H / N2, zp = z0 + run + plat / 2, zE = z0 + run + plat; for (const s of [-1, 1]) for (const [h, r] of [[0.98, 0.032], [0.55, 0.02]]){ const x = s * (W2 - 0.08); P.push([rod([x, ya + h, A], [x, H + h, B], r, 8), 0xc7cfda, GALV], [rod([x, H + h, B], [x, H + h, zE - 0.3], r, 8), 0xc7cfda, GALV]); }
+        P.push([rbox(4.9, 0.26, plat, 0, H - 0.13, zp, 0.03), C1, CONC], [bx(4.2, H - 0.26, plat - 0.5, 0, (H - 0.26) / 2, zp), 0x3a3e49, CONC]); const m = 4; for (let i = 0; i <= m; i++) for (const s of [-1, 1]){ const z = z0 + run + 0.2 + (plat - 0.4) * i / m; P.push([bx(0.36, H - 0.26, 0.36, s * (W2 - 0.19), (H - 0.26) / 2, z), C1, CONC], [rbox(0.46, 0.18, 0.5, s * (W2 - 0.19), H - 0.34, z, 0.03), C1, CONC], [cylG(0.028, 0.028, 0.98, s * (W2 - 0.08), H + 0.49, z - (i === m ? 0.14 : 0), 8), 0xaeb8c6, GALV]); if (i < m){ const zz = z + (plat - 0.4) / m / 2; P.push([bx(0.05, 0.42, 1.5, s * 2.12, H * 0.62, zz), 0x15171d]); for (let k = 0; k < 4; k++) P.push([bx(0.07, 0.03, 1.5, s * 2.13, H * 0.62 - 0.15 + k * 0.1, zz), 0x6d7480]); P.push([bx(0.05, 0.5, 2.2, s * 2.12, 0.25, zz), C2, CONC]); } }
+        for (const s of [-1, 1]) P.push([rod([s * 2.16, H * 0.36, z0 + run + 0.2], [s * 2.16, H * 0.36, zE - 0.2], 0.07, 8), 0xa85a3a, STEEL]);
+        for (let i = 0; i < 18; i++) P.push([bx(4.7 / 18, 0.012, 0.34, -2.35 + 4.7 / 18 * (i + 0.5), H + 0.004, zE - 0.22), i % 2 ? 0x17181c : 0xe8b52c]); L.push([bx(4.9, 0.12, 0.10, 0, H - 0.02, zE + 0.02), [1.4, 0.92, 0.12]]);
+        for (let k = 0; k < 3; k++) for (const s of [-1, 1]){ const g = bx(1.15, 0.012, 0.24, 0, 0, 0); g.rotateY(s * 0.70); g.translate(s * 0.40, H + 0.012, z0 + run + 3.0 + k * 2.4); L.push([g, [1.15, 0.80, 0.14]]); }
+        { const z = z0 - 1; for (const x of [-2.6, 2.6]){ for (const [a, b] of [[-0.1, -0.1], [0.1, -0.1], [-0.1, 0.1], [0.1, 0.1]]) P.push([bx(0.05, 3.4, 0.05, x + a, 1.7, z + b), 0x8a94a2, GALV]); for (let i = 0; i < 9; i++) for (const b of [-0.1, 0.1]) P.push([rod([x + (i % 2 ? 0.1 : -0.1), 0.1 + i * 0.36, z + b], [x + (i % 2 ? -0.1 : 0.1), 0.46 + i * 0.36, z + b], 0.016, 4), 0x8a94a2, GALV]); P.push([rbox(0.5, 0.14, 0.5, x, 0.07, z, 0.02), 0x777c88, CONC]); }
+          P.push([rbox(5.6, 0.62, 0.16, 0, 3.62, z, 0.03), 0x1c2029]); L.push([bx(5.5, 0.05, 0.02, 0, 3.90, z - 0.09), LED], [bx(5.5, 0.05, 0.02, 0, 3.35, z - 0.09), LED]); for (let k = -3; k <= 3; k++) for (const s of [-1, 1]){ const g = bx(0.32, 0.07, 0.012, 0, 0, 0); g.rotateZ(-s * 0.75); g.translate(k * 0.72 + s * 0.105, 3.62, z - 0.09); L.push([g, k % 2 ? [0.42, 1.15, 1.45] : [1.3, 0.92, 0.16]]); } }
+        return { P, L, sh: null, line: [bx(4.92, 0.26, plat, 0, H - 0.13, zp)] }; },
+    };
+    const cache = {};
+    const netT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.strokeStyle = 'rgba(205,215,230,1)'; x.lineWidth = 5; x.beginPath(); for (const o of [-64, 0, 64]){ x.moveTo(o, 0); x.lineTo(o + 64, 64); x.moveTo(o + 64, 0); x.lineTo(o, 64); } x.stroke(); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const netM = new THREE.MeshBasicMaterial({ map: netT, color: 0x8b95a8, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    const netGeo = l => { const p = [], u = []; for (const [w, h, x, y] of l){ const a = x - w / 2, b = x + w / 2, c = y - h / 2, d = y + h / 2; p.push(a, c, 0, b, c, 0, b, d, 0, a, c, 0, b, d, 0, a, d, 0); const U = w / 0.13, V = h / 0.13; u.push(0, 0, U, 0, U, V, 0, 0, U, V, 0, V); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); return g; };
+    const grow = (g, t) => { if (t){ const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * t, p.getY(i) + n.getY(i) * t, p.getZ(i) + n.getZ(i) * t); } return g; };
+    const make = k => (...a) => { const id = k + a.join(), d = cache[id] || (cache[id] = (() => { const o = DEF[k](...a), e = []; o.line.forEach(q => { const p = new THREE.EdgesGeometry(q, 30).attributes.position.array; for (const v of p) e.push(v); }); let eg = null; if (e.length){ eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(e, 3)); }
+        return { body: pack(o.P), lamp: o.L.length ? join(o.L) : null, net: o.net ? netGeo(o.net) : null, eg, sh: o.sh, indoor: o.indoor, hull: o.hull ? grow(crease(join(o.hull.map(q => [q])), 179), o.grow) : null }; })());
+      const g = new THREE.Group(); g.add(new THREE.Mesh(d.body, mat(d.indoor))); if (d.lamp) g.add(new THREE.Mesh(d.lamp, lampM)); if (d.net) g.add(new THREE.Mesh(d.net, netM));
+      if (d.sh){ const s = new THREE.Mesh(new THREE.PlaneGeometry(d.sh[0], d.sh[1]), shM); s.rotation.x = -Math.PI / 2; s.position.set(0, 0.03, d.sh[2]); s.renderOrder = -1; g.add(s); } if (d.eg) g.userData.lines = d.eg; if (d.hull) g.userData.hull = () => d.hull; return g; };
+    return Object.fromEntries(Object.keys(DEF).map(k => [k, make(k)]));
+  })();
+  for (const k in OB2) B[k] = OB2[k];
+  { let n = 0; B.bin = () => OB2.bin(n++ % 3); } // 丸いゴミ箱は3通りを順に並べる
   const add = (kind, s0, lat0, lat1, mesh, len) => { edgeCol = EDGE_COL[kind] || EDGE_COL.low; OBST.push({ kind, s: s0, len: len || 1.2, lat0, lat1 }); if (mesh) place(mesh, s0, (lat0 + lat1) / 2); };
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   // 横向き区間 (東西) では、片側に置く障害物は必ずカメラの反対側 (奥) に置く。手前に置くとカメラが中に入る
@@ -4029,10 +4288,7 @@ if (FOOT){
   // ショートカットの塔と、迂回する本線 (道の左〜中央を障害で埋める)
   for (const c of SHORTS){
     edgeCol = 0x7fe9ff;
-    const d = (c.p0 - c.a) / SC_STEPS, cm = T('concrete', 0x6f7480);
-    for (let i = 0; i < SC_STEPS; i++){ const top = (i + 1) * c.H / SC_STEPS, g = G(); box(g, 4.9, top, d, cm, 0, top / 2, 0); place(g, c.a + (i + 0.5) * d, 5.75); }
-    { const g = G(); box(g, 4.9, c.H, c.p1 - c.p0, cm, 0, c.H / 2, 0); box(g, 4.9, 0.12, 0.3, hdr(new THREE.MeshBasicMaterial({ color: 0xffd34a }), 1.4), 0, c.H + 0.07, (c.p1 - c.p0) / 2 - 0.2); place(g, (c.p0 + c.p1) / 2, 5.75); }
-    { const g = G(); for (const x of [-2.6, 2.6]) box(g, 0.25, 3.4, 0.25, 0x9aa3b5, x, 1.7, 0); box(g, 5.5, 0.12, 0.12, hdr(new THREE.MeshBasicMaterial({ color: 0x7fe9ff }), 0.8), 0, 3.5, 0); place(g, c.a - 1, 5.75); } // 入口のゲート
+    place(B.tower(c.H, c.p0 - c.a, c.p1 - c.p0, SC_STEPS), (c.a + c.p1) / 2, 5.75, -ySurf((c.a + c.p1) / 2) + ySurf(c.a)); // 階段・踊り場・入口の門
     const kinds = [() => B.guardrail(11.3), () => B.fence(11.3), () => B.block(11.3), () => B.fence(11.3)];
     for (let i = 0; i < 4; i++){ const k = i % 2 ? 'low' : 'low'; add(k, c.a + 20 + i * 24, -8.7, 2.6, kinds[i]()); }
   }
